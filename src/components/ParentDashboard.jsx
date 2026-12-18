@@ -29,13 +29,13 @@ export default function ParentDashboard({ child, calculateAverage, paymentStatus
         <div className="space-y-6">
             {/* KPIs */}
             <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
-                <div className="bg-blue-50 rounded-2xl p-5 border border-blue-100">
+                <div className="bg-brand-50 rounded-2xl p-5 border border-brand-100">
                     <div className="flex items-center justify-between">
                         <div>
                             <p className="text-gray-600 text-sm">Moyenne</p>
-                            <p className="text-3xl font-bold text-blue-600">{avg}/20</p>
+                            <p className="text-3xl font-bold text-brand-600">{avg}/20</p>
                         </div>
-                        <TrendingUp className="w-10 h-10 text-blue-400" />
+                        <TrendingUp className="w-10 h-10 text-brand-400" />
                     </div>
                 </div>
 
@@ -83,7 +83,7 @@ export default function ParentDashboard({ child, calculateAverage, paymentStatus
                         <XAxis dataKey="trimestre" />
                         <YAxis domain={[0, 20]} />
                         <Tooltip />
-                        <Line type="monotone" dataKey="moyenne" stroke="#2563eb" strokeWidth={3} name="Moyenne" />
+                        <Line type="monotone" dataKey="moyenne" stroke="#047857" strokeWidth={3} name="Moyenne" />
                     </LineChart>
                 </ResponsiveContainer>
             </div>

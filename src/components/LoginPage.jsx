@@ -45,8 +45,8 @@ export default function LoginPage({ isRegister, setIsRegister, onSignIn, onSignU
 
     /* ── shared input style ── */
     const inp = {
-        width: '100%', padding: '11px 14px', borderRadius: 10,
-        border: '1.5px solid #E2E8F0', background: '#F8FAFF',
+        width: '100%', padding: '12px 16px', borderRadius: 14,
+        border: '1.5px solid #E2E8F0', background: '#f6fbf8',
         fontSize: 13.5, fontFamily: 'inherit', color: '#0F172A', outline: 'none',
     };
     const lbl = {
@@ -55,62 +55,51 @@ export default function LoginPage({ isRegister, setIsRegister, onSignIn, onSignU
     };
 
     return (
-        <div style={{
-            minHeight: '100vh', display: 'flex', alignItems: 'center', justifyContent: 'center',
-            background: '#EFF6FF', position: 'relative', overflow: 'hidden', padding: 16,
+        <div className="login-shell" style={{
+            minHeight: '100vh', display: 'flex', background: '#fff',
             fontFamily: "'Outfit', 'Inter', sans-serif",
         }}>
-            {/* Decorative circles */}
-            {[
-                { w: 500, h: 500, top: -150, left: -100, color: 'rgba(147,197,253,0.45)' },
-                { w: 350, h: 350, bottom: -80, right: -60, color: 'rgba(147,197,253,0.35)' },
-                { w: 200, h: 200, top: '40%', left: 30, color: 'rgba(96,165,250,0.25)' },
-                { w: 120, h: 120, top: '18%', right: 80, color: 'rgba(147,197,253,0.3)' },
-            ].map((c, i) => (
-                <div key={i} style={{
-                    position: 'absolute', borderRadius: '50%',
-                    width: c.w, height: c.h,
-                    top: c.top, left: c.left, bottom: c.bottom, right: c.right,
-                    background: c.color,        // ← remplace l'ancien opacity
-                    pointerEvents: 'none',
-                }} />
-            ))}
+            <div className="login-card" style={{ width: '100%', display: 'flex' }}>
 
-            {/* Card */}
-            <div className="login-card" style={{
-                width: '100%', maxWidth: 820, background: '#fff', borderRadius: 20,
-                border: '1px solid #DBEAFE', boxShadow: '0 20px 60px rgba(37,99,235,0.08)',
-                display: 'flex', overflow: 'hidden', position: 'relative', zIndex: 1,
-            }}>
-
-                {/* ── Left branding panel ── */}
+                {/* ── Panneau de la marque ── */}
                 <div className="login-brand" style={{
-                    width: 320, flexShrink: 0, padding: '36px 28px',
-                    background: 'linear-gradient(160deg, #1E3A5F 0%, #2563EB 100%)',
+                    width: '44%', maxWidth: 580, flexShrink: 0, padding: '48px 48px 32px', position: 'relative', overflow: 'hidden',
+                    background: 'linear-gradient(160deg, #022c22 0%, #064e3b 45%, #047857 100%)',
                     display: 'flex', flexDirection: 'column', justifyContent: 'space-between',
                 }}>
-                    <div>
+                    {[
+                        { w: 340, h: 340, top: -110, right: -90, color: 'rgba(167,243,208,0.12)' },
+                        { w: 260, h: 260, bottom: -90, left: -70, color: 'rgba(167,243,208,0.10)' },
+                        { w: 90, h: 90, bottom: '22%', right: 40, color: 'rgba(167,243,208,0.08)' },
+                    ].map((c, i) => (
+                        <div key={i} aria-hidden="true" style={{
+                            position: 'absolute', borderRadius: '50%', width: c.w, height: c.h,
+                            top: c.top, left: c.left, bottom: c.bottom, right: c.right,
+                            background: c.color, pointerEvents: 'none',
+                        }} />
+                    ))}
+                    <div style={{ position: 'relative' }}>
                         {/* Logo */}
-                        <div style={{ display: 'flex', alignItems: 'center', gap: 10, marginBottom: 32 }}>
+                        <div className="login-logo" style={{ display: 'flex', alignItems: 'center', gap: 12, marginBottom: 48 }}>
                             <div style={{
-                                width: 38, height: 38, borderRadius: 10,
-                                background: 'rgba(255,255,255,0.15)',
+                                width: 48, height: 48, borderRadius: 16,
+                                background: '#a7f3d0',
                                 display: 'flex', alignItems: 'center', justifyContent: 'center',
                             }}>
-                                <BarChart3 size={18} color="#fff" />
+                                <BarChart3 size={24} color="#064e3b" />
                             </div>
                             <div>
-                                <div style={{ color: '#fff', fontSize: 16, fontWeight: 800, lineHeight: 1.1 }}>EduPulse</div>
-                                <div style={{ color: 'rgba(255,255,255,0.45)', fontSize: 10.5 }}>Gestion scolaire</div>
+                                <div style={{ color: '#fff', fontSize: 20, fontWeight: 800, lineHeight: 1.1 }}>EduPulse</div>
+                                <div style={{ color: '#a7f3d0', fontSize: 12 }}>Gestion scolaire</div>
                             </div>
                         </div>
 
                         {/* Headline */}
-                        <h2 className="brand-extra" style={{ color: '#fff', fontSize: 22, fontWeight: 800, lineHeight: 1.25, marginBottom: 10 }}>
+                        <h2 className="brand-extra" style={{ color: '#fff', fontSize: 34, fontWeight: 800, lineHeight: 1.15, marginBottom: 14 }}>
                             Gérez votre école{' '}
-                            <span style={{ color: '#93C5FD' }}>avec intelligence.</span>
+                            <span style={{ color: '#6ee7b7' }}>avec intelligence.</span>
                         </h2>
-                        <p className="brand-extra" style={{ color: 'rgba(255,255,255,0.55)', fontSize: 12.5, lineHeight: 1.65, marginBottom: 24 }}>
+                        <p className="brand-extra" style={{ color: 'rgba(255,255,255,0.78)', fontSize: 14, lineHeight: 1.65, marginBottom: 24 }}>
                             EduPulse centralise la gestion des notes, bulletins, paiements et communication parents en une seule plateforme.
                         </p>
 
@@ -119,14 +108,14 @@ export default function LoginPage({ isRegister, setIsRegister, onSignIn, onSignU
                             {FEATURES.map(({ icon: Icon, label }) => (
                                 <div key={label} style={{
                                     display: 'flex', alignItems: 'center', gap: 10, padding: '8px 12px',
-                                    borderRadius: 9, background: 'rgba(37,99,235,0.18)',
+                                    borderRadius: 999, background: 'rgba(255,255,255,0.08)',
                                 }}>
                                     <div style={{
-                                        width: 28, height: 28, borderRadius: 7, flexShrink: 0,
+                                        width: 28, height: 28, borderRadius: '50%', flexShrink: 0,
                                         background: 'rgba(255,255,255,0.12)',
                                         display: 'flex', alignItems: 'center', justifyContent: 'center',
                                     }}>
-                                        <Icon size={13} color="#93C5FD" />
+                                        <Icon size={13} color="#6ee7b7" />
                                     </div>
                                     <span style={{ color: 'rgba(255,255,255,0.85)', fontSize: 12.5, fontWeight: 500 }}>
                                         {label}
@@ -136,29 +125,30 @@ export default function LoginPage({ isRegister, setIsRegister, onSignIn, onSignU
                         </div>
                     </div>
 
-                    <p className="brand-extra" style={{ color: 'rgba(255,255,255,0.25)', fontSize: 11, marginTop: 24 }}>
+                    <p className="brand-extra" style={{ color: 'rgba(255,255,255,0.45)', fontSize: 11, marginTop: 24, position: 'relative' }}>
                         EduPulse © 2026 — Tous droits réservés
                     </p>
                 </div>
 
                 {/* ── Right form panel ── */}
-                <div className="login-form" style={{ flex: 1, minWidth: 0, padding: '36px 32px', display: 'flex', flexDirection: 'column', justifyContent: 'center', overflowY: 'auto' }}>
+                <div className="login-form" style={{ flex: 1, minWidth: 0, padding: '40px 32px', display: 'flex', flexDirection: 'column', justifyContent: 'center', background: '#fff' }}>
+                  <div style={{ width: '100%', maxWidth: 400, margin: '0 auto' }}>
 
                     {/* Tabs */}
                     <div style={{
                         display: 'flex', gap: 4, background: '#F1F5F9',
-                        padding: 4, borderRadius: 10, marginBottom: 24,
+                        padding: 4, borderRadius: 999, marginBottom: 24,
                     }}>
                         {[
                             { label: 'Connexion', reg: false },
                             { label: 'Créer un compte', reg: true },
                         ].map(t => (
                             <button key={t.label} onClick={() => switchMode(t.reg)} style={{
-                                flex: 1, padding: '8px 0', borderRadius: 8, border: 'none',
+                                flex: 1, padding: '9px 0', borderRadius: 999, border: 'none',
                                 fontSize: 13, fontWeight: 600, fontFamily: 'inherit', cursor: 'pointer',
                                 transition: 'all .15s',
-                                background: isRegister === t.reg ? '#2563EB' : 'transparent',
-                                color: isRegister === t.reg ? '#fff' : '#94A3B8',
+                                background: isRegister === t.reg ? '#047857' : 'transparent',
+                                color: isRegister === t.reg ? '#fff' : '#475569',
                             }}>
                                 {t.label}
                             </button>
@@ -167,10 +157,10 @@ export default function LoginPage({ isRegister, setIsRegister, onSignIn, onSignU
 
                     {/* Heading */}
                     <div style={{ marginBottom: 22 }}>
-                        <h3 style={{ fontSize: 20, fontWeight: 800, color: '#0F172A', margin: '0 0 4px' }}>
+                        <h3 style={{ fontSize: 24, fontWeight: 800, color: '#0F172A', margin: '0 0 4px' }}>
                             {isRegister ? 'Créer un compte 📝' : 'Bon retour 👋'}
                         </h3>
-                        <p style={{ fontSize: 13, color: '#94A3B8', margin: 0 }}>
+                        <p style={{ fontSize: 13, color: '#64748B', margin: 0 }}>
                             {isRegister
                                 ? 'Rejoignez EduPulse et gérez votre établissement'
                                 : 'Connectez-vous à votre espace EduPulse'}
@@ -198,8 +188,8 @@ export default function LoginPage({ isRegister, setIsRegister, onSignIn, onSignU
                                         <input style={inp} required value={firstName}
                                             onChange={e => setFirstName(e.target.value)}
                                             placeholder="Jean" disabled={loading}
-                                            onFocus={e => { e.target.style.borderColor = '#2563EB'; e.target.style.background = '#fff'; }}
-                                            onBlur={e => { e.target.style.borderColor = '#E2E8F0'; e.target.style.background = '#F8FAFF'; }}
+                                            onFocus={e => { e.target.style.borderColor = '#047857'; e.target.style.background = '#fff'; }}
+                                            onBlur={e => { e.target.style.borderColor = '#E2E8F0'; e.target.style.background = '#f6fbf8'; }}
                                         />
                                     </div>
                                     <div>
@@ -207,8 +197,8 @@ export default function LoginPage({ isRegister, setIsRegister, onSignIn, onSignU
                                         <input style={inp} required value={lastName}
                                             onChange={e => setLastName(e.target.value)}
                                             placeholder="Dupont" disabled={loading}
-                                            onFocus={e => { e.target.style.borderColor = '#2563EB'; e.target.style.background = '#fff'; }}
-                                            onBlur={e => { e.target.style.borderColor = '#E2E8F0'; e.target.style.background = '#F8FAFF'; }}
+                                            onFocus={e => { e.target.style.borderColor = '#047857'; e.target.style.background = '#fff'; }}
+                                            onBlur={e => { e.target.style.borderColor = '#E2E8F0'; e.target.style.background = '#f6fbf8'; }}
                                         />
                                     </div>
                                 </div>
@@ -225,8 +215,8 @@ export default function LoginPage({ isRegister, setIsRegister, onSignIn, onSignU
                             <input style={inp} type="email" required value={email}
                                 onChange={e => setEmail(e.target.value)}
                                 placeholder="votre@email.com" disabled={loading}
-                                onFocus={e => { e.target.style.borderColor = '#2563EB'; e.target.style.background = '#fff'; }}
-                                onBlur={e => { e.target.style.borderColor = '#E2E8F0'; e.target.style.background = '#F8FAFF'; }}
+                                onFocus={e => { e.target.style.borderColor = '#047857'; e.target.style.background = '#fff'; }}
+                                onBlur={e => { e.target.style.borderColor = '#E2E8F0'; e.target.style.background = '#f6fbf8'; }}
                             />
                         </div>
 
@@ -235,7 +225,7 @@ export default function LoginPage({ isRegister, setIsRegister, onSignIn, onSignU
                             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 6 }}>
                                 <label style={{ ...lbl, margin: 0 }}>Mot de passe</label>
                                 {!isRegister && (
-                                    <span style={{ fontSize: 12, color: '#2563EB', fontWeight: 600, cursor: 'pointer' }}>
+                                    <span style={{ fontSize: 12, color: '#047857', fontWeight: 600, cursor: 'pointer' }}>
                                         Oublié ?
                                     </span>
                                 )}
@@ -245,8 +235,8 @@ export default function LoginPage({ isRegister, setIsRegister, onSignIn, onSignU
                                     type={showPass ? 'text' : 'password'} required value={password}
                                     onChange={e => setPassword(e.target.value)} minLength={6}
                                     placeholder={isRegister ? 'Minimum 6 caractères' : '••••••••'} disabled={loading}
-                                    onFocus={e => { e.target.style.borderColor = '#2563EB'; e.target.style.background = '#fff'; }}
-                                    onBlur={e => { e.target.style.borderColor = '#E2E8F0'; e.target.style.background = '#F8FAFF'; }}
+                                    onFocus={e => { e.target.style.borderColor = '#047857'; e.target.style.background = '#fff'; }}
+                                    onBlur={e => { e.target.style.borderColor = '#E2E8F0'; e.target.style.background = '#f6fbf8'; }}
                                 />
                                 <button type="button" onClick={() => setShowPass(!showPass)} style={{
                                     position: 'absolute', right: 12, top: '50%', transform: 'translateY(-50%)',
@@ -259,8 +249,8 @@ export default function LoginPage({ isRegister, setIsRegister, onSignIn, onSignU
 
                         {/* Submit */}
                         <button type="submit" disabled={loading} style={{
-                            width: '100%', background: loading ? '#93C5FD' : '#2563EB',
-                            color: '#fff', border: 'none', borderRadius: 10, padding: '12px 0',
+                            width: '100%', background: loading ? '#6ee7b7' : '#047857',
+                            color: '#fff', border: 'none', borderRadius: 999, padding: '14px 0',
                             fontSize: 14, fontWeight: 700, fontFamily: 'inherit',
                             cursor: loading ? 'not-allowed' : 'pointer',
                             display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 8,
@@ -277,7 +267,7 @@ export default function LoginPage({ isRegister, setIsRegister, onSignIn, onSignU
                     <p style={{ textAlign: 'center', fontSize: 13, color: '#94A3B8', margin: '0 0 18px' }}>
                         {isRegister ? 'Déjà un compte ?' : 'Pas encore de compte ?'}{' '}
                         <span onClick={() => switchMode(!isRegister)} style={{
-                            color: '#2563EB', fontWeight: 700, cursor: 'pointer',
+                            color: '#047857', fontWeight: 700, cursor: 'pointer',
                         }}>
                             {isRegister ? 'Se connecter' : 'Créer un compte'}
                         </span>
@@ -287,18 +277,20 @@ export default function LoginPage({ isRegister, setIsRegister, onSignIn, onSignU
                         {' · '}
                         <a href="#/conditions" style={{ color: '#64748B' }}>Conditions d'utilisation</a>
                     </p>
+                  </div>
                 </div>
             </div>
 
             <style>{`
                 @keyframes spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
-                /* Téléphone : le panneau de présentation passe au-dessus du formulaire et se réduit au logo */
+                /* Téléphone : en-tête vert arrondi réduit au logo, formulaire posé par-dessus */
                 @media (max-width: 720px) {
+                    .login-shell { background: #f3f9f6 !important; }
                     .login-card { flex-direction: column; }
-                    .login-brand { width: auto !important; padding: 18px 20px !important; }
+                    .login-brand { width: auto !important; max-width: none !important; padding: 32px 20px 64px !important; border-radius: 0 0 32px 32px; }
                     .login-brand .brand-extra { display: none !important; }
-                    .login-brand > div > div { margin-bottom: 0 !important; }
-                    .login-form { padding: 22px 18px !important; }
+                    .login-logo { flex-direction: column; text-align: center; margin-bottom: 0 !important; gap: 8px !important; }
+                    .login-form { flex: none !important; position: relative; z-index: 1; margin: -36px 14px 20px; border-radius: 24px; padding: 20px 18px !important; box-shadow: 0 12px 40px rgba(2,44,34,0.12); }
                 }
             `}</style>
         </div>

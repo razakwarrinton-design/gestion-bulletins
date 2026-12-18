@@ -95,14 +95,14 @@ export function buildBulletinContext({
   const officialTopBar = () => {
     if (!republic && !ministry) return '';
     return `
-      <div style="display:flex;justify-content:space-between;align-items:flex-start;font-size:7pt;line-height:1.45;border-bottom:1px solid #bfdbfe;padding-bottom:5px;margin-bottom:6px;">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;font-size:7pt;line-height:1.45;border-bottom:1px solid #a7f3d0;padding-bottom:5px;margin-bottom:6px;">
         <div>
-          ${republic ? `<div style="font-weight:800;text-transform:uppercase;color:#1e3a5f;letter-spacing:.4px;">${republic}</div>` : ''}
+          ${republic ? `<div style="font-weight:800;text-transform:uppercase;color:#064e3b;letter-spacing:.4px;">${republic}</div>` : ''}
           ${countryMotto ? `<div style="font-style:italic;color:#374151;">${countryMotto}</div>` : ''}
           ${ministry ? `<div style="font-weight:600;color:#374151;">${ministry}</div>` : ''}
         </div>
         <div style="text-align:right;">
-          ${schoolDevise ? `<div style="font-style:italic;color:#1e40af;font-weight:600;">"${schoolDevise}"</div>` : ''}
+          ${schoolDevise ? `<div style="font-style:italic;color:#065f46;font-weight:600;">"${schoolDevise}"</div>` : ''}
         </div>
       </div>`;
   };
@@ -121,9 +121,9 @@ export function buildBulletinContext({
       <div style="flex:1;display:flex;align-items:center;justify-content:center;">
         <div style="text-align:center;">
           ${name
-      ? `<div style="font-family:'Brush Script MT','Segoe Script',cursive;font-size:13pt;color:#1e3a5f;line-height:1.1;border-bottom:1.5px solid #94a3b8;padding-bottom:3px;min-width:110px;">${esc(name)}</div>
+      ? `<div style="font-family:'Brush Script MT','Segoe Script',cursive;font-size:13pt;color:#064e3b;line-height:1.1;border-bottom:1.5px solid #94a3b8;padding-bottom:3px;min-width:110px;">${esc(name)}</div>
          <div style="font-size:7pt;color:#64748b;margin-top:3px;">${role ? esc(role) + ' — ' : ''}${new Date().toLocaleDateString('fr-FR')}</div>
-         <div style="margin-top:4px;display:inline-block;background:#dbeafe;color:#1d4ed8;font-size:6pt;font-weight:700;padding:1px 6px;border-radius:20px;">✓ Signé numériquement</div>`
+         <div style="margin-top:4px;display:inline-block;background:#d1fae5;color:#065f46;font-size:6pt;font-weight:700;padding:1px 6px;border-radius:20px;">✓ Signé numériquement</div>`
       : `<div style="font-size:7.5pt;color:#cbd5e1;font-style:italic;">En attente de signature</div>`}
         </div>
       </div>

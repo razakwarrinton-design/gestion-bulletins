@@ -34,7 +34,7 @@ export default function StudentsList({
         <select
           value={selectedClass || ''}
           onChange={(e) => setSelectedClass(e.target.value || null)}
-          className="w-full md:w-64 p-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+          className="w-full md:w-64 p-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-brand-500 focus:border-transparent"
         >
           <option value="">Toutes les classes</option>
           {classes.map(cls => (
@@ -75,7 +75,7 @@ export default function StudentsList({
                   <td className="px-2 sm:px-6 py-4 sm:whitespace-nowrap font-medium break-words">{student.lastName}</td>
                   <td className="px-2 sm:px-6 py-4 sm:whitespace-nowrap break-words">{student.firstName}</td>
                   <td className="px-2 sm:px-6 py-4 whitespace-nowrap">
-                    <span className="px-2 py-1 bg-blue-50 text-blue-700 rounded-full text-sm">
+                    <span className="px-2 py-1 bg-brand-50 text-brand-700 rounded-full text-sm">
                       {classes.find(c => c.id === student.classId)?.name || '—'}
                     </span>
                   </td>
@@ -84,7 +84,7 @@ export default function StudentsList({
                       <div className="flex items-center space-x-3">
                         <button
                           onClick={() => editStudent(student)}
-                          className="text-blue-600 hover:text-blue-800 transition-colors"
+                          className="text-brand-600 hover:text-brand-800 transition-colors"
                           title="Modifier l'élève"
                         >
                           <Edit2 className="w-5 h-5" />

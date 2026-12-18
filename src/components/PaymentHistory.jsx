@@ -50,7 +50,7 @@ export default function PaymentHistory({ child }) {
     if (loading) {
         return (
             <div className="flex items-center justify-center py-12">
-                <div className="w-8 h-8 border-4 border-blue-600 border-t-transparent rounded-full animate-spin" />
+                <div className="w-8 h-8 border-4 border-brand-600 border-t-transparent rounded-full animate-spin" />
             </div>
         );
     }
@@ -59,13 +59,13 @@ export default function PaymentHistory({ child }) {
         <div className="space-y-6">
             {/* Résumé */}
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                <div className="bg-blue-50 rounded-2xl p-6 border border-blue-100">
+                <div className="bg-brand-50 rounded-2xl p-6 border border-brand-100">
                     <div className="flex items-center justify-between">
                         <div>
                             <p className="text-gray-600 text-sm">Montant total payé</p>
-                            <p className="text-3xl font-bold text-blue-600">{formatAmount(totalAmount)}</p>
+                            <p className="text-3xl font-bold text-brand-600">{formatAmount(totalAmount)}</p>
                         </div>
-                        <DollarSign className="w-12 h-12 text-blue-400" />
+                        <DollarSign className="w-12 h-12 text-brand-400" />
                     </div>
                 </div>
 
@@ -124,8 +124,8 @@ export default function PaymentHistory({ child }) {
             </div>
 
             {/* Message info */}
-            <div className="bg-blue-50 border border-blue-200 rounded-2xl p-4">
-                <p className="text-sm text-blue-800">
+            <div className="bg-brand-50 border border-brand-200 rounded-2xl p-4">
+                <p className="text-sm text-brand-800">
                     💡 <strong>Info :</strong> Tous les paiements effectués pour {child?.firstName} {child?.lastName} sont affichés ci-dessus.
                 </p>
             </div>

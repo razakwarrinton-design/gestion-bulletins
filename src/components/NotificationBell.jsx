@@ -34,7 +34,7 @@ const NotificationBell = ({ notifications, allowedViews = [], onNavigate }) => {
         aria-haspopup="dialog"
         aria-expanded={open}
         aria-label={unread > 0 ? `Notifications, ${unread} non lue${unread > 1 ? 's' : ''}` : 'Notifications'}
-        className="relative p-2 rounded-lg text-gray-500 hover:bg-blue-50 transition-colors"
+        className="relative p-2 rounded-lg text-gray-500 hover:bg-brand-50 transition-colors"
       >
         <Bell className="w-5 h-5" />
         {unread > 0 && (
@@ -54,7 +54,7 @@ const NotificationBell = ({ notifications, allowedViews = [], onNavigate }) => {
           <div className="flex items-center justify-between px-4 py-3 border-b border-gray-100">
             <h2 className="text-sm font-bold text-gray-900">Notifications</h2>
             {unread > 0 && (
-              <button type="button" onClick={markAllRead} className="flex items-center gap-1 text-xs font-semibold text-blue-600 hover:text-blue-800">
+              <button type="button" onClick={markAllRead} className="flex items-center gap-1 text-xs font-semibold text-brand-600 hover:text-brand-800">
                 <CheckCheck className="w-3.5 h-3.5" /> Tout marquer comme lu
               </button>
             )}
@@ -68,9 +68,9 @@ const NotificationBell = ({ notifications, allowedViews = [], onNavigate }) => {
                   <button
                     type="button"
                     onClick={() => choose(item)}
-                    className={`w-full text-left px-4 py-3 flex gap-3 hover:bg-blue-50 ${item.read_at ? '' : 'bg-blue-50/60'}`}
+                    className={`w-full text-left px-4 py-3 flex gap-3 hover:bg-brand-50 ${item.read_at ? '' : 'bg-brand-50/60'}`}
                   >
-                    <span aria-hidden="true" className={`mt-1.5 w-2 h-2 rounded-full flex-shrink-0 ${item.read_at ? 'bg-transparent' : 'bg-blue-600'}`} />
+                    <span aria-hidden="true" className={`mt-1.5 w-2 h-2 rounded-full flex-shrink-0 ${item.read_at ? 'bg-transparent' : 'bg-brand-600'}`} />
                     <span className="min-w-0">
                       <span className={`block text-sm text-gray-900 ${item.read_at ? 'font-medium' : 'font-bold'}`}>{item.title}</span>
                       <span className="block text-sm text-gray-600">{item.body}</span>

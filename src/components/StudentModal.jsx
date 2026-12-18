@@ -84,7 +84,7 @@ export default function StudentModal({ isOpen, onClose, onSave, classes, student
   };
 
   const inputClass = (err) =>
-    `w-full px-3 py-2 border rounded-lg text-sm outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition ${err ? 'border-red-400' : 'border-gray-300'}`;
+    `w-full px-3 py-2 border rounded-lg text-sm outline-none focus:ring-2 focus:ring-brand-500 focus:border-transparent transition ${err ? 'border-red-400' : 'border-gray-300'}`;
 
   const tabs = [
     { key: 'infos', icon: <User className="w-3.5 h-3.5" />, label: 'Infos' },
@@ -105,7 +105,7 @@ export default function StudentModal({ isOpen, onClose, onSave, classes, student
       <div className="flex gap-1 bg-gray-100 p-1 rounded-xl mb-4">
         {tabs.map(tab => (
           <button key={tab.key} onClick={() => setActiveTab(tab.key)}
-            className={`flex-1 flex items-center justify-center gap-1.5 py-2 rounded-lg text-xs font-semibold transition-all ${activeTab === tab.key ? 'bg-white text-blue-600 shadow-sm' : 'text-gray-500 hover:text-gray-700'
+            className={`flex-1 flex items-center justify-center gap-1.5 py-2 rounded-lg text-xs font-semibold transition-all ${activeTab === tab.key ? 'bg-white text-brand-600 shadow-sm' : 'text-gray-500 hover:text-gray-700'
               }`}>
             {tab.icon} {tab.label}
           </button>
@@ -172,7 +172,7 @@ export default function StudentModal({ isOpen, onClose, onSave, classes, student
           </div>
 
           {hasBulletinAccess && (
-            <label className="flex items-start gap-3 bg-blue-50 border border-blue-100 rounded-xl p-3 cursor-pointer">
+            <label className="flex items-start gap-3 bg-brand-50 border border-brand-100 rounded-xl p-3 cursor-pointer">
               <input type="checkbox" checked={bulletinAccess} onChange={e => setBulletinAccess(e.target.checked)}
                 className="mt-0.5 w-4 h-4" />
               <span>

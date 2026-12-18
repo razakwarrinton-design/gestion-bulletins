@@ -50,8 +50,8 @@ export function renderModel2(c, s, sGrades, sAvg, sRank, sStatus, sMention, sTot
           </div>
           <div style="width:82px;text-align:center;flex-shrink:0;font-size:7.5pt;">
             ${teacherName
-          ? `<div style="font-family:'Brush Script MT',cursive;font-size:9pt;color:#1e3a5f;">${teacherName}</div>
-             <div style="font-size:5.5pt;color:#2563eb;">✓ Signé</div>`
+          ? `<div style="font-family:'Brush Script MT',cursive;font-size:9pt;color:#064e3b;">${teacherName}</div>
+             <div style="font-size:5.5pt;color:#047857;">✓ Signé</div>`
           : `<span style="font-size:6.5pt;color:#d1d5db;">—</span>`}
           </div>
           <div style="width:80px;font-size:7pt;color:#475569;font-style:italic;flex-shrink:0;">${esc(g.appreciation || '')}</div>
@@ -66,8 +66,8 @@ export function renderModel2(c, s, sGrades, sAvg, sRank, sStatus, sMention, sTot
   body { font-family: 'Segoe UI', Arial, sans-serif; background: #fff; color: #1e293b; font-size: 9pt; }
   .page { width: 210mm; min-height: 297mm; background: white; padding: 0 0 8mm; }
   @media print { .page { padding-bottom: 0; } }
-  .official-top { font-size: 6.5pt; padding: 4px 20px; border-bottom: 1px solid #bfdbfe; display: flex; justify-content: space-between; color: #374151; }
-  .top-banner { background: linear-gradient(135deg,#1e40af 0%,#3b82f6 50%,#06b6d4 100%); color:white; padding: 14px 20px 26px; }
+  .official-top { font-size: 6.5pt; padding: 4px 20px; border-bottom: 1px solid #a7f3d0; display: flex; justify-content: space-between; color: #374151; }
+  .top-banner { background: linear-gradient(135deg,#065f46 0%,#059669 50%,#34d399 100%); color:white; padding: 14px 20px 26px; }
   .top-row { display: flex; justify-content: space-between; align-items: center; }
   .school-name { font-size: 15pt; font-weight: 700; letter-spacing: .5px; }
   .school-sub  { font-size: 8pt; opacity: .85; margin-top: 1px; }
@@ -75,12 +75,12 @@ export function renderModel2(c, s, sGrades, sAvg, sRank, sStatus, sMention, sTot
   .trimestre-badge { background: rgba(255,255,255,.2); border: 1px solid rgba(255,255,255,.4); padding: 5px 12px; border-radius: 20px; font-weight: 600; font-size: 9pt; }
   .logo-img { width: 52px; height: 52px; object-fit: contain; border-radius: 8px; background: white; padding: 3px; }
   .student-card { display: flex; align-items: center; gap: 14px; background: white; margin: 0 16px; margin-top: -16px; border-radius: 10px; padding: 10px 16px; box-shadow: 0 4px 14px rgba(0,0,0,.12); }
-  .student-avatar { width: 44px; height: 44px; background: linear-gradient(135deg,#3b82f6,#06b6d4); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: white; font-size: 14pt; font-weight: 700; flex-shrink: 0; }
+  .student-avatar { width: 44px; height: 44px; background: linear-gradient(135deg,#059669,#34d399); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: white; font-size: 14pt; font-weight: 700; flex-shrink: 0; }
   .student-name { font-size: 12pt; font-weight: 700; color: #1e293b; }
   .student-meta { font-size: 8pt; color: #64748b; margin-top: 1px; }
   .student-stats { display: flex; gap: 10px; margin-left: auto; align-items: center; }
   .stat-pill { text-align: center; background: #f1f5f9; padding: 6px 12px; border-radius: 8px; }
-  .stat-val { font-size: 12pt; font-weight: 800; color: #1e40af; }
+  .stat-val { font-size: 12pt; font-weight: 800; color: #065f46; }
   .stat-lbl { font-size: 6.5pt; color: #94a3b8; text-transform: uppercase; font-weight: 600; }
   .mention-bar { margin: 10px 16px 8px; border-radius: 0 6px 6px 0; padding: 8px 14px; display: flex; justify-content: space-between; align-items: center; }
   .mention-text { font-size: 11pt; font-weight: 700; }
@@ -99,7 +99,7 @@ export function renderModel2(c, s, sGrades, sAvg, sRank, sStatus, sMention, sTot
   .graph-section { margin: 0 16px 10px; background: #f8fafc; border-radius: 8px; padding: 10px; }
   .class-stats { display: grid; grid-template-columns: repeat(6,1fr); gap: 6px; margin: 0 16px 10px; }
   .cstat { background: #f8fafc; border-radius: 7px; padding: 8px; text-align: center; }
-  .cstat-val { font-size: 12pt; font-weight: 800; color: #1e40af; }
+  .cstat-val { font-size: 12pt; font-weight: 800; color: #065f46; }
   .cstat-lbl { font-size: 6.5pt; color: #94a3b8; text-transform: uppercase; }
   .sigs { display: grid; grid-template-columns: repeat(3,1fr); gap: 8px; margin: 0 16px 12px; }
   .footer { background: #f1f5f9; padding: 6px 16px; font-size: 7pt; color: #94a3b8; display: flex; justify-content: space-between; }
@@ -120,11 +120,11 @@ export function renderModel2(c, s, sGrades, sAvg, sRank, sStatus, sMention, sTot
 
   <div class="official-top">
     <div>
-      ${republic ? `<span style="font-weight:800;text-transform:uppercase;color:#1e3a5f;">${republic}</span>` : ''}
+      ${republic ? `<span style="font-weight:800;text-transform:uppercase;color:#064e3b;">${republic}</span>` : ''}
       ${countryMotto ? `<span style="font-style:italic;margin-left:6px;">${countryMotto}</span>` : ''}
       ${ministry ? `<span style="font-weight:600;margin-left:8px;">| ${ministry}</span>` : ''}
     </div>
-    <div style="font-style:italic;color:#1e40af;">${schoolDevise ? `"${schoolDevise}"` : ''}</div>
+    <div style="font-style:italic;color:#065f46;">${schoolDevise ? `"${schoolDevise}"` : ''}</div>
   </div>
 
   <div class="top-banner">
@@ -152,10 +152,10 @@ export function renderModel2(c, s, sGrades, sAvg, sRank, sStatus, sMention, sTot
     </div>
   </div>
 
-  <div class="mention-bar" style="background:${sMention.color || '#2563eb'}18;border-left:5px solid ${sMention.color || '#2563eb'};">
+  <div class="mention-bar" style="background:${sMention.color || '#047857'}18;border-left:5px solid ${sMention.color || '#047857'};">
     <div>
       <div style="font-size:7.5pt;color:#64748b;text-transform:uppercase;font-weight:700;margin-bottom:1px;">Mention</div>
-      <div class="mention-text" style="color:${sMention.color || '#2563eb'};">${sMention.text || 'N/A'}</div>
+      <div class="mention-text" style="color:${sMention.color || '#047857'};">${sMention.text || 'N/A'}</div>
     </div>
     <div class="decision-badge" style="background:${sStatus.color}18;color:${sStatus.color};border:1.5px solid ${sStatus.color};">${sStatus.text}</div>
   </div>
@@ -165,7 +165,7 @@ export function renderModel2(c, s, sGrades, sAvg, sRank, sStatus, sMention, sTot
     <div class="cstat"><div class="cstat-val">${fmtAvg(classMax)}</div><div class="cstat-lbl">Meilleure</div></div>
     <div class="cstat"><div class="cstat-val">${fmtAvg(classMin)}</div><div class="cstat-lbl">Plus basse</div></div>
     <div class="cstat"><div class="cstat-val">${sTotalCoef}</div><div class="cstat-lbl">Total coeff.</div></div>
-    <div class="cstat" style="background:${absData.absents > 3 ? '#fef2f2' : '#f8fafc'};"><div class="cstat-val" style="color:${absData.absents > 3 ? '#dc2626' : '#1e40af'};">${absData.absents}</div><div class="cstat-lbl">Absences${absData.injustifies ? ` (dont ${absData.injustifies} injust.)` : ''}</div></div>
+    <div class="cstat" style="background:${absData.absents > 3 ? '#fef2f2' : '#f8fafc'};"><div class="cstat-val" style="color:${absData.absents > 3 ? '#dc2626' : '#065f46'};">${absData.absents}</div><div class="cstat-lbl">Absences${absData.injustifies ? ` (dont ${absData.injustifies} injust.)` : ''}</div></div>
     <div class="cstat"><div class="cstat-val" style="color:#d97706;">${absData.retards}</div><div class="cstat-lbl">Retards</div></div>
   </div>
 
@@ -189,10 +189,10 @@ export function renderModel2(c, s, sGrades, sAvg, sRank, sStatus, sMention, sTot
     </div>` : ''}
   </div>` : ''}
 
-  <div class="keep" style="margin:0 16px 10px;border:1.5px solid #3b82f6;border-radius:8px;padding:8px 14px;background:#eff6ff;">
-    <div style="font-size:7.5pt;font-weight:700;color:#1d4ed8;text-transform:uppercase;margin-bottom:5px;">Appréciation du conseil de classe</div>
+  <div class="keep" style="margin:0 16px 10px;border:1.5px solid #059669;border-radius:8px;padding:8px 14px;background:#ecfdf5;">
+    <div style="font-size:7.5pt;font-weight:700;color:#065f46;text-transform:uppercase;margin-bottom:5px;">Appréciation du conseil de classe</div>
     ${generalAppreciation
-      ? `<div style="font-size:10pt;color:#1e3a5f;">${esc(generalAppreciation)}</div>`
+      ? `<div style="font-size:10pt;color:#064e3b;">${esc(generalAppreciation)}</div>`
       : `<div class="hand-lines"></div>`}
   </div>
 

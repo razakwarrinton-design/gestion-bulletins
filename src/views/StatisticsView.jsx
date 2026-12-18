@@ -16,7 +16,7 @@ const StatisticsView = ({
                 <select
                     value={selectedClass || ''}
                     onChange={(e) => setSelectedClass(e.target.value || null)}
-                    className="w-64 p-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500"
+                    className="w-64 p-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-brand-500"
                 >
                     <option value="">Sélectionner une classe</option>
                     {classes.map(cls => (
@@ -67,7 +67,7 @@ const StatisticsView = ({
                 <select
                     value={selectedClass || ''}
                     onChange={(e) => setSelectedClass(e.target.value || null)}
-                    className="w-64 p-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500"
+                    className="w-64 p-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-brand-500"
                 >
                     <option value="">Sélectionner une classe</option>
                     {classes.map(cls => (
@@ -77,7 +77,7 @@ const StatisticsView = ({
             </div>
             <div className="mb-4">
                 <label className="block text-sm font-medium mb-2">Trimestre:</label>
-                <select value={selectedTrimester} onChange={(e) => setSelectedTrimester(e.target.value)} className="w-64 p-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500">
+                <select value={selectedTrimester} onChange={(e) => setSelectedTrimester(e.target.value)} className="w-64 p-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-brand-500">
                     <option value="1">Trimestre 1</option>
                     <option value="2">Trimestre 2</option>
                     <option value="3">Trimestre 3</option>
@@ -88,9 +88,9 @@ const StatisticsView = ({
                     <p className="text-sm text-gray-600">Meilleure moyenne</p>
                     <p className="text-3xl font-bold text-green-600">{stats.meilleure}/20</p>
                 </div>
-                <div className="bg-blue-50 rounded-lg shadow-md p-6 border-l-4 border-blue-500">
+                <div className="bg-brand-50 rounded-lg shadow-md p-6 border-l-4 border-brand-500">
                     <p className="text-sm text-gray-600">Moyenne de classe</p>
-                    <p className="text-3xl font-bold text-blue-600">{stats.moyenne_classe}/20</p>
+                    <p className="text-3xl font-bold text-brand-600">{stats.moyenne_classe}/20</p>
                 </div>
                 <div className="bg-orange-50 rounded-lg shadow-md p-6 border-l-4 border-orange-500">
                     <p className="text-sm text-gray-600">Moins bonne moyenne</p>
@@ -106,7 +106,7 @@ const StatisticsView = ({
                         <YAxis domain={[0, 20]} />
                         <Tooltip />
                         <Legend />
-                        <Line type="monotone" dataKey="moyenne" stroke="#3b82f6" strokeWidth={3} name="Moyenne classe" />
+                        <Line type="monotone" dataKey="moyenne" stroke="#059669" strokeWidth={3} name="Moyenne classe" />
                     </LineChart>
                 </ResponsiveContainer>
             </div>
@@ -145,7 +145,7 @@ const StatisticsView = ({
                                             </span>
                                         </td>
                                         <td className="px-6 py-4 font-medium">{item.student.firstName} {item.student.lastName}</td>
-                                        <td className="px-6 py-4"><span className="text-xl font-bold text-blue-600">{item.average}/20</span></td>
+                                        <td className="px-6 py-4"><span className="text-xl font-bold text-brand-600">{item.average}/20</span></td>
                                         <td className="px-6 py-4">
                                             <span className="px-3 py-1 rounded-full text-sm font-medium text-white" style={{ backgroundColor: mention.color }}>{mention.text}</span>
                                         </td>

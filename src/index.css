@@ -1,8 +1,38 @@
 @import "tailwindcss";
 
+/* ── Couleur de la marque (vert émeraude) : un seul endroit à changer ──────────
+   Les pas sont décalés d'un cran par rapport à la palette Tailwind « emerald » : brand-600 (boutons à texte blanc)
+   reste lisible en plein soleil (contraste 5,5:1). */
+@theme {
+  --color-brand-50: #ecfdf5;
+  --color-brand-100: #d1fae5;
+  --color-brand-200: #a7f3d0;
+  --color-brand-300: #6ee7b7;
+  --color-brand-400: #34d399;
+  --color-brand-500: #059669;
+  --color-brand-600: #047857;
+  --color-brand-700: #065f46;
+  --color-brand-800: #064e3b;
+  --color-brand-900: #022c22;
+}
+
+/* Mode sombre : le vert foncé du texte serait illisible sur fond ardoise */
+.dark .text-brand-600:not([class*="bg-brand-"]),
+.dark .text-brand-700:not([class*="bg-brand-"]),
+.dark .text-brand-800:not([class*="bg-brand-"]) {
+  color: #34d399;
+}
+
+
+.dark .border-brand-50,
+.dark .border-brand-100 {
+  border-color: #334155;
+}
+
 /* ── Variables Dark Mode ───────────────────────────────────────────────────── */
 :root {
-  --bg-primary: #f0f4ff;
+  --bg-primary: #f3f9f6;
+  --app-bg: #effaf4;
   --bg-card: #ffffff;
   --text-primary: #1e293b;
   --text-secondary: #64748b;
@@ -13,6 +43,7 @@
 
 .dark {
   --bg-primary: #0f172a;
+  --app-bg: #0f172a;
   --bg-card: #1e293b;
   --text-primary: #f1f5f9;
   --text-secondary: #94a3b8;
@@ -130,16 +161,16 @@ body {
 }
 
 /* ── Navigation ────────────────────────────────────────────────────────────── */
-.dark .bg-blue-600 {
-  background-color: #2563eb !important;
+.dark .bg-brand-600 {
+  background-color: #047857 !important;
 }
 .dark .bg-gray-100.rounded-lg {
   background-color: #334155 !important;
 }
 
 /* ── Cards & Panels ────────────────────────────────────────────────────────── */
-.dark .bg-blue-50 {
-  background-color: rgba(37, 99, 235, 0.1) !important;
+.dark .bg-brand-50 {
+  background-color: rgba(4,120,87, 0.1) !important;
 }
 .dark .bg-green-50 {
   background-color: rgba(5, 150, 105, 0.1) !important;

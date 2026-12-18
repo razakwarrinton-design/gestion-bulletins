@@ -51,7 +51,7 @@ export default function ParentChatDashboard({ currentUser, onOpenChat }) {
                 </div>
                 <button
                     onClick={() => setShowNewChat(v => !v)}
-                    className="bg-blue-600 text-white px-4 py-2 rounded-lg flex items-center gap-2 hover:bg-blue-700 transition-colors"
+                    className="bg-brand-600 text-white px-4 py-2 rounded-lg flex items-center gap-2 hover:bg-brand-700 transition-colors"
                 >
                     <Plus className="w-4 h-4" />
                     <span>Nouvelle conversation</span>
@@ -70,9 +70,9 @@ export default function ParentChatDashboard({ currentUser, onOpenChat }) {
                                     key={person.id}
                                     disabled={starting}
                                     onClick={() => handleStartChat(person)}
-                                    className="flex items-center gap-3 p-3 border rounded-lg hover:bg-blue-50 transition-colors text-left disabled:opacity-50"
+                                    className="flex items-center gap-3 p-3 border rounded-lg hover:bg-brand-50 transition-colors text-left disabled:opacity-50"
                                 >
-                                    <div className="w-9 h-9 rounded-full bg-blue-100 text-blue-600 flex items-center justify-center flex-shrink-0">
+                                    <div className="w-9 h-9 rounded-full bg-brand-100 text-brand-600 flex items-center justify-center flex-shrink-0">
                                         <User className="w-4 h-4" />
                                     </div>
                                     <div>
@@ -104,7 +104,7 @@ export default function ParentChatDashboard({ currentUser, onOpenChat }) {
                                     onClick={() => onOpenChat(conv.id, other)}
                                     className="w-full flex items-center gap-3 p-4 hover:bg-gray-50 transition-colors text-left"
                                 >
-                                    <div className="w-10 h-10 rounded-full bg-blue-100 text-blue-600 flex items-center justify-center flex-shrink-0">
+                                    <div className="w-10 h-10 rounded-full bg-brand-100 text-brand-600 flex items-center justify-center flex-shrink-0">
                                         <User className="w-5 h-5" />
                                     </div>
                                     <div className="min-w-0">

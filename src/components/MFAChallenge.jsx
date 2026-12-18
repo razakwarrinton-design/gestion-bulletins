@@ -42,8 +42,8 @@ export default function MFAChallenge({ factorId, onSuccess, onCancel }) {
 
         {/* Icon */}
         <div className="text-center mb-6">
-          <div className="w-16 h-16 bg-blue-100 rounded-2xl flex items-center justify-center mx-auto mb-4">
-            <Shield className="w-8 h-8 text-blue-600" />
+          <div className="w-16 h-16 bg-brand-100 rounded-2xl flex items-center justify-center mx-auto mb-4">
+            <Shield className="w-8 h-8 text-brand-600" />
           </div>
           <h2 className="text-xl font-bold text-gray-900">Vérification en 2 étapes</h2>
           <p className="text-sm text-gray-500 mt-1">
@@ -65,7 +65,7 @@ export default function MFAChallenge({ factorId, onSuccess, onCancel }) {
             }}
             onKeyDown={handleKeyDown}
             placeholder="000 000"
-            className="w-full px-4 py-4 border-2 border-gray-200 rounded-2xl text-center text-3xl font-mono tracking-widest focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none transition"
+            className="w-full px-4 py-4 border-2 border-gray-200 rounded-2xl text-center text-3xl font-mono tracking-widest focus:ring-2 focus:ring-brand-500 focus:border-brand-500 outline-none transition"
           />
 
           {error && (
@@ -86,7 +86,7 @@ export default function MFAChallenge({ factorId, onSuccess, onCancel }) {
           <button
             onClick={handleVerify}
             disabled={loading || code.replace(/\s/g, '').length !== 6}
-            className="w-full py-3.5 bg-blue-600 text-white rounded-2xl font-bold text-sm hover:bg-blue-700 transition disabled:opacity-50 flex items-center justify-center gap-2"
+            className="w-full py-3.5 bg-brand-600 text-white rounded-2xl font-bold text-sm hover:bg-brand-700 transition disabled:opacity-50 flex items-center justify-center gap-2"
           >
             {loading ? (
               <><span className="w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin" /> Vérification...</>

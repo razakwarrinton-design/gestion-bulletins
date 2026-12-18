@@ -39,7 +39,7 @@ export default function LoginModalSupabase({
 
     /* ── Shared input style ─────────────────────────────────────── */
     const inputCls = `w-full px-3.5 py-2.5 text-sm rounded-xl border border-gray-200 bg-gray-50
-    focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent focus:bg-white
+    focus:outline-none focus:ring-2 focus:ring-brand-500 focus:border-transparent focus:bg-white
     transition-all duration-150 placeholder-gray-400`;
 
     const labelCls = `block text-xs font-semibold text-gray-600 mb-1.5 uppercase tracking-wide`;
@@ -122,14 +122,14 @@ export default function LoginModalSupabase({
 
                 {!isRegister && (
                     <div className="text-right -mt-1">
-                        <button type="button" className="text-xs text-blue-500 hover:text-blue-700 font-medium transition-colors">
+                        <button type="button" className="text-xs text-brand-500 hover:text-brand-700 font-medium transition-colors">
                             Mot de passe oublié ?
                         </button>
                     </div>
                 )}
 
                 <button type="submit" disabled={loading}
-                    className="w-full bg-blue-600 text-white py-3 rounded-xl font-semibold text-sm hover:bg-blue-700 transition-all duration-150 disabled:opacity-60 flex items-center justify-center gap-2 shadow-sm hover:shadow-md mt-2">
+                    className="w-full bg-brand-600 text-white py-3 rounded-xl font-semibold text-sm hover:bg-brand-700 transition-all duration-150 disabled:opacity-60 flex items-center justify-center gap-2 shadow-sm hover:shadow-md mt-2">
                     {loading
                         ? <><Loader className="w-4 h-4 animate-spin" /><span>{isRegister ? 'Création...' : 'Connexion...'}</span></>
                         : <span>{isRegister ? 'Créer mon compte' : 'Se connecter'}</span>}
@@ -140,7 +140,7 @@ export default function LoginModalSupabase({
             <p className="mt-5 text-center text-sm text-gray-500">
                 {isRegister ? 'Déjà un compte ?' : 'Pas encore de compte ?'}
                 <button onClick={toggleMode} disabled={loading}
-                    className="ml-1.5 text-blue-600 hover:text-blue-700 font-semibold transition-colors">
+                    className="ml-1.5 text-brand-600 hover:text-brand-700 font-semibold transition-colors">
                     {isRegister ? 'Se connecter' : 'Créer un compte'}
                 </button>
             </p>
@@ -150,7 +150,7 @@ export default function LoginModalSupabase({
     /* ── Left branding panel ────────────────────────────────────── */
     const brandPanel = (
         <div className="hidden md:flex flex-col justify-between p-8 text-white"
-            style={{ background: 'linear-gradient(145deg, #1E3A5F 0%, #1D5FA6 60%, #2563EB 100%)', minWidth: '260px' }}>
+            style={{ background: 'linear-gradient(145deg, #064e3b 0%, #1D5FA6 60%, #047857 100%)', minWidth: '260px' }}>
             <div>
                 <div className="flex items-center gap-3 mb-8">
                     <div className="w-10 h-10 bg-white/20 rounded-xl flex items-center justify-center backdrop-blur-sm">
@@ -194,9 +194,9 @@ export default function LoginModalSupabase({
     if (inline) {
         return (
             <div className="min-h-screen flex items-center justify-center p-4"
-                style={{ background: 'linear-gradient(135deg, #EFF6FF 0%, #DBEAFE 50%, #EFF6FF 100%)' }}>
+                style={{ background: 'linear-gradient(135deg, #ecfdf5 0%, #d1fae5 50%, #ecfdf5 100%)' }}>
                 <div className="w-full max-w-3xl bg-white rounded-2xl shadow-xl overflow-hidden flex"
-                    style={{ border: '1px solid #DBEAFE' }}>
+                    style={{ border: '1px solid #d1fae5' }}>
                     {brandPanel}
                     <div className="flex-1 flex flex-col min-w-0">
                         {formContent}
@@ -210,7 +210,7 @@ export default function LoginModalSupabase({
     return (
         <div className="fixed inset-0 bg-black/50 z-50 flex items-center justify-center p-4 backdrop-blur-sm">
             <div className="bg-white rounded-2xl shadow-2xl w-full max-w-2xl overflow-hidden flex max-h-[95vh]"
-                style={{ border: '1px solid #DBEAFE' }}>
+                style={{ border: '1px solid #d1fae5' }}>
                 {brandPanel}
                 <div className="flex-1 flex flex-col min-w-0 relative">
                     <button onClick={() => setShowLoginModal(false)}

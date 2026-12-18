@@ -164,7 +164,7 @@ function PrintPreviewInner({
         <div className="px-5 py-4 bg-gray-50 border-b border-gray-100">
           <div className="grid grid-cols-3 gap-3 text-center">
             <div className="bg-white rounded-xl p-3 shadow-sm">
-              <div className="text-2xl font-black text-blue-600">{fmtAvg(average)}</div>
+              <div className="text-2xl font-black text-brand-600">{fmtAvg(average)}</div>
               <div className="text-xs text-gray-400 uppercase font-semibold">Moyenne</div>
             </div>
             <div className="bg-white rounded-xl p-3 shadow-sm">
@@ -172,7 +172,7 @@ function PrintPreviewInner({
               <div className="text-xs text-gray-400 uppercase font-semibold">Rang</div>
             </div>
             <div className="bg-white rounded-xl p-3 shadow-sm">
-              <div className="text-lg font-black" style={{ color: mention.color || '#2563eb' }}>{mention.text || 'N/A'}</div>
+              <div className="text-lg font-black" style={{ color: mention.color || '#047857' }}>{mention.text || 'N/A'}</div>
               <div className="text-xs text-gray-400 uppercase font-semibold">Mention</div>
             </div>
           </div>
@@ -187,18 +187,18 @@ function PrintPreviewInner({
             onChange={e => setGeneralAppreciation(e.target.value)}
             placeholder="Ex: Bon trimestre. Des efforts à poursuivre en mathématiques…"
             rows={2}
-            className="w-full text-sm border border-gray-200 rounded-xl px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-400 resize-none text-gray-700 placeholder-gray-300"
+            className="w-full text-sm border border-gray-200 rounded-xl px-3 py-2 focus:outline-none focus:ring-2 focus:ring-brand-400 resize-none text-gray-700 placeholder-gray-300"
           />
         </div>
 
         <div className="p-5 space-y-3">
           <p className="text-sm font-semibold text-gray-700 mb-3">Choisissez un modèle :</p>
 
-          <div className="border-2 border-gray-200 rounded-xl p-4 hover:border-blue-400 hover:bg-blue-50 transition-all group">
-            <div className="flex items-center gap-2 mb-1"><span className="text-lg">📋</span><h4 className="font-bold text-gray-800 group-hover:text-blue-700">Modèle Officiel</h4></div>
+          <div className="border-2 border-gray-200 rounded-xl p-4 hover:border-brand-400 hover:bg-brand-50 transition-all group">
+            <div className="flex items-center gap-2 mb-1"><span className="text-lg">📋</span><h4 className="font-bold text-gray-800 group-hover:text-brand-700">Modèle Officiel</h4></div>
             <p className="text-xs text-gray-500 mb-3">Style ministère · Interro/Devoir/Compo/Bonus · Moy. classe par matière · Absences · Signatures · QR Code</p>
             <button onClick={() => { openPrint(renderSelected('model1')); setShowPrintPreview(false); }}
-              className="w-full bg-blue-600 text-white px-4 py-2.5 rounded-lg font-semibold hover:bg-blue-700 transition-colors flex items-center justify-center gap-2">
+              className="w-full bg-brand-600 text-white px-4 py-2.5 rounded-lg font-semibold hover:bg-brand-700 transition-colors flex items-center justify-center gap-2">
               <Printer className="w-4 h-4" /> Imprimer ce modèle
             </button>
           </div>
@@ -253,8 +253,8 @@ function PrintPreviewInner({
           <div className="bg-amber-50 border border-amber-200 rounded-lg px-3 py-2 text-xs text-amber-700">
             💡 Autorisez les pop-ups dans votre navigateur si la fenêtre d'impression ne s'ouvre pas.
           </div>
-          <div className="bg-blue-50 border border-blue-200 rounded-lg px-3 py-2 text-xs text-blue-700">
-            🌍 Pour afficher la République et le Ministère, renseignez <code className="bg-blue-100 px-1 rounded">republic</code>, <code className="bg-blue-100 px-1 rounded">countryMotto</code>, <code className="bg-blue-100 px-1 rounded">ministry</code> et <code className="bg-blue-100 px-1 rounded">devise</code> dans <strong>Paramètres → Infos établissement</strong>.
+          <div className="bg-brand-50 border border-brand-200 rounded-lg px-3 py-2 text-xs text-brand-700">
+            🌍 Pour afficher la République et le Ministère, renseignez <code className="bg-brand-100 px-1 rounded">republic</code>, <code className="bg-brand-100 px-1 rounded">countryMotto</code>, <code className="bg-brand-100 px-1 rounded">ministry</code> et <code className="bg-brand-100 px-1 rounded">devise</code> dans <strong>Paramètres → Infos établissement</strong>.
           </div>
         </div>
       </div>

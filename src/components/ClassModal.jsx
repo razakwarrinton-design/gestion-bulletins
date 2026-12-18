@@ -47,7 +47,7 @@ export default function ClassModal({ isOpen, onClose, onSave }) {
             onKeyDown={(e) => e.key === 'Enter' && handleSave()}
             placeholder="Ex: 6ème A, CM2 B, Terminale S..."
             autoFocus
-            className="w-full px-3 py-2 border border-gray-300 rounded-lg text-sm focus:ring-2 focus:ring-blue-500 focus:border-transparent outline-none transition"
+            className="w-full px-3 py-2 border border-gray-300 rounded-lg text-sm focus:ring-2 focus:ring-brand-500 focus:border-transparent outline-none transition"
           />
           {error && <p className="text-red-500 text-xs mt-1">{error}</p>}
         </div>

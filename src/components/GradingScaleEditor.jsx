@@ -30,7 +30,7 @@ export default function GradingScaleEditor({ schoolInfo, updateSchoolInfo }) {
         <input
             type="text" inputMode="decimal" value={value} aria-label={label}
             onChange={(e) => onChange(e.target.value)}
-            className="w-20 p-2 border border-gray-300 rounded-lg text-center focus:ring-2 focus:ring-blue-500"
+            className="w-20 p-2 border border-gray-300 rounded-lg text-center focus:ring-2 focus:ring-brand-500"
         />
     );
 
@@ -69,7 +69,7 @@ export default function GradingScaleEditor({ schoolInfo, updateSchoolInfo }) {
                     type="button"
                     disabled={Boolean(error) || !changed}
                     onClick={() => updateSchoolInfo('gradingScale', toScale(draft))}
-                    className="px-4 py-2 rounded-lg bg-blue-600 text-white font-semibold disabled:opacity-40"
+                    className="px-4 py-2 rounded-lg bg-brand-600 text-white font-semibold disabled:opacity-40"
                 >
                     Enregistrer le barème
                 </button>

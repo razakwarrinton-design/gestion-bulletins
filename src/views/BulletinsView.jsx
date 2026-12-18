@@ -46,7 +46,7 @@ const BulletinsView = ({
                     <select
                         value={selectedClass || ''}
                         onChange={(e) => setSelectedClass(e.target.value || null)}
-                        className="w-full p-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                        className="w-full p-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-brand-500 focus:border-transparent"
                     >
                         <option value="">Sélectionner une classe</option>
                         {classes.map(cls => (
@@ -59,7 +59,7 @@ const BulletinsView = ({
                     <select
                         value={selectedTrimester}
                         onChange={(e) => setSelectedTrimester(e.target.value)}
-                        className="w-full p-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                        className="w-full p-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-brand-500 focus:border-transparent"
                     >
                         <option value="1">Trimestre 1</option>
                         <option value="2">Trimestre 2</option>
@@ -70,7 +70,7 @@ const BulletinsView = ({
             {selectedClass && classStudents.length > 0 && (
                 <button
                     type="button" onClick={printSummary}
-                    className="border border-blue-600 text-blue-700 px-4 py-2 rounded-lg flex items-center space-x-2 hover:bg-blue-50 transition-colors text-sm font-medium"
+                    className="border border-brand-600 text-brand-700 px-4 py-2 rounded-lg flex items-center space-x-2 hover:bg-brand-50 transition-colors text-sm font-medium"
                 >
                     <Printer className="w-4 h-4" />
                     <span>Imprimer le tableau récapitulatif de la classe</span>
@@ -89,7 +89,7 @@ const BulletinsView = ({
                             <div key={student.id} className="bg-white rounded-lg shadow-md hover:shadow-xl transition-shadow p-6 border-l-4" style={{ borderColor: mention.color }}>
                                 <h3 className="text-lg font-bold mb-2 text-gray-800">{student.firstName} {student.lastName}</h3>
                                 <div className="mb-3">
-                                    <p className="text-3xl font-bold text-blue-600">{average}/20</p>
+                                    <p className="text-3xl font-bold text-brand-600">{average}/20</p>
                                     <p className="text-sm font-medium mt-1" style={{ color: mention.color }}>{mention.text}</p>
                                     {rank > 0 && <p className="text-xs text-gray-500 mt-1">Rang : {rank}/{outOf}</p>}
                                 </div>

@@ -17,7 +17,7 @@ function useDebounce(value, delay) {
 }
 
 // ─── Couleur selon la note ────────────────────────────────────────────────────
-const noteColor = v => v === '' ? '#E2E8F0' : isNaN(+v) ? '#FCA5A5' : +v < 8 ? '#FCA5A5' : +v < 10 ? '#FCD34D' : +v < 14 ? '#93C5FD' : '#6EE7B7';
+const noteColor = v => v === '' ? '#E2E8F0' : isNaN(+v) ? '#FCA5A5' : +v < 8 ? '#FCA5A5' : +v < 10 ? '#FCD34D' : +v < 14 ? '#6ee7b7' : '#6EE7B7';
 const noteTxtCol = v => +v < 8 ? '#DC2626' : +v < 10 ? '#D97706' : +v < 14 ? '#2563EB' : '#059669';
 const mention = v => getMentionLevel(v)?.short ?? '';
 
@@ -35,10 +35,10 @@ function NoteField({ label, value, onChange, disabled, isBonus = false }) {
   const outOfRange = value !== '' && (isNaN(v) || v < 0 || v > (isBonus ? MAX_BONUS : MAX_GRADE));
   const bg = outOfRange ? '#FEF2F2' : isBonus
     ? (value === '' ? '#F0FDF4' : '#DCFCE7')
-    : (value === '' ? '#F8FAFF' : isNaN(v) ? '#FFF1F1' : v < 8 ? '#FFF7ED' : v < 10 ? '#FEFCE8' : v < 14 ? '#EFF6FF' : '#F0FDF4');
+    : (value === '' ? '#f6fbf8' : isNaN(v) ? '#FFF1F1' : v < 8 ? '#FFF7ED' : v < 10 ? '#FEFCE8' : v < 14 ? '#ecfdf5' : '#F0FDF4');
   const brd = outOfRange ? '#EF4444' : isBonus
     ? (value === '' ? '#BBF7D0' : '#4ADE80')
-    : (value === '' ? '#E2E8F0' : isNaN(v) ? '#FCA5A5' : v < 8 ? '#FCD34D' : v < 10 ? '#FCD34D' : v < 14 ? '#93C5FD' : '#6EE7B7');
+    : (value === '' ? '#E2E8F0' : isNaN(v) ? '#FCA5A5' : v < 8 ? '#FCD34D' : v < 10 ? '#FCD34D' : v < 14 ? '#6ee7b7' : '#6EE7B7');
   return (
     <div style={{ flex: 1 }}>
       <div style={{
@@ -198,7 +198,7 @@ function GradeRow({ studentId, subject, trimester, initialGrade, onSave }) {
             onClick={() => setMode(m => m === 'detail' ? 'simple' : 'detail')}
             style={{
               display: 'flex', alignItems: 'center', gap: 4, fontSize: 11, fontWeight: 600,
-              color: '#2563EB', background: '#EFF6FF', border: '1px solid #BFDBFE',
+              color: '#047857', background: '#ecfdf5', border: '1px solid #a7f3d0',
               borderRadius: 7, padding: '3px 8px', cursor: 'pointer',
             }}
           >
@@ -223,7 +223,7 @@ function GradeRow({ studentId, subject, trimester, initialGrade, onSave }) {
             <div style={{
               width: '100%', padding: '7px 10px', borderRadius: 8,
               border: '1.5px solid ' + (fv != null ? noteColor(fv) : '#E2E8F0'),
-              background: fv != null ? noteColor(fv) + '30' : '#F8FAFF',
+              background: fv != null ? noteColor(fv) + '30' : '#f6fbf8',
               fontSize: 14, fontWeight: 800, color: fv != null ? noteTxtCol(fv) : '#CBD5E1',
               textAlign: 'center', minHeight: 36, display: 'flex', alignItems: 'center', justifyContent: 'center',
             }}>
@@ -264,7 +264,7 @@ function GradeRow({ studentId, subject, trimester, initialGrade, onSave }) {
             type="text" value={apprecVal} onChange={e => setApprec(e.target.value)}
             style={{
               width: '100%', padding: '7px 11px', borderRadius: 8,
-              border: '1.5px solid #E2E8F0', background: '#F8FAFF',
+              border: '1.5px solid #E2E8F0', background: '#f6fbf8',
               fontSize: 12, color: '#374151', fontFamily: 'inherit', outline: 'none',
             }}
             placeholder="Appréciation du professeur..."
@@ -280,7 +280,7 @@ function GradeRow({ studentId, subject, trimester, initialGrade, onSave }) {
               type="text" value={teacherName} onChange={e => setTeacher(e.target.value)}
               style={{
                 width: '100%', paddingLeft: 26, paddingRight: 10, paddingTop: 7, paddingBottom: 7,
-                borderRadius: 8, border: '1.5px solid #E2E8F0', background: '#F8FAFF',
+                borderRadius: 8, border: '1.5px solid #E2E8F0', background: '#f6fbf8',
                 fontSize: 12, color: '#374151', fontFamily: 'inherit', outline: 'none',
               }}
               placeholder="M. / Mme ..."
@@ -293,14 +293,14 @@ function GradeRow({ studentId, subject, trimester, initialGrade, onSave }) {
       {teacherName.trim() && (
         <div style={{
           marginTop: 8, padding: '5px 10px', borderRadius: 8,
-          background: '#EFF6FF', border: '1px solid #BFDBFE',
+          background: '#ecfdf5', border: '1px solid #a7f3d0',
           display: 'flex', alignItems: 'center', gap: 8,
         }}>
-          <Pen size={11} color="#2563EB" />
-          <span style={{ fontFamily: "'Brush Script MT', cursive", fontSize: 14, color: '#1E3A5F' }}>{teacherName}</span>
+          <Pen size={11} color="#047857" />
+          <span style={{ fontFamily: "'Brush Script MT', cursive", fontSize: 14, color: '#064e3b' }}>{teacherName}</span>
           <span style={{
-            marginLeft: 'auto', fontSize: 9.5, fontWeight: 700, color: '#1D4ED8',
-            background: '#DBEAFE', borderRadius: 20, padding: '1px 7px', border: '1px solid #BFDBFE',
+            marginLeft: 'auto', fontSize: 9.5, fontWeight: 700, color: '#065f46',
+            background: '#d1fae5', borderRadius: 20, padding: '1px 7px', border: '1px solid #a7f3d0',
           }}>
             ✓ Signé numériquement · {new Date().toLocaleDateString('fr-FR')}
           </span>
@@ -384,7 +384,7 @@ export default function GradesForm({
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
           <h2 className="text-xl font-black text-gray-900 flex items-center gap-2 whitespace-nowrap">
-            <Pen className="w-5 h-5 text-blue-600" /> Saisie des notes
+            <Pen className="w-5 h-5 text-brand-600" /> Saisie des notes
           </h2>
           <p className="text-xs text-gray-500 mt-0.5">Sauvegarde automatique · Interro / Devoir / Composition / Bonus</p>
         </div>
@@ -425,7 +425,7 @@ export default function GradesForm({
           )}
           <div style={{
             display: 'flex', alignItems: 'center', gap: 6, fontSize: 11.5, fontWeight: 500,
-            color: '#2563EB', background: '#EFF6FF', border: '1px solid #DBEAFE',
+            color: '#047857', background: '#ecfdf5', border: '1px solid #d1fae5',
             borderRadius: 8, padding: '5px 10px',
           }}>
             <Save size={13} /> Auto-sauvegarde activée
@@ -440,7 +440,7 @@ export default function GradesForm({
           <select
             value={selectedClass || ''}
             onChange={e => setSelectedClass(e.target.value || null)}
-            className="w-full p-2.5 border border-blue-100 bg-blue-50 rounded-xl text-sm font-medium text-gray-800 focus:ring-2 focus:ring-blue-500 focus:outline-none"
+            className="w-full p-2.5 border border-brand-100 bg-brand-50 rounded-xl text-sm font-medium text-gray-800 focus:ring-2 focus:ring-brand-500 focus:outline-none"
           >
             <option value="">Sélectionner une classe</option>
             {classes.map(cls => <option key={cls.id} value={cls.id}>{cls.name}</option>)}
@@ -453,9 +453,9 @@ export default function GradesForm({
               <button key={t} onClick={() => setSelectedTrimester(t)} style={{
                 flex: 1, padding: '9px 0', borderRadius: 10,
                 fontSize: 13, fontWeight: 700, fontFamily: 'inherit', cursor: 'pointer',
-                background: selectedTrimester === t ? '#2563EB' : '#EFF6FF',
-                color: selectedTrimester === t ? '#fff' : '#2563EB',
-                border: `1.5px solid ${selectedTrimester === t ? '#2563EB' : '#BFDBFE'}`,
+                background: selectedTrimester === t ? '#047857' : '#ecfdf5',
+                color: selectedTrimester === t ? '#fff' : '#047857',
+                border: `1.5px solid ${selectedTrimester === t ? '#047857' : '#a7f3d0'}`,
                 transition: 'all .15s',
               }}>T{t}</button>
             ))}
@@ -466,8 +466,8 @@ export default function GradesForm({
       {/* ── Légende ── */}
       {selectedClass && (
         <div style={{
-          background: '#F0F5FF', border: '1px solid #DBEAFE', borderRadius: 10,
-          padding: '8px 14px', fontSize: 11.5, color: '#3B82F6', display: 'flex', gap: 16, flexWrap: 'wrap',
+          background: '#effaf4', border: '1px solid #d1fae5', borderRadius: 10,
+          padding: '8px 14px', fontSize: 11.5, color: '#059669', display: 'flex', gap: 16, flexWrap: 'wrap',
         }}>
           <span>📐 <strong>Formule :</strong> (Interro×1 + Devoir×2 + Composition×3) ÷ 6 + Bonus</span>
           <span style={{ color: '#059669' }}>⭐ <strong>Bonus :</strong> Points ajoutés sur la note finale (max +5, plafond 20)</span>
@@ -480,7 +480,7 @@ export default function GradesForm({
           {[['cards', 'Cartes'], ['table', 'Tableau']].map(([id, label]) => (
             <button
               key={id} type="button" onClick={() => chooseView(id)} aria-pressed={view === id}
-              className={`px-3 py-1.5 rounded-lg text-sm font-semibold border ${view === id ? 'bg-blue-600 text-white border-blue-600' : 'bg-blue-50 text-blue-700 border-blue-200'}`}
+              className={`px-3 py-1.5 rounded-lg text-sm font-semibold border ${view === id ? 'bg-brand-600 text-white border-brand-600' : 'bg-brand-50 text-brand-700 border-brand-200'}`}
             >
               {label}
             </button>
@@ -511,13 +511,13 @@ export default function GradesForm({
             background: '#fff', borderRadius: 16,
             border: `1.5px solid ${ment.color}30`,
             borderLeft: `4px solid ${ment.color}`,
-            boxShadow: '0 2px 8px rgba(37,99,235,0.06)',
+            boxShadow: '0 2px 8px rgba(4,120,87,0.06)',
             overflow: 'hidden',
           }}>
             {/* Header élève */}
             <div style={{
               display: 'flex', alignItems: 'center', justifyContent: 'space-between',
-              padding: '14px 18px', borderBottom: '1px solid #EFF6FF',
+              padding: '14px 18px', borderBottom: '1px solid #ecfdf5',
               background: `linear-gradient(135deg, ${ment.color}08, #fff)`,
             }}>
               <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>

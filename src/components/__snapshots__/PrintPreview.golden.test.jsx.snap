@@ -12,23 +12,23 @@ exports[`rendu des bulletins (instantané) > model1 : impression d'un élève 1`
      body de chaque bulletin est repris, et les marges doivent rester. */
   .page { width: 210mm; min-height: 297mm; padding: 9mm 10mm 6mm; }
   .header { display: flex; justify-content: space-between; align-items: center;
-            border-bottom: 3px double #1e40af; padding-bottom: 7px; margin-bottom: 8px; gap: 8px; }
+            border-bottom: 3px double #065f46; padding-bottom: 7px; margin-bottom: 8px; gap: 8px; }
   .header-left { font-size: 8.5pt; line-height: 1.5; }
   .header-center { text-align: center; flex: 1; }
-  .header-center h1 { font-size: 13pt; color: #1e40af; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 1px; }
+  .header-center h1 { font-size: 13pt; color: #065f46; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 1px; }
   .header-center h2 { font-size: 9.5pt; color: #374151; }
-  .header-center .devise { font-size: 8pt; color: #1e40af; font-style: italic; margin-top: 2px; }
+  .header-center .devise { font-size: 8pt; color: #065f46; font-style: italic; margin-top: 2px; }
   .header-right { text-align: right; font-size: 8.5pt; line-height: 1.5; }
   .logo { width: 60px; height: 60px; object-fit: contain; }
-  .logo-placeholder { width: 60px; height: 60px; border: 2px solid #1e40af; display: flex; align-items: center; justify-content: center; font-size: 7pt; color: #1e40af; text-align: center; }
-  .bulletin-title { background: #1e40af; color: white; text-align: center; padding: 4px; font-size: 11pt; font-weight: bold; letter-spacing: 2px; margin: 7px 0; text-transform: uppercase; }
-  .student-box { border: 2px solid #1e40af; padding: 6px 10px; margin-bottom: 8px; display: flex; gap: 8px; align-items: center; }
+  .logo-placeholder { width: 60px; height: 60px; border: 2px solid #065f46; display: flex; align-items: center; justify-content: center; font-size: 7pt; color: #065f46; text-align: center; }
+  .bulletin-title { background: #065f46; color: white; text-align: center; padding: 4px; font-size: 11pt; font-weight: bold; letter-spacing: 2px; margin: 7px 0; text-transform: uppercase; }
+  .student-box { border: 2px solid #065f46; padding: 6px 10px; margin-bottom: 8px; display: flex; gap: 8px; align-items: center; }
   .student-fields { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; flex: 1; }
   .info-row { font-size: 9pt; }
-  .info-label { font-weight: bold; color: #1e40af; font-size: 7pt; text-transform: uppercase; }
+  .info-label { font-weight: bold; color: #065f46; font-size: 7pt; text-transform: uppercase; }
   .info-value { border-bottom: 1px solid #9ca3af; padding-bottom: 1px; }
   table { width: 100%; border-collapse: collapse; margin-bottom: 8px; font-size: 8.5pt; }
-  thead tr { background: #1e40af; color: white; }
+  thead tr { background: #065f46; color: white; }
   th { padding: 4px 5px; text-align: center; font-weight: bold; font-size: 7.5pt; }
   th.left { text-align: left; }
   td { padding: 3px 5px; border-bottom: 1px solid #e5e7eb; vertical-align: middle; }
@@ -39,12 +39,12 @@ exports[`rendu des bulletins (instantané) > model1 : impression d'un élève 1`
   .bonus { color: #059669; font-weight: 700; }
   .appreciate { font-style: italic; font-size: 7.5pt; color: #4b5563; max-width: 100px; }
   .sig-cell { min-width: 65px; }
-  .results-band { display: grid; grid-template-columns: repeat(6, 1fr); border: 2px solid #1e40af; margin-bottom: 8px; }
-  .result-cell { padding: 6px 4px; text-align: center; border-right: 1px solid #1e40af; }
+  .results-band { display: grid; grid-template-columns: repeat(6, 1fr); border: 2px solid #065f46; margin-bottom: 8px; }
+  .result-cell { padding: 6px 4px; text-align: center; border-right: 1px solid #065f46; }
   .result-cell:last-child { border-right: none; }
   .result-label { font-size: 6.5pt; text-transform: uppercase; color: #6b7280; font-weight: bold; }
-  .result-value { font-size: 12pt; font-weight: bold; color: #1e40af; margin-top: 1px; }
-  .council-box { border: 1.5px solid #1e40af; border-radius: 6px; padding: 7px 12px; margin-bottom: 8px; background: #f8faff; }
+  .result-value { font-size: 12pt; font-weight: bold; color: #065f46; margin-top: 1px; }
+  .council-box { border: 1.5px solid #065f46; border-radius: 6px; padding: 7px 12px; margin-bottom: 8px; background: #f6fbf8; }
   .signatures { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 8px; }
   .footer { text-align: center; font-size: 7pt; color: #9ca3af; margin-top: 8px; border-top: 1px solid #e5e7eb; padding-top: 4px; }
   /* Mise en page compacte (plus de 11 matières) */
@@ -66,14 +66,14 @@ exports[`rendu des bulletins (instantané) > model1 : impression d'un élève 1`
 </style></head><body><div class="page">
 
   
-      <div style="display:flex;justify-content:space-between;align-items:flex-start;font-size:7pt;line-height:1.45;border-bottom:1px solid #bfdbfe;padding-bottom:5px;margin-bottom:6px;">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;font-size:7pt;line-height:1.45;border-bottom:1px solid #a7f3d0;padding-bottom:5px;margin-bottom:6px;">
         <div>
-          <div style="font-weight:800;text-transform:uppercase;color:#1e3a5f;letter-spacing:.4px;">RÉPUBLIQUE TOGOLAISE</div>
+          <div style="font-weight:800;text-transform:uppercase;color:#064e3b;letter-spacing:.4px;">RÉPUBLIQUE TOGOLAISE</div>
           <div style="font-style:italic;color:#374151;">Travail · Liberté · Patrie</div>
           <div style="font-weight:600;color:#374151;">Ministère des Enseignements</div>
         </div>
         <div style="text-align:right;">
-          <div style="font-style:italic;color:#1e40af;font-weight:600;">"L'excellence avant tout"</div>
+          <div style="font-style:italic;color:#065f46;font-weight:600;">"L'excellence avant tout"</div>
         </div>
       </div>
 
@@ -138,8 +138,8 @@ exports[`rendu des bulletins (instantané) > model1 : impression d'un élève 1`
           <td class="center" style="font-size:8pt;color:#6b7280;">12.00</td>
           <td class="center" style="color:#059669;font-size:8.5pt;">60.00</td>
           <td class="appreciate">Bon travail</td>
-          <td class="center sig-cell"><div style="font-family:'Brush Script MT',cursive;font-size:9pt;color:#1e3a5f;">M. Kodjo</div>
-           <div style="font-size:6pt;color:#2563eb;">✓ Signé</div></td>
+          <td class="center sig-cell"><div style="font-family:'Brush Script MT',cursive;font-size:9pt;color:#064e3b;">M. Kodjo</div>
+           <div style="font-size:6pt;color:#047857;">✓ Signé</div></td>
         </tr>
         <tr>
           <td class="subj-name">Français<br>
@@ -155,7 +155,7 @@ exports[`rendu des bulletins (instantané) > model1 : impression d'un élève 1`
           <td class="appreciate"></td>
           <td class="center sig-cell"><span style="color:#d1d5db;font-size:7pt;">—</span></td>
         </tr>
-      <tr style="background:#1e3a5f !important;">
+      <tr style="background:#064e3b !important;">
         <td colspan="6" style="font-weight:bold;color:white;font-size:9pt;">TOTAL GÉNÉRAL</td>
         <td class="center" style="font-weight:bold;color:white;font-size:11pt;">13.29/20</td>
         <td class="center" style="color:white;font-size:8pt;">10.93</td>
@@ -178,11 +178,11 @@ exports[`rendu des bulletins (instantané) > model1 : impression d'un élève 1`
   <div class="scale-legend keep"><b>Mention (moyenne générale) :</b> Excellent ≥ 18 · Félicitations ≥ 16 · Tableau d'honneur ≥ 14 · Encouragements ≥ 12 · Passable ≥ 10 · Insuffisant &lt; 10<br><b>Décision :</b> ADMIS(E) ≥ 12 · À SUIVRE ≥ 8 · EN DIFFICULTÉ &lt; 8</div>
 
   <div class="council-box keep">
-    <div style="font-size:7.5pt;font-weight:700;color:#1e40af;text-transform:uppercase;margin-bottom:5px;">Appréciation du conseil de classe / Prof. principal</div>
-    <div style="font-family:'Brush Script MT',cursive;font-size:12pt;color:#1e3a5f;min-height:22px;border-bottom:1px solid #cbd5e1;padding-bottom:3px;">
+    <div style="font-size:7.5pt;font-weight:700;color:#065f46;text-transform:uppercase;margin-bottom:5px;">Appréciation du conseil de classe / Prof. principal</div>
+    <div style="font-family:'Brush Script MT',cursive;font-size:12pt;color:#064e3b;min-height:22px;border-bottom:1px solid #cbd5e1;padding-bottom:3px;">
       Trimestre sérieux.
     </div>
-    <div style="font-size:6.5pt;color:#2563eb;margin-top:3px;">✓ M. Kodjo — 15/01/2026</div>
+    <div style="font-size:6.5pt;color:#047857;margin-top:3px;">✓ M. Kodjo — 15/01/2026</div>
   </div>
 
   <div class="signatures">
@@ -191,9 +191,9 @@ exports[`rendu des bulletins (instantané) > model1 : impression d'un élève 1`
       <div style="font-size:7pt;font-weight:700;color:#64748b;text-transform:uppercase;letter-spacing:.06em;margin-bottom:4px;">Signature du Directeur</div>
       <div style="flex:1;display:flex;align-items:center;justify-content:center;">
         <div style="text-align:center;">
-          <div style="font-family:'Brush Script MT','Segoe Script',cursive;font-size:13pt;color:#1e3a5f;line-height:1.1;border-bottom:1.5px solid #94a3b8;padding-bottom:3px;min-width:110px;">Mme Adjovi</div>
+          <div style="font-family:'Brush Script MT','Segoe Script',cursive;font-size:13pt;color:#064e3b;line-height:1.1;border-bottom:1.5px solid #94a3b8;padding-bottom:3px;min-width:110px;">Mme Adjovi</div>
          <div style="font-size:7pt;color:#64748b;margin-top:3px;">Directeur — 15/01/2026</div>
-         <div style="margin-top:4px;display:inline-block;background:#dbeafe;color:#1d4ed8;font-size:6pt;font-weight:700;padding:1px 6px;border-radius:20px;">✓ Signé numériquement</div>
+         <div style="margin-top:4px;display:inline-block;background:#d1fae5;color:#065f46;font-size:6pt;font-weight:700;padding:1px 6px;border-radius:20px;">✓ Signé numériquement</div>
         </div>
       </div>
     </div>
@@ -202,9 +202,9 @@ exports[`rendu des bulletins (instantané) > model1 : impression d'un élève 1`
       <div style="font-size:7pt;font-weight:700;color:#64748b;text-transform:uppercase;letter-spacing:.06em;margin-bottom:4px;">Visa du Prof. Principal</div>
       <div style="flex:1;display:flex;align-items:center;justify-content:center;">
         <div style="text-align:center;">
-          <div style="font-family:'Brush Script MT','Segoe Script',cursive;font-size:13pt;color:#1e3a5f;line-height:1.1;border-bottom:1.5px solid #94a3b8;padding-bottom:3px;min-width:110px;">M. Kodjo</div>
+          <div style="font-family:'Brush Script MT','Segoe Script',cursive;font-size:13pt;color:#064e3b;line-height:1.1;border-bottom:1.5px solid #94a3b8;padding-bottom:3px;min-width:110px;">M. Kodjo</div>
          <div style="font-size:7pt;color:#64748b;margin-top:3px;">Prof. Principal — 15/01/2026</div>
-         <div style="margin-top:4px;display:inline-block;background:#dbeafe;color:#1d4ed8;font-size:6pt;font-weight:700;padding:1px 6px;border-radius:20px;">✓ Signé numériquement</div>
+         <div style="margin-top:4px;display:inline-block;background:#d1fae5;color:#065f46;font-size:6pt;font-weight:700;padding:1px 6px;border-radius:20px;">✓ Signé numériquement</div>
         </div>
       </div>
     </div>
@@ -236,23 +236,23 @@ exports[`rendu des bulletins (instantané) > model1 : impression de toute la cla
      body de chaque bulletin est repris, et les marges doivent rester. */
   .page { width: 210mm; min-height: 297mm; padding: 9mm 10mm 6mm; }
   .header { display: flex; justify-content: space-between; align-items: center;
-            border-bottom: 3px double #1e40af; padding-bottom: 7px; margin-bottom: 8px; gap: 8px; }
+            border-bottom: 3px double #065f46; padding-bottom: 7px; margin-bottom: 8px; gap: 8px; }
   .header-left { font-size: 8.5pt; line-height: 1.5; }
   .header-center { text-align: center; flex: 1; }
-  .header-center h1 { font-size: 13pt; color: #1e40af; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 1px; }
+  .header-center h1 { font-size: 13pt; color: #065f46; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 1px; }
   .header-center h2 { font-size: 9.5pt; color: #374151; }
-  .header-center .devise { font-size: 8pt; color: #1e40af; font-style: italic; margin-top: 2px; }
+  .header-center .devise { font-size: 8pt; color: #065f46; font-style: italic; margin-top: 2px; }
   .header-right { text-align: right; font-size: 8.5pt; line-height: 1.5; }
   .logo { width: 60px; height: 60px; object-fit: contain; }
-  .logo-placeholder { width: 60px; height: 60px; border: 2px solid #1e40af; display: flex; align-items: center; justify-content: center; font-size: 7pt; color: #1e40af; text-align: center; }
-  .bulletin-title { background: #1e40af; color: white; text-align: center; padding: 4px; font-size: 11pt; font-weight: bold; letter-spacing: 2px; margin: 7px 0; text-transform: uppercase; }
-  .student-box { border: 2px solid #1e40af; padding: 6px 10px; margin-bottom: 8px; display: flex; gap: 8px; align-items: center; }
+  .logo-placeholder { width: 60px; height: 60px; border: 2px solid #065f46; display: flex; align-items: center; justify-content: center; font-size: 7pt; color: #065f46; text-align: center; }
+  .bulletin-title { background: #065f46; color: white; text-align: center; padding: 4px; font-size: 11pt; font-weight: bold; letter-spacing: 2px; margin: 7px 0; text-transform: uppercase; }
+  .student-box { border: 2px solid #065f46; padding: 6px 10px; margin-bottom: 8px; display: flex; gap: 8px; align-items: center; }
   .student-fields { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; flex: 1; }
   .info-row { font-size: 9pt; }
-  .info-label { font-weight: bold; color: #1e40af; font-size: 7pt; text-transform: uppercase; }
+  .info-label { font-weight: bold; color: #065f46; font-size: 7pt; text-transform: uppercase; }
   .info-value { border-bottom: 1px solid #9ca3af; padding-bottom: 1px; }
   table { width: 100%; border-collapse: collapse; margin-bottom: 8px; font-size: 8.5pt; }
-  thead tr { background: #1e40af; color: white; }
+  thead tr { background: #065f46; color: white; }
   th { padding: 4px 5px; text-align: center; font-weight: bold; font-size: 7.5pt; }
   th.left { text-align: left; }
   td { padding: 3px 5px; border-bottom: 1px solid #e5e7eb; vertical-align: middle; }
@@ -263,12 +263,12 @@ exports[`rendu des bulletins (instantané) > model1 : impression de toute la cla
   .bonus { color: #059669; font-weight: 700; }
   .appreciate { font-style: italic; font-size: 7.5pt; color: #4b5563; max-width: 100px; }
   .sig-cell { min-width: 65px; }
-  .results-band { display: grid; grid-template-columns: repeat(6, 1fr); border: 2px solid #1e40af; margin-bottom: 8px; }
-  .result-cell { padding: 6px 4px; text-align: center; border-right: 1px solid #1e40af; }
+  .results-band { display: grid; grid-template-columns: repeat(6, 1fr); border: 2px solid #065f46; margin-bottom: 8px; }
+  .result-cell { padding: 6px 4px; text-align: center; border-right: 1px solid #065f46; }
   .result-cell:last-child { border-right: none; }
   .result-label { font-size: 6.5pt; text-transform: uppercase; color: #6b7280; font-weight: bold; }
-  .result-value { font-size: 12pt; font-weight: bold; color: #1e40af; margin-top: 1px; }
-  .council-box { border: 1.5px solid #1e40af; border-radius: 6px; padding: 7px 12px; margin-bottom: 8px; background: #f8faff; }
+  .result-value { font-size: 12pt; font-weight: bold; color: #065f46; margin-top: 1px; }
+  .council-box { border: 1.5px solid #065f46; border-radius: 6px; padding: 7px 12px; margin-bottom: 8px; background: #f6fbf8; }
   .signatures { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 8px; }
   .footer { text-align: center; font-size: 7pt; color: #9ca3af; margin-top: 8px; border-top: 1px solid #e5e7eb; padding-top: 4px; }
   /* Mise en page compacte (plus de 11 matières) */
@@ -291,14 +291,14 @@ exports[`rendu des bulletins (instantané) > model1 : impression de toute la cla
 </head><body><div style="page-break-after:always;"><div class="page">
 
   
-      <div style="display:flex;justify-content:space-between;align-items:flex-start;font-size:7pt;line-height:1.45;border-bottom:1px solid #bfdbfe;padding-bottom:5px;margin-bottom:6px;">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;font-size:7pt;line-height:1.45;border-bottom:1px solid #a7f3d0;padding-bottom:5px;margin-bottom:6px;">
         <div>
-          <div style="font-weight:800;text-transform:uppercase;color:#1e3a5f;letter-spacing:.4px;">RÉPUBLIQUE TOGOLAISE</div>
+          <div style="font-weight:800;text-transform:uppercase;color:#064e3b;letter-spacing:.4px;">RÉPUBLIQUE TOGOLAISE</div>
           <div style="font-style:italic;color:#374151;">Travail · Liberté · Patrie</div>
           <div style="font-weight:600;color:#374151;">Ministère des Enseignements</div>
         </div>
         <div style="text-align:right;">
-          <div style="font-style:italic;color:#1e40af;font-weight:600;">"L'excellence avant tout"</div>
+          <div style="font-style:italic;color:#065f46;font-weight:600;">"L'excellence avant tout"</div>
         </div>
       </div>
 
@@ -363,8 +363,8 @@ exports[`rendu des bulletins (instantané) > model1 : impression de toute la cla
           <td class="center" style="font-size:8pt;color:#6b7280;">12.00</td>
           <td class="center" style="color:#059669;font-size:8.5pt;">60.00</td>
           <td class="appreciate">Bon travail</td>
-          <td class="center sig-cell"><div style="font-family:'Brush Script MT',cursive;font-size:9pt;color:#1e3a5f;">M. Kodjo</div>
-           <div style="font-size:6pt;color:#2563eb;">✓ Signé</div></td>
+          <td class="center sig-cell"><div style="font-family:'Brush Script MT',cursive;font-size:9pt;color:#064e3b;">M. Kodjo</div>
+           <div style="font-size:6pt;color:#047857;">✓ Signé</div></td>
         </tr>
         <tr>
           <td class="subj-name">Français<br>
@@ -380,7 +380,7 @@ exports[`rendu des bulletins (instantané) > model1 : impression de toute la cla
           <td class="appreciate"></td>
           <td class="center sig-cell"><span style="color:#d1d5db;font-size:7pt;">—</span></td>
         </tr>
-      <tr style="background:#1e3a5f !important;">
+      <tr style="background:#064e3b !important;">
         <td colspan="6" style="font-weight:bold;color:white;font-size:9pt;">TOTAL GÉNÉRAL</td>
         <td class="center" style="font-weight:bold;color:white;font-size:11pt;">13.29/20</td>
         <td class="center" style="color:white;font-size:8pt;">10.93</td>
@@ -403,11 +403,11 @@ exports[`rendu des bulletins (instantané) > model1 : impression de toute la cla
   <div class="scale-legend keep"><b>Mention (moyenne générale) :</b> Excellent ≥ 18 · Félicitations ≥ 16 · Tableau d'honneur ≥ 14 · Encouragements ≥ 12 · Passable ≥ 10 · Insuffisant &lt; 10<br><b>Décision :</b> ADMIS(E) ≥ 12 · À SUIVRE ≥ 8 · EN DIFFICULTÉ &lt; 8</div>
 
   <div class="council-box keep">
-    <div style="font-size:7.5pt;font-weight:700;color:#1e40af;text-transform:uppercase;margin-bottom:5px;">Appréciation du conseil de classe / Prof. principal</div>
-    <div style="font-family:'Brush Script MT',cursive;font-size:12pt;color:#1e3a5f;min-height:22px;border-bottom:1px solid #cbd5e1;padding-bottom:3px;">
+    <div style="font-size:7.5pt;font-weight:700;color:#065f46;text-transform:uppercase;margin-bottom:5px;">Appréciation du conseil de classe / Prof. principal</div>
+    <div style="font-family:'Brush Script MT',cursive;font-size:12pt;color:#064e3b;min-height:22px;border-bottom:1px solid #cbd5e1;padding-bottom:3px;">
       M. Kodjo
     </div>
-    <div style="font-size:6.5pt;color:#2563eb;margin-top:3px;">✓ M. Kodjo — 15/01/2026</div>
+    <div style="font-size:6.5pt;color:#047857;margin-top:3px;">✓ M. Kodjo — 15/01/2026</div>
   </div>
 
   <div class="signatures">
@@ -416,9 +416,9 @@ exports[`rendu des bulletins (instantané) > model1 : impression de toute la cla
       <div style="font-size:7pt;font-weight:700;color:#64748b;text-transform:uppercase;letter-spacing:.06em;margin-bottom:4px;">Signature du Directeur</div>
       <div style="flex:1;display:flex;align-items:center;justify-content:center;">
         <div style="text-align:center;">
-          <div style="font-family:'Brush Script MT','Segoe Script',cursive;font-size:13pt;color:#1e3a5f;line-height:1.1;border-bottom:1.5px solid #94a3b8;padding-bottom:3px;min-width:110px;">Mme Adjovi</div>
+          <div style="font-family:'Brush Script MT','Segoe Script',cursive;font-size:13pt;color:#064e3b;line-height:1.1;border-bottom:1.5px solid #94a3b8;padding-bottom:3px;min-width:110px;">Mme Adjovi</div>
          <div style="font-size:7pt;color:#64748b;margin-top:3px;">Directeur — 15/01/2026</div>
-         <div style="margin-top:4px;display:inline-block;background:#dbeafe;color:#1d4ed8;font-size:6pt;font-weight:700;padding:1px 6px;border-radius:20px;">✓ Signé numériquement</div>
+         <div style="margin-top:4px;display:inline-block;background:#d1fae5;color:#065f46;font-size:6pt;font-weight:700;padding:1px 6px;border-radius:20px;">✓ Signé numériquement</div>
         </div>
       </div>
     </div>
@@ -427,9 +427,9 @@ exports[`rendu des bulletins (instantané) > model1 : impression de toute la cla
       <div style="font-size:7pt;font-weight:700;color:#64748b;text-transform:uppercase;letter-spacing:.06em;margin-bottom:4px;">Visa du Prof. Principal</div>
       <div style="flex:1;display:flex;align-items:center;justify-content:center;">
         <div style="text-align:center;">
-          <div style="font-family:'Brush Script MT','Segoe Script',cursive;font-size:13pt;color:#1e3a5f;line-height:1.1;border-bottom:1.5px solid #94a3b8;padding-bottom:3px;min-width:110px;">M. Kodjo</div>
+          <div style="font-family:'Brush Script MT','Segoe Script',cursive;font-size:13pt;color:#064e3b;line-height:1.1;border-bottom:1.5px solid #94a3b8;padding-bottom:3px;min-width:110px;">M. Kodjo</div>
          <div style="font-size:7pt;color:#64748b;margin-top:3px;">Prof. Principal — 15/01/2026</div>
-         <div style="margin-top:4px;display:inline-block;background:#dbeafe;color:#1d4ed8;font-size:6pt;font-weight:700;padding:1px 6px;border-radius:20px;">✓ Signé numériquement</div>
+         <div style="margin-top:4px;display:inline-block;background:#d1fae5;color:#065f46;font-size:6pt;font-weight:700;padding:1px 6px;border-radius:20px;">✓ Signé numériquement</div>
         </div>
       </div>
     </div>
@@ -449,14 +449,14 @@ exports[`rendu des bulletins (instantané) > model1 : impression de toute la cla
 </div></div><div style="page-break-after:always;"><div class="page">
 
   
-      <div style="display:flex;justify-content:space-between;align-items:flex-start;font-size:7pt;line-height:1.45;border-bottom:1px solid #bfdbfe;padding-bottom:5px;margin-bottom:6px;">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;font-size:7pt;line-height:1.45;border-bottom:1px solid #a7f3d0;padding-bottom:5px;margin-bottom:6px;">
         <div>
-          <div style="font-weight:800;text-transform:uppercase;color:#1e3a5f;letter-spacing:.4px;">RÉPUBLIQUE TOGOLAISE</div>
+          <div style="font-weight:800;text-transform:uppercase;color:#064e3b;letter-spacing:.4px;">RÉPUBLIQUE TOGOLAISE</div>
           <div style="font-style:italic;color:#374151;">Travail · Liberté · Patrie</div>
           <div style="font-weight:600;color:#374151;">Ministère des Enseignements</div>
         </div>
         <div style="text-align:right;">
-          <div style="font-style:italic;color:#1e40af;font-weight:600;">"L'excellence avant tout"</div>
+          <div style="font-style:italic;color:#065f46;font-weight:600;">"L'excellence avant tout"</div>
         </div>
       </div>
 
@@ -521,8 +521,8 @@ exports[`rendu des bulletins (instantané) > model1 : impression de toute la cla
           <td class="center" style="font-size:8pt;color:#6b7280;">12.00</td>
           <td class="center" style="color:#d97706;font-size:8.5pt;">36.00</td>
           <td class="appreciate"></td>
-          <td class="center sig-cell"><div style="font-family:'Brush Script MT',cursive;font-size:9pt;color:#1e3a5f;">M. Kodjo</div>
-           <div style="font-size:6pt;color:#2563eb;">✓ Signé</div></td>
+          <td class="center sig-cell"><div style="font-family:'Brush Script MT',cursive;font-size:9pt;color:#064e3b;">M. Kodjo</div>
+           <div style="font-size:6pt;color:#047857;">✓ Signé</div></td>
         </tr>
         <tr>
           <td class="subj-name">Français<br>
@@ -538,7 +538,7 @@ exports[`rendu des bulletins (instantané) > model1 : impression de toute la cla
           <td class="appreciate"></td>
           <td class="center sig-cell"><span style="color:#d1d5db;font-size:7pt;">—</span></td>
         </tr>
-      <tr style="background:#1e3a5f !important;">
+      <tr style="background:#064e3b !important;">
         <td colspan="6" style="font-weight:bold;color:white;font-size:9pt;">TOTAL GÉNÉRAL</td>
         <td class="center" style="font-weight:bold;color:white;font-size:11pt;">8.57/20</td>
         <td class="center" style="color:white;font-size:8pt;">10.93</td>
@@ -561,11 +561,11 @@ exports[`rendu des bulletins (instantané) > model1 : impression de toute la cla
   <div class="scale-legend keep"><b>Mention (moyenne générale) :</b> Excellent ≥ 18 · Félicitations ≥ 16 · Tableau d'honneur ≥ 14 · Encouragements ≥ 12 · Passable ≥ 10 · Insuffisant &lt; 10<br><b>Décision :</b> ADMIS(E) ≥ 12 · À SUIVRE ≥ 8 · EN DIFFICULTÉ &lt; 8</div>
 
   <div class="council-box keep">
-    <div style="font-size:7.5pt;font-weight:700;color:#1e40af;text-transform:uppercase;margin-bottom:5px;">Appréciation du conseil de classe / Prof. principal</div>
-    <div style="font-family:'Brush Script MT',cursive;font-size:12pt;color:#1e3a5f;min-height:22px;border-bottom:1px solid #cbd5e1;padding-bottom:3px;">
+    <div style="font-size:7.5pt;font-weight:700;color:#065f46;text-transform:uppercase;margin-bottom:5px;">Appréciation du conseil de classe / Prof. principal</div>
+    <div style="font-family:'Brush Script MT',cursive;font-size:12pt;color:#064e3b;min-height:22px;border-bottom:1px solid #cbd5e1;padding-bottom:3px;">
       M. Kodjo
     </div>
-    <div style="font-size:6.5pt;color:#2563eb;margin-top:3px;">✓ M. Kodjo — 15/01/2026</div>
+    <div style="font-size:6.5pt;color:#047857;margin-top:3px;">✓ M. Kodjo — 15/01/2026</div>
   </div>
 
   <div class="signatures">
@@ -574,9 +574,9 @@ exports[`rendu des bulletins (instantané) > model1 : impression de toute la cla
       <div style="font-size:7pt;font-weight:700;color:#64748b;text-transform:uppercase;letter-spacing:.06em;margin-bottom:4px;">Signature du Directeur</div>
       <div style="flex:1;display:flex;align-items:center;justify-content:center;">
         <div style="text-align:center;">
-          <div style="font-family:'Brush Script MT','Segoe Script',cursive;font-size:13pt;color:#1e3a5f;line-height:1.1;border-bottom:1.5px solid #94a3b8;padding-bottom:3px;min-width:110px;">Mme Adjovi</div>
+          <div style="font-family:'Brush Script MT','Segoe Script',cursive;font-size:13pt;color:#064e3b;line-height:1.1;border-bottom:1.5px solid #94a3b8;padding-bottom:3px;min-width:110px;">Mme Adjovi</div>
          <div style="font-size:7pt;color:#64748b;margin-top:3px;">Directeur — 15/01/2026</div>
-         <div style="margin-top:4px;display:inline-block;background:#dbeafe;color:#1d4ed8;font-size:6pt;font-weight:700;padding:1px 6px;border-radius:20px;">✓ Signé numériquement</div>
+         <div style="margin-top:4px;display:inline-block;background:#d1fae5;color:#065f46;font-size:6pt;font-weight:700;padding:1px 6px;border-radius:20px;">✓ Signé numériquement</div>
         </div>
       </div>
     </div>
@@ -585,9 +585,9 @@ exports[`rendu des bulletins (instantané) > model1 : impression de toute la cla
       <div style="font-size:7pt;font-weight:700;color:#64748b;text-transform:uppercase;letter-spacing:.06em;margin-bottom:4px;">Visa du Prof. Principal</div>
       <div style="flex:1;display:flex;align-items:center;justify-content:center;">
         <div style="text-align:center;">
-          <div style="font-family:'Brush Script MT','Segoe Script',cursive;font-size:13pt;color:#1e3a5f;line-height:1.1;border-bottom:1.5px solid #94a3b8;padding-bottom:3px;min-width:110px;">M. Kodjo</div>
+          <div style="font-family:'Brush Script MT','Segoe Script',cursive;font-size:13pt;color:#064e3b;line-height:1.1;border-bottom:1.5px solid #94a3b8;padding-bottom:3px;min-width:110px;">M. Kodjo</div>
          <div style="font-size:7pt;color:#64748b;margin-top:3px;">Prof. Principal — 15/01/2026</div>
-         <div style="margin-top:4px;display:inline-block;background:#dbeafe;color:#1d4ed8;font-size:6pt;font-weight:700;padding:1px 6px;border-radius:20px;">✓ Signé numériquement</div>
+         <div style="margin-top:4px;display:inline-block;background:#d1fae5;color:#065f46;font-size:6pt;font-weight:700;padding:1px 6px;border-radius:20px;">✓ Signé numériquement</div>
         </div>
       </div>
     </div>
@@ -607,14 +607,14 @@ exports[`rendu des bulletins (instantané) > model1 : impression de toute la cla
 </div></div><div style="page-break-after:always;"><div class="page">
 
   
-      <div style="display:flex;justify-content:space-between;align-items:flex-start;font-size:7pt;line-height:1.45;border-bottom:1px solid #bfdbfe;padding-bottom:5px;margin-bottom:6px;">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;font-size:7pt;line-height:1.45;border-bottom:1px solid #a7f3d0;padding-bottom:5px;margin-bottom:6px;">
         <div>
-          <div style="font-weight:800;text-transform:uppercase;color:#1e3a5f;letter-spacing:.4px;">RÉPUBLIQUE TOGOLAISE</div>
+          <div style="font-weight:800;text-transform:uppercase;color:#064e3b;letter-spacing:.4px;">RÉPUBLIQUE TOGOLAISE</div>
           <div style="font-style:italic;color:#374151;">Travail · Liberté · Patrie</div>
           <div style="font-weight:600;color:#374151;">Ministère des Enseignements</div>
         </div>
         <div style="text-align:right;">
-          <div style="font-style:italic;color:#1e40af;font-weight:600;">"L'excellence avant tout"</div>
+          <div style="font-style:italic;color:#065f46;font-weight:600;">"L'excellence avant tout"</div>
         </div>
       </div>
 
@@ -667,7 +667,7 @@ exports[`rendu des bulletins (instantané) > model1 : impression de toute la cla
     </thead>
     <tbody>
       
-      <tr style="background:#1e3a5f !important;">
+      <tr style="background:#064e3b !important;">
         <td colspan="6" style="font-weight:bold;color:white;font-size:9pt;">TOTAL GÉNÉRAL</td>
         <td class="center" style="font-weight:bold;color:white;font-size:11pt;">0.00/20</td>
         <td class="center" style="color:white;font-size:8pt;">10.93</td>
@@ -690,11 +690,11 @@ exports[`rendu des bulletins (instantané) > model1 : impression de toute la cla
   <div class="scale-legend keep"><b>Mention (moyenne générale) :</b> Excellent ≥ 18 · Félicitations ≥ 16 · Tableau d'honneur ≥ 14 · Encouragements ≥ 12 · Passable ≥ 10 · Insuffisant &lt; 10<br><b>Décision :</b> ADMIS(E) ≥ 12 · À SUIVRE ≥ 8 · EN DIFFICULTÉ &lt; 8</div>
 
   <div class="council-box keep">
-    <div style="font-size:7.5pt;font-weight:700;color:#1e40af;text-transform:uppercase;margin-bottom:5px;">Appréciation du conseil de classe / Prof. principal</div>
-    <div style="font-family:'Brush Script MT',cursive;font-size:12pt;color:#1e3a5f;min-height:22px;border-bottom:1px solid #cbd5e1;padding-bottom:3px;">
+    <div style="font-size:7.5pt;font-weight:700;color:#065f46;text-transform:uppercase;margin-bottom:5px;">Appréciation du conseil de classe / Prof. principal</div>
+    <div style="font-family:'Brush Script MT',cursive;font-size:12pt;color:#064e3b;min-height:22px;border-bottom:1px solid #cbd5e1;padding-bottom:3px;">
       M. Kodjo
     </div>
-    <div style="font-size:6.5pt;color:#2563eb;margin-top:3px;">✓ M. Kodjo — 15/01/2026</div>
+    <div style="font-size:6.5pt;color:#047857;margin-top:3px;">✓ M. Kodjo — 15/01/2026</div>
   </div>
 
   <div class="signatures">
@@ -703,9 +703,9 @@ exports[`rendu des bulletins (instantané) > model1 : impression de toute la cla
       <div style="font-size:7pt;font-weight:700;color:#64748b;text-transform:uppercase;letter-spacing:.06em;margin-bottom:4px;">Signature du Directeur</div>
       <div style="flex:1;display:flex;align-items:center;justify-content:center;">
         <div style="text-align:center;">
-          <div style="font-family:'Brush Script MT','Segoe Script',cursive;font-size:13pt;color:#1e3a5f;line-height:1.1;border-bottom:1.5px solid #94a3b8;padding-bottom:3px;min-width:110px;">Mme Adjovi</div>
+          <div style="font-family:'Brush Script MT','Segoe Script',cursive;font-size:13pt;color:#064e3b;line-height:1.1;border-bottom:1.5px solid #94a3b8;padding-bottom:3px;min-width:110px;">Mme Adjovi</div>
          <div style="font-size:7pt;color:#64748b;margin-top:3px;">Directeur — 15/01/2026</div>
-         <div style="margin-top:4px;display:inline-block;background:#dbeafe;color:#1d4ed8;font-size:6pt;font-weight:700;padding:1px 6px;border-radius:20px;">✓ Signé numériquement</div>
+         <div style="margin-top:4px;display:inline-block;background:#d1fae5;color:#065f46;font-size:6pt;font-weight:700;padding:1px 6px;border-radius:20px;">✓ Signé numériquement</div>
         </div>
       </div>
     </div>
@@ -714,9 +714,9 @@ exports[`rendu des bulletins (instantané) > model1 : impression de toute la cla
       <div style="font-size:7pt;font-weight:700;color:#64748b;text-transform:uppercase;letter-spacing:.06em;margin-bottom:4px;">Visa du Prof. Principal</div>
       <div style="flex:1;display:flex;align-items:center;justify-content:center;">
         <div style="text-align:center;">
-          <div style="font-family:'Brush Script MT','Segoe Script',cursive;font-size:13pt;color:#1e3a5f;line-height:1.1;border-bottom:1.5px solid #94a3b8;padding-bottom:3px;min-width:110px;">M. Kodjo</div>
+          <div style="font-family:'Brush Script MT','Segoe Script',cursive;font-size:13pt;color:#064e3b;line-height:1.1;border-bottom:1.5px solid #94a3b8;padding-bottom:3px;min-width:110px;">M. Kodjo</div>
          <div style="font-size:7pt;color:#64748b;margin-top:3px;">Prof. Principal — 15/01/2026</div>
-         <div style="margin-top:4px;display:inline-block;background:#dbeafe;color:#1d4ed8;font-size:6pt;font-weight:700;padding:1px 6px;border-radius:20px;">✓ Signé numériquement</div>
+         <div style="margin-top:4px;display:inline-block;background:#d1fae5;color:#065f46;font-size:6pt;font-weight:700;padding:1px 6px;border-radius:20px;">✓ Signé numériquement</div>
         </div>
       </div>
     </div>
@@ -745,8 +745,8 @@ exports[`rendu des bulletins (instantané) > model2 : impression d'un élève 1`
   body { font-family: 'Segoe UI', Arial, sans-serif; background: #fff; color: #1e293b; font-size: 9pt; }
   .page { width: 210mm; min-height: 297mm; background: white; padding: 0 0 8mm; }
   @media print { .page { padding-bottom: 0; } }
-  .official-top { font-size: 6.5pt; padding: 4px 20px; border-bottom: 1px solid #bfdbfe; display: flex; justify-content: space-between; color: #374151; }
-  .top-banner { background: linear-gradient(135deg,#1e40af 0%,#3b82f6 50%,#06b6d4 100%); color:white; padding: 14px 20px 26px; }
+  .official-top { font-size: 6.5pt; padding: 4px 20px; border-bottom: 1px solid #a7f3d0; display: flex; justify-content: space-between; color: #374151; }
+  .top-banner { background: linear-gradient(135deg,#065f46 0%,#059669 50%,#34d399 100%); color:white; padding: 14px 20px 26px; }
   .top-row { display: flex; justify-content: space-between; align-items: center; }
   .school-name { font-size: 15pt; font-weight: 700; letter-spacing: .5px; }
   .school-sub  { font-size: 8pt; opacity: .85; margin-top: 1px; }
@@ -754,12 +754,12 @@ exports[`rendu des bulletins (instantané) > model2 : impression d'un élève 1`
   .trimestre-badge { background: rgba(255,255,255,.2); border: 1px solid rgba(255,255,255,.4); padding: 5px 12px; border-radius: 20px; font-weight: 600; font-size: 9pt; }
   .logo-img { width: 52px; height: 52px; object-fit: contain; border-radius: 8px; background: white; padding: 3px; }
   .student-card { display: flex; align-items: center; gap: 14px; background: white; margin: 0 16px; margin-top: -16px; border-radius: 10px; padding: 10px 16px; box-shadow: 0 4px 14px rgba(0,0,0,.12); }
-  .student-avatar { width: 44px; height: 44px; background: linear-gradient(135deg,#3b82f6,#06b6d4); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: white; font-size: 14pt; font-weight: 700; flex-shrink: 0; }
+  .student-avatar { width: 44px; height: 44px; background: linear-gradient(135deg,#059669,#34d399); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: white; font-size: 14pt; font-weight: 700; flex-shrink: 0; }
   .student-name { font-size: 12pt; font-weight: 700; color: #1e293b; }
   .student-meta { font-size: 8pt; color: #64748b; margin-top: 1px; }
   .student-stats { display: flex; gap: 10px; margin-left: auto; align-items: center; }
   .stat-pill { text-align: center; background: #f1f5f9; padding: 6px 12px; border-radius: 8px; }
-  .stat-val { font-size: 12pt; font-weight: 800; color: #1e40af; }
+  .stat-val { font-size: 12pt; font-weight: 800; color: #065f46; }
   .stat-lbl { font-size: 6.5pt; color: #94a3b8; text-transform: uppercase; font-weight: 600; }
   .mention-bar { margin: 10px 16px 8px; border-radius: 0 6px 6px 0; padding: 8px 14px; display: flex; justify-content: space-between; align-items: center; }
   .mention-text { font-size: 11pt; font-weight: 700; }
@@ -778,7 +778,7 @@ exports[`rendu des bulletins (instantané) > model2 : impression d'un élève 1`
   .graph-section { margin: 0 16px 10px; background: #f8fafc; border-radius: 8px; padding: 10px; }
   .class-stats { display: grid; grid-template-columns: repeat(6,1fr); gap: 6px; margin: 0 16px 10px; }
   .cstat { background: #f8fafc; border-radius: 7px; padding: 8px; text-align: center; }
-  .cstat-val { font-size: 12pt; font-weight: 800; color: #1e40af; }
+  .cstat-val { font-size: 12pt; font-weight: 800; color: #065f46; }
   .cstat-lbl { font-size: 6.5pt; color: #94a3b8; text-transform: uppercase; }
   .sigs { display: grid; grid-template-columns: repeat(3,1fr); gap: 8px; margin: 0 16px 12px; }
   .footer { background: #f1f5f9; padding: 6px 16px; font-size: 7pt; color: #94a3b8; display: flex; justify-content: space-between; }
@@ -807,11 +807,11 @@ exports[`rendu des bulletins (instantané) > model2 : impression d'un élève 1`
 
   <div class="official-top">
     <div>
-      <span style="font-weight:800;text-transform:uppercase;color:#1e3a5f;">RÉPUBLIQUE TOGOLAISE</span>
+      <span style="font-weight:800;text-transform:uppercase;color:#064e3b;">RÉPUBLIQUE TOGOLAISE</span>
       <span style="font-style:italic;margin-left:6px;">Travail · Liberté · Patrie</span>
       <span style="font-weight:600;margin-left:8px;">| Ministère des Enseignements</span>
     </div>
-    <div style="font-style:italic;color:#1e40af;">"L'excellence avant tout"</div>
+    <div style="font-style:italic;color:#065f46;">"L'excellence avant tout"</div>
   </div>
 
   <div class="top-banner">
@@ -852,7 +852,7 @@ exports[`rendu des bulletins (instantané) > model2 : impression d'un élève 1`
     <div class="cstat"><div class="cstat-val">13.29</div><div class="cstat-lbl">Meilleure</div></div>
     <div class="cstat"><div class="cstat-val">8.57</div><div class="cstat-lbl">Plus basse</div></div>
     <div class="cstat"><div class="cstat-val">7</div><div class="cstat-lbl">Total coeff.</div></div>
-    <div class="cstat" style="background:#f8fafc;"><div class="cstat-val" style="color:#1e40af;">2</div><div class="cstat-lbl">Absences (dont 2 injust.)</div></div>
+    <div class="cstat" style="background:#f8fafc;"><div class="cstat-val" style="color:#065f46;">2</div><div class="cstat-lbl">Absences (dont 2 injust.)</div></div>
     <div class="cstat"><div class="cstat-val" style="color:#d97706;">1</div><div class="cstat-lbl">Retards</div></div>
   </div>
 
@@ -881,8 +881,8 @@ exports[`rendu des bulletins (instantané) > model2 : impression d'un élève 1`
             <span class="grade-lbl" style="color:#059669;">Bien</span>
           </div>
           <div style="width:82px;text-align:center;flex-shrink:0;font-size:7.5pt;">
-            <div style="font-family:'Brush Script MT',cursive;font-size:9pt;color:#1e3a5f;">M. Kodjo</div>
-             <div style="font-size:5.5pt;color:#2563eb;">✓ Signé</div>
+            <div style="font-family:'Brush Script MT',cursive;font-size:9pt;color:#064e3b;">M. Kodjo</div>
+             <div style="font-size:5.5pt;color:#047857;">✓ Signé</div>
           </div>
           <div style="width:80px;font-size:7pt;color:#475569;font-style:italic;flex-shrink:0;">Bon travail</div>
         </div>
@@ -929,9 +929,9 @@ exports[`rendu des bulletins (instantané) > model2 : impression d'un élève 1`
     </div>
   </div>
 
-  <div class="keep" style="margin:0 16px 10px;border:1.5px solid #3b82f6;border-radius:8px;padding:8px 14px;background:#eff6ff;">
-    <div style="font-size:7.5pt;font-weight:700;color:#1d4ed8;text-transform:uppercase;margin-bottom:5px;">Appréciation du conseil de classe</div>
-    <div style="font-size:10pt;color:#1e3a5f;">Trimestre sérieux.</div>
+  <div class="keep" style="margin:0 16px 10px;border:1.5px solid #059669;border-radius:8px;padding:8px 14px;background:#ecfdf5;">
+    <div style="font-size:7.5pt;font-weight:700;color:#065f46;text-transform:uppercase;margin-bottom:5px;">Appréciation du conseil de classe</div>
+    <div style="font-size:10pt;color:#064e3b;">Trimestre sérieux.</div>
   </div>
 
   <div class="sigs">
@@ -940,9 +940,9 @@ exports[`rendu des bulletins (instantané) > model2 : impression d'un élève 1`
       <div style="font-size:7pt;font-weight:700;color:#64748b;text-transform:uppercase;letter-spacing:.06em;margin-bottom:4px;">Signature du Directeur</div>
       <div style="flex:1;display:flex;align-items:center;justify-content:center;">
         <div style="text-align:center;">
-          <div style="font-family:'Brush Script MT','Segoe Script',cursive;font-size:13pt;color:#1e3a5f;line-height:1.1;border-bottom:1.5px solid #94a3b8;padding-bottom:3px;min-width:110px;">Mme Adjovi</div>
+          <div style="font-family:'Brush Script MT','Segoe Script',cursive;font-size:13pt;color:#064e3b;line-height:1.1;border-bottom:1.5px solid #94a3b8;padding-bottom:3px;min-width:110px;">Mme Adjovi</div>
          <div style="font-size:7pt;color:#64748b;margin-top:3px;">Directeur — 15/01/2026</div>
-         <div style="margin-top:4px;display:inline-block;background:#dbeafe;color:#1d4ed8;font-size:6pt;font-weight:700;padding:1px 6px;border-radius:20px;">✓ Signé numériquement</div>
+         <div style="margin-top:4px;display:inline-block;background:#d1fae5;color:#065f46;font-size:6pt;font-weight:700;padding:1px 6px;border-radius:20px;">✓ Signé numériquement</div>
         </div>
       </div>
     </div>
@@ -951,9 +951,9 @@ exports[`rendu des bulletins (instantané) > model2 : impression d'un élève 1`
       <div style="font-size:7pt;font-weight:700;color:#64748b;text-transform:uppercase;letter-spacing:.06em;margin-bottom:4px;">Visa du Prof. Principal</div>
       <div style="flex:1;display:flex;align-items:center;justify-content:center;">
         <div style="text-align:center;">
-          <div style="font-family:'Brush Script MT','Segoe Script',cursive;font-size:13pt;color:#1e3a5f;line-height:1.1;border-bottom:1.5px solid #94a3b8;padding-bottom:3px;min-width:110px;">M. Kodjo</div>
+          <div style="font-family:'Brush Script MT','Segoe Script',cursive;font-size:13pt;color:#064e3b;line-height:1.1;border-bottom:1.5px solid #94a3b8;padding-bottom:3px;min-width:110px;">M. Kodjo</div>
          <div style="font-size:7pt;color:#64748b;margin-top:3px;">Prof. Principal — 15/01/2026</div>
-         <div style="margin-top:4px;display:inline-block;background:#dbeafe;color:#1d4ed8;font-size:6pt;font-weight:700;padding:1px 6px;border-radius:20px;">✓ Signé numériquement</div>
+         <div style="margin-top:4px;display:inline-block;background:#d1fae5;color:#065f46;font-size:6pt;font-weight:700;padding:1px 6px;border-radius:20px;">✓ Signé numériquement</div>
         </div>
       </div>
     </div>
@@ -985,8 +985,8 @@ exports[`rendu des bulletins (instantané) > model2 : impression de toute la cla
   body { font-family: 'Segoe UI', Arial, sans-serif; background: #fff; color: #1e293b; font-size: 9pt; }
   .page { width: 210mm; min-height: 297mm; background: white; padding: 0 0 8mm; }
   @media print { .page { padding-bottom: 0; } }
-  .official-top { font-size: 6.5pt; padding: 4px 20px; border-bottom: 1px solid #bfdbfe; display: flex; justify-content: space-between; color: #374151; }
-  .top-banner { background: linear-gradient(135deg,#1e40af 0%,#3b82f6 50%,#06b6d4 100%); color:white; padding: 14px 20px 26px; }
+  .official-top { font-size: 6.5pt; padding: 4px 20px; border-bottom: 1px solid #a7f3d0; display: flex; justify-content: space-between; color: #374151; }
+  .top-banner { background: linear-gradient(135deg,#065f46 0%,#059669 50%,#34d399 100%); color:white; padding: 14px 20px 26px; }
   .top-row { display: flex; justify-content: space-between; align-items: center; }
   .school-name { font-size: 15pt; font-weight: 700; letter-spacing: .5px; }
   .school-sub  { font-size: 8pt; opacity: .85; margin-top: 1px; }
@@ -994,12 +994,12 @@ exports[`rendu des bulletins (instantané) > model2 : impression de toute la cla
   .trimestre-badge { background: rgba(255,255,255,.2); border: 1px solid rgba(255,255,255,.4); padding: 5px 12px; border-radius: 20px; font-weight: 600; font-size: 9pt; }
   .logo-img { width: 52px; height: 52px; object-fit: contain; border-radius: 8px; background: white; padding: 3px; }
   .student-card { display: flex; align-items: center; gap: 14px; background: white; margin: 0 16px; margin-top: -16px; border-radius: 10px; padding: 10px 16px; box-shadow: 0 4px 14px rgba(0,0,0,.12); }
-  .student-avatar { width: 44px; height: 44px; background: linear-gradient(135deg,#3b82f6,#06b6d4); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: white; font-size: 14pt; font-weight: 700; flex-shrink: 0; }
+  .student-avatar { width: 44px; height: 44px; background: linear-gradient(135deg,#059669,#34d399); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: white; font-size: 14pt; font-weight: 700; flex-shrink: 0; }
   .student-name { font-size: 12pt; font-weight: 700; color: #1e293b; }
   .student-meta { font-size: 8pt; color: #64748b; margin-top: 1px; }
   .student-stats { display: flex; gap: 10px; margin-left: auto; align-items: center; }
   .stat-pill { text-align: center; background: #f1f5f9; padding: 6px 12px; border-radius: 8px; }
-  .stat-val { font-size: 12pt; font-weight: 800; color: #1e40af; }
+  .stat-val { font-size: 12pt; font-weight: 800; color: #065f46; }
   .stat-lbl { font-size: 6.5pt; color: #94a3b8; text-transform: uppercase; font-weight: 600; }
   .mention-bar { margin: 10px 16px 8px; border-radius: 0 6px 6px 0; padding: 8px 14px; display: flex; justify-content: space-between; align-items: center; }
   .mention-text { font-size: 11pt; font-weight: 700; }
@@ -1018,7 +1018,7 @@ exports[`rendu des bulletins (instantané) > model2 : impression de toute la cla
   .graph-section { margin: 0 16px 10px; background: #f8fafc; border-radius: 8px; padding: 10px; }
   .class-stats { display: grid; grid-template-columns: repeat(6,1fr); gap: 6px; margin: 0 16px 10px; }
   .cstat { background: #f8fafc; border-radius: 7px; padding: 8px; text-align: center; }
-  .cstat-val { font-size: 12pt; font-weight: 800; color: #1e40af; }
+  .cstat-val { font-size: 12pt; font-weight: 800; color: #065f46; }
   .cstat-lbl { font-size: 6.5pt; color: #94a3b8; text-transform: uppercase; }
   .sigs { display: grid; grid-template-columns: repeat(3,1fr); gap: 8px; margin: 0 16px 12px; }
   .footer { background: #f1f5f9; padding: 6px 16px; font-size: 7pt; color: #94a3b8; display: flex; justify-content: space-between; }
@@ -1048,11 +1048,11 @@ exports[`rendu des bulletins (instantané) > model2 : impression de toute la cla
 
   <div class="official-top">
     <div>
-      <span style="font-weight:800;text-transform:uppercase;color:#1e3a5f;">RÉPUBLIQUE TOGOLAISE</span>
+      <span style="font-weight:800;text-transform:uppercase;color:#064e3b;">RÉPUBLIQUE TOGOLAISE</span>
       <span style="font-style:italic;margin-left:6px;">Travail · Liberté · Patrie</span>
       <span style="font-weight:600;margin-left:8px;">| Ministère des Enseignements</span>
     </div>
-    <div style="font-style:italic;color:#1e40af;">"L'excellence avant tout"</div>
+    <div style="font-style:italic;color:#065f46;">"L'excellence avant tout"</div>
   </div>
 
   <div class="top-banner">
@@ -1093,7 +1093,7 @@ exports[`rendu des bulletins (instantané) > model2 : impression de toute la cla
     <div class="cstat"><div class="cstat-val">13.29</div><div class="cstat-lbl">Meilleure</div></div>
     <div class="cstat"><div class="cstat-val">8.57</div><div class="cstat-lbl">Plus basse</div></div>
     <div class="cstat"><div class="cstat-val">7</div><div class="cstat-lbl">Total coeff.</div></div>
-    <div class="cstat" style="background:#f8fafc;"><div class="cstat-val" style="color:#1e40af;">2</div><div class="cstat-lbl">Absences (dont 2 injust.)</div></div>
+    <div class="cstat" style="background:#f8fafc;"><div class="cstat-val" style="color:#065f46;">2</div><div class="cstat-lbl">Absences (dont 2 injust.)</div></div>
     <div class="cstat"><div class="cstat-val" style="color:#d97706;">1</div><div class="cstat-lbl">Retards</div></div>
   </div>
 
@@ -1122,8 +1122,8 @@ exports[`rendu des bulletins (instantané) > model2 : impression de toute la cla
             <span class="grade-lbl" style="color:#059669;">Bien</span>
           </div>
           <div style="width:82px;text-align:center;flex-shrink:0;font-size:7.5pt;">
-            <div style="font-family:'Brush Script MT',cursive;font-size:9pt;color:#1e3a5f;">M. Kodjo</div>
-             <div style="font-size:5.5pt;color:#2563eb;">✓ Signé</div>
+            <div style="font-family:'Brush Script MT',cursive;font-size:9pt;color:#064e3b;">M. Kodjo</div>
+             <div style="font-size:5.5pt;color:#047857;">✓ Signé</div>
           </div>
           <div style="width:80px;font-size:7pt;color:#475569;font-style:italic;flex-shrink:0;">Bon travail</div>
         </div>
@@ -1170,8 +1170,8 @@ exports[`rendu des bulletins (instantané) > model2 : impression de toute la cla
     </div>
   </div>
 
-  <div class="keep" style="margin:0 16px 10px;border:1.5px solid #3b82f6;border-radius:8px;padding:8px 14px;background:#eff6ff;">
-    <div style="font-size:7.5pt;font-weight:700;color:#1d4ed8;text-transform:uppercase;margin-bottom:5px;">Appréciation du conseil de classe</div>
+  <div class="keep" style="margin:0 16px 10px;border:1.5px solid #059669;border-radius:8px;padding:8px 14px;background:#ecfdf5;">
+    <div style="font-size:7.5pt;font-weight:700;color:#065f46;text-transform:uppercase;margin-bottom:5px;">Appréciation du conseil de classe</div>
     <div class="hand-lines"></div>
   </div>
 
@@ -1181,9 +1181,9 @@ exports[`rendu des bulletins (instantané) > model2 : impression de toute la cla
       <div style="font-size:7pt;font-weight:700;color:#64748b;text-transform:uppercase;letter-spacing:.06em;margin-bottom:4px;">Signature du Directeur</div>
       <div style="flex:1;display:flex;align-items:center;justify-content:center;">
         <div style="text-align:center;">
-          <div style="font-family:'Brush Script MT','Segoe Script',cursive;font-size:13pt;color:#1e3a5f;line-height:1.1;border-bottom:1.5px solid #94a3b8;padding-bottom:3px;min-width:110px;">Mme Adjovi</div>
+          <div style="font-family:'Brush Script MT','Segoe Script',cursive;font-size:13pt;color:#064e3b;line-height:1.1;border-bottom:1.5px solid #94a3b8;padding-bottom:3px;min-width:110px;">Mme Adjovi</div>
          <div style="font-size:7pt;color:#64748b;margin-top:3px;">Directeur — 15/01/2026</div>
-         <div style="margin-top:4px;display:inline-block;background:#dbeafe;color:#1d4ed8;font-size:6pt;font-weight:700;padding:1px 6px;border-radius:20px;">✓ Signé numériquement</div>
+         <div style="margin-top:4px;display:inline-block;background:#d1fae5;color:#065f46;font-size:6pt;font-weight:700;padding:1px 6px;border-radius:20px;">✓ Signé numériquement</div>
         </div>
       </div>
     </div>
@@ -1192,9 +1192,9 @@ exports[`rendu des bulletins (instantané) > model2 : impression de toute la cla
       <div style="font-size:7pt;font-weight:700;color:#64748b;text-transform:uppercase;letter-spacing:.06em;margin-bottom:4px;">Visa du Prof. Principal</div>
       <div style="flex:1;display:flex;align-items:center;justify-content:center;">
         <div style="text-align:center;">
-          <div style="font-family:'Brush Script MT','Segoe Script',cursive;font-size:13pt;color:#1e3a5f;line-height:1.1;border-bottom:1.5px solid #94a3b8;padding-bottom:3px;min-width:110px;">M. Kodjo</div>
+          <div style="font-family:'Brush Script MT','Segoe Script',cursive;font-size:13pt;color:#064e3b;line-height:1.1;border-bottom:1.5px solid #94a3b8;padding-bottom:3px;min-width:110px;">M. Kodjo</div>
          <div style="font-size:7pt;color:#64748b;margin-top:3px;">Prof. Principal — 15/01/2026</div>
-         <div style="margin-top:4px;display:inline-block;background:#dbeafe;color:#1d4ed8;font-size:6pt;font-weight:700;padding:1px 6px;border-radius:20px;">✓ Signé numériquement</div>
+         <div style="margin-top:4px;display:inline-block;background:#d1fae5;color:#065f46;font-size:6pt;font-weight:700;padding:1px 6px;border-radius:20px;">✓ Signé numériquement</div>
         </div>
       </div>
     </div>
@@ -1218,11 +1218,11 @@ exports[`rendu des bulletins (instantané) > model2 : impression de toute la cla
 
   <div class="official-top">
     <div>
-      <span style="font-weight:800;text-transform:uppercase;color:#1e3a5f;">RÉPUBLIQUE TOGOLAISE</span>
+      <span style="font-weight:800;text-transform:uppercase;color:#064e3b;">RÉPUBLIQUE TOGOLAISE</span>
       <span style="font-style:italic;margin-left:6px;">Travail · Liberté · Patrie</span>
       <span style="font-weight:600;margin-left:8px;">| Ministère des Enseignements</span>
     </div>
-    <div style="font-style:italic;color:#1e40af;">"L'excellence avant tout"</div>
+    <div style="font-style:italic;color:#065f46;">"L'excellence avant tout"</div>
   </div>
 
   <div class="top-banner">
@@ -1263,7 +1263,7 @@ exports[`rendu des bulletins (instantané) > model2 : impression de toute la cla
     <div class="cstat"><div class="cstat-val">13.29</div><div class="cstat-lbl">Meilleure</div></div>
     <div class="cstat"><div class="cstat-val">8.57</div><div class="cstat-lbl">Plus basse</div></div>
     <div class="cstat"><div class="cstat-val">7</div><div class="cstat-lbl">Total coeff.</div></div>
-    <div class="cstat" style="background:#f8fafc;"><div class="cstat-val" style="color:#1e40af;">1</div><div class="cstat-lbl">Absences (dont 1 injust.)</div></div>
+    <div class="cstat" style="background:#f8fafc;"><div class="cstat-val" style="color:#065f46;">1</div><div class="cstat-lbl">Absences (dont 1 injust.)</div></div>
     <div class="cstat"><div class="cstat-val" style="color:#d97706;">0</div><div class="cstat-lbl">Retards</div></div>
   </div>
 
@@ -1292,8 +1292,8 @@ exports[`rendu des bulletins (instantané) > model2 : impression de toute la cla
             <span class="grade-lbl" style="color:#d97706;">Insuffisant</span>
           </div>
           <div style="width:82px;text-align:center;flex-shrink:0;font-size:7.5pt;">
-            <div style="font-family:'Brush Script MT',cursive;font-size:9pt;color:#1e3a5f;">M. Kodjo</div>
-             <div style="font-size:5.5pt;color:#2563eb;">✓ Signé</div>
+            <div style="font-family:'Brush Script MT',cursive;font-size:9pt;color:#064e3b;">M. Kodjo</div>
+             <div style="font-size:5.5pt;color:#047857;">✓ Signé</div>
           </div>
           <div style="width:80px;font-size:7pt;color:#475569;font-style:italic;flex-shrink:0;"></div>
         </div>
@@ -1340,8 +1340,8 @@ exports[`rendu des bulletins (instantané) > model2 : impression de toute la cla
     </div>
   </div>
 
-  <div class="keep" style="margin:0 16px 10px;border:1.5px solid #3b82f6;border-radius:8px;padding:8px 14px;background:#eff6ff;">
-    <div style="font-size:7.5pt;font-weight:700;color:#1d4ed8;text-transform:uppercase;margin-bottom:5px;">Appréciation du conseil de classe</div>
+  <div class="keep" style="margin:0 16px 10px;border:1.5px solid #059669;border-radius:8px;padding:8px 14px;background:#ecfdf5;">
+    <div style="font-size:7.5pt;font-weight:700;color:#065f46;text-transform:uppercase;margin-bottom:5px;">Appréciation du conseil de classe</div>
     <div class="hand-lines"></div>
   </div>
 
@@ -1351,9 +1351,9 @@ exports[`rendu des bulletins (instantané) > model2 : impression de toute la cla
       <div style="font-size:7pt;font-weight:700;color:#64748b;text-transform:uppercase;letter-spacing:.06em;margin-bottom:4px;">Signature du Directeur</div>
       <div style="flex:1;display:flex;align-items:center;justify-content:center;">
         <div style="text-align:center;">
-          <div style="font-family:'Brush Script MT','Segoe Script',cursive;font-size:13pt;color:#1e3a5f;line-height:1.1;border-bottom:1.5px solid #94a3b8;padding-bottom:3px;min-width:110px;">Mme Adjovi</div>
+          <div style="font-family:'Brush Script MT','Segoe Script',cursive;font-size:13pt;color:#064e3b;line-height:1.1;border-bottom:1.5px solid #94a3b8;padding-bottom:3px;min-width:110px;">Mme Adjovi</div>
          <div style="font-size:7pt;color:#64748b;margin-top:3px;">Directeur — 15/01/2026</div>
-         <div style="margin-top:4px;display:inline-block;background:#dbeafe;color:#1d4ed8;font-size:6pt;font-weight:700;padding:1px 6px;border-radius:20px;">✓ Signé numériquement</div>
+         <div style="margin-top:4px;display:inline-block;background:#d1fae5;color:#065f46;font-size:6pt;font-weight:700;padding:1px 6px;border-radius:20px;">✓ Signé numériquement</div>
         </div>
       </div>
     </div>
@@ -1362,9 +1362,9 @@ exports[`rendu des bulletins (instantané) > model2 : impression de toute la cla
       <div style="font-size:7pt;font-weight:700;color:#64748b;text-transform:uppercase;letter-spacing:.06em;margin-bottom:4px;">Visa du Prof. Principal</div>
       <div style="flex:1;display:flex;align-items:center;justify-content:center;">
         <div style="text-align:center;">
-          <div style="font-family:'Brush Script MT','Segoe Script',cursive;font-size:13pt;color:#1e3a5f;line-height:1.1;border-bottom:1.5px solid #94a3b8;padding-bottom:3px;min-width:110px;">M. Kodjo</div>
+          <div style="font-family:'Brush Script MT','Segoe Script',cursive;font-size:13pt;color:#064e3b;line-height:1.1;border-bottom:1.5px solid #94a3b8;padding-bottom:3px;min-width:110px;">M. Kodjo</div>
          <div style="font-size:7pt;color:#64748b;margin-top:3px;">Prof. Principal — 15/01/2026</div>
-         <div style="margin-top:4px;display:inline-block;background:#dbeafe;color:#1d4ed8;font-size:6pt;font-weight:700;padding:1px 6px;border-radius:20px;">✓ Signé numériquement</div>
+         <div style="margin-top:4px;display:inline-block;background:#d1fae5;color:#065f46;font-size:6pt;font-weight:700;padding:1px 6px;border-radius:20px;">✓ Signé numériquement</div>
         </div>
       </div>
     </div>
@@ -1388,11 +1388,11 @@ exports[`rendu des bulletins (instantané) > model2 : impression de toute la cla
 
   <div class="official-top">
     <div>
-      <span style="font-weight:800;text-transform:uppercase;color:#1e3a5f;">RÉPUBLIQUE TOGOLAISE</span>
+      <span style="font-weight:800;text-transform:uppercase;color:#064e3b;">RÉPUBLIQUE TOGOLAISE</span>
       <span style="font-style:italic;margin-left:6px;">Travail · Liberté · Patrie</span>
       <span style="font-weight:600;margin-left:8px;">| Ministère des Enseignements</span>
     </div>
-    <div style="font-style:italic;color:#1e40af;">"L'excellence avant tout"</div>
+    <div style="font-style:italic;color:#065f46;">"L'excellence avant tout"</div>
   </div>
 
   <div class="top-banner">
@@ -1433,7 +1433,7 @@ exports[`rendu des bulletins (instantané) > model2 : impression de toute la cla
     <div class="cstat"><div class="cstat-val">13.29</div><div class="cstat-lbl">Meilleure</div></div>
     <div class="cstat"><div class="cstat-val">8.57</div><div class="cstat-lbl">Plus basse</div></div>
     <div class="cstat"><div class="cstat-val">0</div><div class="cstat-lbl">Total coeff.</div></div>
-    <div class="cstat" style="background:#f8fafc;"><div class="cstat-val" style="color:#1e40af;">0</div><div class="cstat-lbl">Absences</div></div>
+    <div class="cstat" style="background:#f8fafc;"><div class="cstat-val" style="color:#065f46;">0</div><div class="cstat-lbl">Absences</div></div>
     <div class="cstat"><div class="cstat-val" style="color:#d97706;">0</div><div class="cstat-lbl">Retards</div></div>
   </div>
 
@@ -1445,8 +1445,8 @@ exports[`rendu des bulletins (instantané) > model2 : impression de toute la cla
 
   
 
-  <div class="keep" style="margin:0 16px 10px;border:1.5px solid #3b82f6;border-radius:8px;padding:8px 14px;background:#eff6ff;">
-    <div style="font-size:7.5pt;font-weight:700;color:#1d4ed8;text-transform:uppercase;margin-bottom:5px;">Appréciation du conseil de classe</div>
+  <div class="keep" style="margin:0 16px 10px;border:1.5px solid #059669;border-radius:8px;padding:8px 14px;background:#ecfdf5;">
+    <div style="font-size:7.5pt;font-weight:700;color:#065f46;text-transform:uppercase;margin-bottom:5px;">Appréciation du conseil de classe</div>
     <div class="hand-lines"></div>
   </div>
 
@@ -1456,9 +1456,9 @@ exports[`rendu des bulletins (instantané) > model2 : impression de toute la cla
       <div style="font-size:7pt;font-weight:700;color:#64748b;text-transform:uppercase;letter-spacing:.06em;margin-bottom:4px;">Signature du Directeur</div>
       <div style="flex:1;display:flex;align-items:center;justify-content:center;">
         <div style="text-align:center;">
-          <div style="font-family:'Brush Script MT','Segoe Script',cursive;font-size:13pt;color:#1e3a5f;line-height:1.1;border-bottom:1.5px solid #94a3b8;padding-bottom:3px;min-width:110px;">Mme Adjovi</div>
+          <div style="font-family:'Brush Script MT','Segoe Script',cursive;font-size:13pt;color:#064e3b;line-height:1.1;border-bottom:1.5px solid #94a3b8;padding-bottom:3px;min-width:110px;">Mme Adjovi</div>
          <div style="font-size:7pt;color:#64748b;margin-top:3px;">Directeur — 15/01/2026</div>
-         <div style="margin-top:4px;display:inline-block;background:#dbeafe;color:#1d4ed8;font-size:6pt;font-weight:700;padding:1px 6px;border-radius:20px;">✓ Signé numériquement</div>
+         <div style="margin-top:4px;display:inline-block;background:#d1fae5;color:#065f46;font-size:6pt;font-weight:700;padding:1px 6px;border-radius:20px;">✓ Signé numériquement</div>
         </div>
       </div>
     </div>
@@ -1467,9 +1467,9 @@ exports[`rendu des bulletins (instantané) > model2 : impression de toute la cla
       <div style="font-size:7pt;font-weight:700;color:#64748b;text-transform:uppercase;letter-spacing:.06em;margin-bottom:4px;">Visa du Prof. Principal</div>
       <div style="flex:1;display:flex;align-items:center;justify-content:center;">
         <div style="text-align:center;">
-          <div style="font-family:'Brush Script MT','Segoe Script',cursive;font-size:13pt;color:#1e3a5f;line-height:1.1;border-bottom:1.5px solid #94a3b8;padding-bottom:3px;min-width:110px;">M. Kodjo</div>
+          <div style="font-family:'Brush Script MT','Segoe Script',cursive;font-size:13pt;color:#064e3b;line-height:1.1;border-bottom:1.5px solid #94a3b8;padding-bottom:3px;min-width:110px;">M. Kodjo</div>
          <div style="font-size:7pt;color:#64748b;margin-top:3px;">Prof. Principal — 15/01/2026</div>
-         <div style="margin-top:4px;display:inline-block;background:#dbeafe;color:#1d4ed8;font-size:6pt;font-weight:700;padding:1px 6px;border-radius:20px;">✓ Signé numériquement</div>
+         <div style="margin-top:4px;display:inline-block;background:#d1fae5;color:#065f46;font-size:6pt;font-weight:700;padding:1px 6px;border-radius:20px;">✓ Signé numériquement</div>
         </div>
       </div>
     </div>
@@ -1501,7 +1501,7 @@ exports[`rendu des bulletins (instantané) > model3 : impression d'un élève 1`
   body { font-family: 'Segoe UI', Arial, sans-serif; background: #fff; color: #1e293b; font-size: 9pt; }
   .page { width: 210mm; background: white; overflow: hidden; }
   .official-top { font-size: 6.5pt; padding: 4px 18px; background: #f8fafc; display: flex; justify-content: space-between; color: #374151; border-bottom: 1px solid #e2e8f0; }
-  .cover { background: linear-gradient(160deg,#0f172a 0%,#1e3a8a 60%,#1e40af 100%); padding: 14px 20px 10px; color: white; position: relative; overflow: hidden; }
+  .cover { background: linear-gradient(160deg,#0f172a 0%,#064e3b 60%,#065f46 100%); padding: 14px 20px 10px; color: white; position: relative; overflow: hidden; }
   .cover::before { content:''; position:absolute; right:-40px; top:-40px; width:180px; height:180px; background:rgba(255,255,255,.04); border-radius:50%; }
   .cover-row { display: flex; justify-content: space-between; align-items: flex-start; }
   .cover-left { flex: 1; }
@@ -1512,16 +1512,16 @@ exports[`rendu des bulletins (instantané) > model3 : impression d'un élève 1`
   .cover-badge-year { font-size: 7.5pt; opacity: .7; }
   .cover-badge-trim { font-size: 11pt; font-weight: 800; margin: 1px 0; }
   .logo-img { width: 50px; height: 50px; object-fit: contain; border-radius: 6px; background: white; padding: 3px; }
-  .student-banner { background: #f8fafc; border-left: 6px solid #2563eb; padding: 8px 16px; display: flex; justify-content: space-between; align-items: center; }
+  .student-banner { background: #f8fafc; border-left: 6px solid #047857; padding: 8px 16px; display: flex; justify-content: space-between; align-items: center; }
   .student-fullname { font-size: 13pt; font-weight: 800; color: #0f172a; }
   .student-class { font-size: 8.5pt; color: #64748b; margin-top: 1px; }
-  .avg-display { text-align: center; background: #1e40af; color: white; padding: 6px 16px; border-radius: 8px; }
+  .avg-display { text-align: center; background: #065f46; color: white; padding: 6px 16px; border-radius: 8px; }
   .avg-num { font-size: 18pt; font-weight: 900; line-height: 1; }
   .avg-label { font-size: 7pt; opacity: .8; }
   .kpis { display: grid; grid-template-columns: repeat(6,1fr); border: 1.5px solid #e2e8f0; }
   .kpi { padding: 6px; text-align: center; border-right: 1px solid #e2e8f0; }
   .kpi:last-child { border-right: none; }
-  .kpi-val { font-size: 11pt; font-weight: 800; color: #1e40af; }
+  .kpi-val { font-size: 11pt; font-weight: 800; color: #065f46; }
   .kpi-lbl { font-size: 6.5pt; color: #94a3b8; text-transform: uppercase; font-weight: 600; margin-top: 1px; }
   /* minmax(0, …) : la colonne du tableau ne déborde plus sur le panneau de droite, qui n'est plus coupé */
   .body-grid { display: grid; grid-template-columns: minmax(0, 1fr) 152px; padding: 10px 14px; gap: 10px; }
@@ -1534,7 +1534,7 @@ exports[`rendu des bulletins (instantané) > model3 : impression d'un élève 1`
   .center { text-align: center; }
   .idc { font-size: 7.5pt; color: #475569; white-space: nowrap; }
   .bonus-chip { display: inline-block; margin-left: 3px; background: #d1fae5; color: #059669; border-radius: 3px; padding: 0 3px; font-weight: 700; }
-  .coef-badge { background: #e0e7ff; color: #3730a3; padding: 1px 5px; border-radius: 8px; font-size: 7.5pt; font-weight: 700; }
+  .coef-badge { background: #d1fae5; color: #065f46; padding: 1px 5px; border-radius: 8px; font-size: 7.5pt; font-weight: 700; }
   .total-row td { background: #0f172a !important; color: white; font-weight: 700; }
   .side-panel { display: flex; flex-direction: column; gap: 8px; }
   .panel-box { border: 1.5px solid #e2e8f0; border-radius: 8px; padding: 8px; }
@@ -1566,11 +1566,11 @@ exports[`rendu des bulletins (instantané) > model3 : impression d'un élève 1`
 
   <div class="official-top">
     <div>
-      <span style="font-weight:800;text-transform:uppercase;color:#1e3a5f;">RÉPUBLIQUE TOGOLAISE</span>
+      <span style="font-weight:800;text-transform:uppercase;color:#064e3b;">RÉPUBLIQUE TOGOLAISE</span>
       <span style="font-style:italic;margin-left:6px;">Travail · Liberté · Patrie</span>
       <span style="font-weight:600;margin-left:8px;">| Ministère des Enseignements</span>
     </div>
-    <div style="font-style:italic;color:#1e40af;">"L'excellence avant tout"</div>
+    <div style="font-style:italic;color:#065f46;">"L'excellence avant tout"</div>
   </div>
 
   <div class="cover">
@@ -1609,7 +1609,7 @@ exports[`rendu des bulletins (instantané) > model3 : impression d'un élève 1`
     <div class="kpi"><div class="kpi-val">8.57</div><div class="kpi-lbl">Min classe</div></div>
     <div class="kpi"><div class="kpi-val">7</div><div class="kpi-lbl">Coeff. total</div></div>
     <div class="kpi"><div class="kpi-val">93.0</div><div class="kpi-lbl">Total pts</div></div>
-    <div class="kpi" style="background:inherit;"><div class="kpi-val" style="color:#1e40af;">2</div><div class="kpi-lbl">Absences</div><div style="font-size:6pt;color:#94a3b8;">1 ret. · 2 injust.</div></div>
+    <div class="kpi" style="background:inherit;"><div class="kpi-val" style="color:#065f46;">2</div><div class="kpi-lbl">Absences</div><div style="font-size:6pt;color:#94a3b8;">1 ret. · 2 injust.</div></div>
   </div>
 
   <div class="body-grid">
@@ -1643,8 +1643,8 @@ exports[`rendu des bulletins (instantané) > model3 : impression d'un élève 1`
           <td style="overflow-wrap:normal;"><span style="color:#059669;font-size:7.5pt;font-style:italic;font-weight:600;">Bien</span></td>
           <td style="font-size:7pt;color:#475569;font-style:italic;">Bon travail</td>
           <td class="center" style="font-size:7.5pt;">
-            <div style="font-family:'Brush Script MT',cursive;font-size:8pt;color:#1e3a5f;line-height:1.1;">M. Kodjo</div>
-             <div style="font-size:5.5pt;color:#2563eb;">✓ Signé</div>
+            <div style="font-family:'Brush Script MT',cursive;font-size:8pt;color:#064e3b;line-height:1.1;">M. Kodjo</div>
+             <div style="font-size:5.5pt;color:#047857;">✓ Signé</div>
           </td>
         </tr>
         <tr>
@@ -1677,9 +1677,9 @@ exports[`rendu des bulletins (instantané) > model3 : impression d'un élève 1`
       </table>
       <div class="scale-legend keep">I = interrogation · D = devoir · C = composition · le bonus éventuel s'ajoute à la note (plafonnée à 20)</div>
       <div class="scale-legend keep"><b>Niveau par matière :</b> Excellent ≥ 18 · Très Bien ≥ 16 · Bien ≥ 14 · Assez Bien ≥ 12 · Passable ≥ 10 · Insuffisant ≥ 8 · Très Insuffisant &lt; 8<br><b>Mention (moyenne générale) :</b> Excellent ≥ 18 · Félicitations ≥ 16 · Tableau d'honneur ≥ 14 · Encouragements ≥ 12 · Passable ≥ 10 · Insuffisant &lt; 10<br><b>Décision :</b> ADMIS(E) ≥ 12 · À SUIVRE ≥ 8 · EN DIFFICULTÉ &lt; 8</div>
-      <div class="keep" style="margin-top:8px;border:1.5px solid #3b82f6;border-radius:8px;padding:7px 12px;background:#eff6ff;">
-        <div style="font-size:7pt;font-weight:700;color:#1d4ed8;text-transform:uppercase;margin-bottom:4px;">Appréciation du conseil de classe</div>
-        <div style="font-size:9.5pt;color:#1e3a5f;">Trimestre sérieux.</div>
+      <div class="keep" style="margin-top:8px;border:1.5px solid #059669;border-radius:8px;padding:7px 12px;background:#ecfdf5;">
+        <div style="font-size:7pt;font-weight:700;color:#065f46;text-transform:uppercase;margin-bottom:4px;">Appréciation du conseil de classe</div>
+        <div style="font-size:9.5pt;color:#064e3b;">Trimestre sérieux.</div>
       </div>
     </div>
 
@@ -1697,12 +1697,12 @@ exports[`rendu des bulletins (instantané) > model3 : impression d'un élève 1`
           <text x="16" y="54.5" text-anchor="end" font-size="6.5" fill="#94a3b8">0</text><line x1="20" y1="33" x2="144" y2="33" stroke="#e2e8f0" stroke-width="1"></line>
           <text x="16" y="35.5" text-anchor="end" font-size="6.5" fill="#94a3b8">10</text><line x1="20" y1="14" x2="144" y2="14" stroke="#e2e8f0" stroke-width="1"></line>
           <text x="16" y="16.5" text-anchor="end" font-size="6.5" fill="#94a3b8">20</text>
-        <polyline points="24,26.749000000000002 74,28.116999999999997" fill="none" stroke="#3b82f6" stroke-width="2" stroke-linejoin="round"></polyline>
+        <polyline points="24,26.749000000000002 74,28.116999999999997" fill="none" stroke="#059669" stroke-width="2" stroke-linejoin="round"></polyline>
         
-          <circle cx="24" cy="26.749000000000002" r="3.5" fill="#3b82f6"></circle>
-          <text x="24" y="20.749000000000002" text-anchor="middle" font-size="8" fill="#1e40af" font-weight="bold">13.3</text>
-          <circle cx="74" cy="28.116999999999997" r="3.5" fill="#3b82f6"></circle>
-          <text x="74" y="22.116999999999997" text-anchor="middle" font-size="8" fill="#1e40af" font-weight="bold">12.6</text>
+          <circle cx="24" cy="26.749000000000002" r="3.5" fill="#059669"></circle>
+          <text x="24" y="20.749000000000002" text-anchor="middle" font-size="8" fill="#065f46" font-weight="bold">13.3</text>
+          <circle cx="74" cy="28.116999999999997" r="3.5" fill="#059669"></circle>
+          <text x="74" y="22.116999999999997" text-anchor="middle" font-size="8" fill="#065f46" font-weight="bold">12.6</text>
         <text x="24" y="68" text-anchor="middle" font-size="7.5" fill="#64748b">T1</text><text x="74" y="68" text-anchor="middle" font-size="7.5" fill="#64748b">T2</text><text x="124" y="68" text-anchor="middle" font-size="7.5" fill="#64748b">T3</text>
       </svg>
       </div>
@@ -1725,9 +1725,9 @@ exports[`rendu des bulletins (instantané) > model3 : impression d'un élève 1`
       <div style="font-size:7pt;font-weight:700;color:#64748b;text-transform:uppercase;letter-spacing:.06em;margin-bottom:4px;">Signature du Directeur</div>
       <div style="flex:1;display:flex;align-items:center;justify-content:center;">
         <div style="text-align:center;">
-          <div style="font-family:'Brush Script MT','Segoe Script',cursive;font-size:13pt;color:#1e3a5f;line-height:1.1;border-bottom:1.5px solid #94a3b8;padding-bottom:3px;min-width:110px;">Mme Adjovi</div>
+          <div style="font-family:'Brush Script MT','Segoe Script',cursive;font-size:13pt;color:#064e3b;line-height:1.1;border-bottom:1.5px solid #94a3b8;padding-bottom:3px;min-width:110px;">Mme Adjovi</div>
          <div style="font-size:7pt;color:#64748b;margin-top:3px;">Directeur — 15/01/2026</div>
-         <div style="margin-top:4px;display:inline-block;background:#dbeafe;color:#1d4ed8;font-size:6pt;font-weight:700;padding:1px 6px;border-radius:20px;">✓ Signé numériquement</div>
+         <div style="margin-top:4px;display:inline-block;background:#d1fae5;color:#065f46;font-size:6pt;font-weight:700;padding:1px 6px;border-radius:20px;">✓ Signé numériquement</div>
         </div>
       </div>
     </div>
@@ -1736,9 +1736,9 @@ exports[`rendu des bulletins (instantané) > model3 : impression d'un élève 1`
       <div style="font-size:7pt;font-weight:700;color:#64748b;text-transform:uppercase;letter-spacing:.06em;margin-bottom:4px;">Visa du Prof. Principal</div>
       <div style="flex:1;display:flex;align-items:center;justify-content:center;">
         <div style="text-align:center;">
-          <div style="font-family:'Brush Script MT','Segoe Script',cursive;font-size:13pt;color:#1e3a5f;line-height:1.1;border-bottom:1.5px solid #94a3b8;padding-bottom:3px;min-width:110px;">M. Kodjo</div>
+          <div style="font-family:'Brush Script MT','Segoe Script',cursive;font-size:13pt;color:#064e3b;line-height:1.1;border-bottom:1.5px solid #94a3b8;padding-bottom:3px;min-width:110px;">M. Kodjo</div>
          <div style="font-size:7pt;color:#64748b;margin-top:3px;">Prof. Principal — 15/01/2026</div>
-         <div style="margin-top:4px;display:inline-block;background:#dbeafe;color:#1d4ed8;font-size:6pt;font-weight:700;padding:1px 6px;border-radius:20px;">✓ Signé numériquement</div>
+         <div style="margin-top:4px;display:inline-block;background:#d1fae5;color:#065f46;font-size:6pt;font-weight:700;padding:1px 6px;border-radius:20px;">✓ Signé numériquement</div>
         </div>
       </div>
     </div>
@@ -1771,7 +1771,7 @@ exports[`rendu des bulletins (instantané) > model3 : impression de toute la cla
   body { font-family: 'Segoe UI', Arial, sans-serif; background: #fff; color: #1e293b; font-size: 9pt; }
   .page { width: 210mm; background: white; overflow: hidden; }
   .official-top { font-size: 6.5pt; padding: 4px 18px; background: #f8fafc; display: flex; justify-content: space-between; color: #374151; border-bottom: 1px solid #e2e8f0; }
-  .cover { background: linear-gradient(160deg,#0f172a 0%,#1e3a8a 60%,#1e40af 100%); padding: 14px 20px 10px; color: white; position: relative; overflow: hidden; }
+  .cover { background: linear-gradient(160deg,#0f172a 0%,#064e3b 60%,#065f46 100%); padding: 14px 20px 10px; color: white; position: relative; overflow: hidden; }
   .cover::before { content:''; position:absolute; right:-40px; top:-40px; width:180px; height:180px; background:rgba(255,255,255,.04); border-radius:50%; }
   .cover-row { display: flex; justify-content: space-between; align-items: flex-start; }
   .cover-left { flex: 1; }
@@ -1782,16 +1782,16 @@ exports[`rendu des bulletins (instantané) > model3 : impression de toute la cla
   .cover-badge-year { font-size: 7.5pt; opacity: .7; }
   .cover-badge-trim { font-size: 11pt; font-weight: 800; margin: 1px 0; }
   .logo-img { width: 50px; height: 50px; object-fit: contain; border-radius: 6px; background: white; padding: 3px; }
-  .student-banner { background: #f8fafc; border-left: 6px solid #2563eb; padding: 8px 16px; display: flex; justify-content: space-between; align-items: center; }
+  .student-banner { background: #f8fafc; border-left: 6px solid #047857; padding: 8px 16px; display: flex; justify-content: space-between; align-items: center; }
   .student-fullname { font-size: 13pt; font-weight: 800; color: #0f172a; }
   .student-class { font-size: 8.5pt; color: #64748b; margin-top: 1px; }
-  .avg-display { text-align: center; background: #1e40af; color: white; padding: 6px 16px; border-radius: 8px; }
+  .avg-display { text-align: center; background: #065f46; color: white; padding: 6px 16px; border-radius: 8px; }
   .avg-num { font-size: 18pt; font-weight: 900; line-height: 1; }
   .avg-label { font-size: 7pt; opacity: .8; }
   .kpis { display: grid; grid-template-columns: repeat(6,1fr); border: 1.5px solid #e2e8f0; }
   .kpi { padding: 6px; text-align: center; border-right: 1px solid #e2e8f0; }
   .kpi:last-child { border-right: none; }
-  .kpi-val { font-size: 11pt; font-weight: 800; color: #1e40af; }
+  .kpi-val { font-size: 11pt; font-weight: 800; color: #065f46; }
   .kpi-lbl { font-size: 6.5pt; color: #94a3b8; text-transform: uppercase; font-weight: 600; margin-top: 1px; }
   /* minmax(0, …) : la colonne du tableau ne déborde plus sur le panneau de droite, qui n'est plus coupé */
   .body-grid { display: grid; grid-template-columns: minmax(0, 1fr) 152px; padding: 10px 14px; gap: 10px; }
@@ -1804,7 +1804,7 @@ exports[`rendu des bulletins (instantané) > model3 : impression de toute la cla
   .center { text-align: center; }
   .idc { font-size: 7.5pt; color: #475569; white-space: nowrap; }
   .bonus-chip { display: inline-block; margin-left: 3px; background: #d1fae5; color: #059669; border-radius: 3px; padding: 0 3px; font-weight: 700; }
-  .coef-badge { background: #e0e7ff; color: #3730a3; padding: 1px 5px; border-radius: 8px; font-size: 7.5pt; font-weight: 700; }
+  .coef-badge { background: #d1fae5; color: #065f46; padding: 1px 5px; border-radius: 8px; font-size: 7.5pt; font-weight: 700; }
   .total-row td { background: #0f172a !important; color: white; font-weight: 700; }
   .side-panel { display: flex; flex-direction: column; gap: 8px; }
   .panel-box { border: 1.5px solid #e2e8f0; border-radius: 8px; padding: 8px; }
@@ -1837,11 +1837,11 @@ exports[`rendu des bulletins (instantané) > model3 : impression de toute la cla
 
   <div class="official-top">
     <div>
-      <span style="font-weight:800;text-transform:uppercase;color:#1e3a5f;">RÉPUBLIQUE TOGOLAISE</span>
+      <span style="font-weight:800;text-transform:uppercase;color:#064e3b;">RÉPUBLIQUE TOGOLAISE</span>
       <span style="font-style:italic;margin-left:6px;">Travail · Liberté · Patrie</span>
       <span style="font-weight:600;margin-left:8px;">| Ministère des Enseignements</span>
     </div>
-    <div style="font-style:italic;color:#1e40af;">"L'excellence avant tout"</div>
+    <div style="font-style:italic;color:#065f46;">"L'excellence avant tout"</div>
   </div>
 
   <div class="cover">
@@ -1880,7 +1880,7 @@ exports[`rendu des bulletins (instantané) > model3 : impression de toute la cla
     <div class="kpi"><div class="kpi-val">8.57</div><div class="kpi-lbl">Min classe</div></div>
     <div class="kpi"><div class="kpi-val">7</div><div class="kpi-lbl">Coeff. total</div></div>
     <div class="kpi"><div class="kpi-val">93.0</div><div class="kpi-lbl">Total pts</div></div>
-    <div class="kpi" style="background:inherit;"><div class="kpi-val" style="color:#1e40af;">2</div><div class="kpi-lbl">Absences</div><div style="font-size:6pt;color:#94a3b8;">1 ret. · 2 injust.</div></div>
+    <div class="kpi" style="background:inherit;"><div class="kpi-val" style="color:#065f46;">2</div><div class="kpi-lbl">Absences</div><div style="font-size:6pt;color:#94a3b8;">1 ret. · 2 injust.</div></div>
   </div>
 
   <div class="body-grid">
@@ -1914,8 +1914,8 @@ exports[`rendu des bulletins (instantané) > model3 : impression de toute la cla
           <td style="overflow-wrap:normal;"><span style="color:#059669;font-size:7.5pt;font-style:italic;font-weight:600;">Bien</span></td>
           <td style="font-size:7pt;color:#475569;font-style:italic;">Bon travail</td>
           <td class="center" style="font-size:7.5pt;">
-            <div style="font-family:'Brush Script MT',cursive;font-size:8pt;color:#1e3a5f;line-height:1.1;">M. Kodjo</div>
-             <div style="font-size:5.5pt;color:#2563eb;">✓ Signé</div>
+            <div style="font-family:'Brush Script MT',cursive;font-size:8pt;color:#064e3b;line-height:1.1;">M. Kodjo</div>
+             <div style="font-size:5.5pt;color:#047857;">✓ Signé</div>
           </td>
         </tr>
         <tr>
@@ -1948,8 +1948,8 @@ exports[`rendu des bulletins (instantané) > model3 : impression de toute la cla
       </table>
       <div class="scale-legend keep">I = interrogation · D = devoir · C = composition · le bonus éventuel s'ajoute à la note (plafonnée à 20)</div>
       <div class="scale-legend keep"><b>Niveau par matière :</b> Excellent ≥ 18 · Très Bien ≥ 16 · Bien ≥ 14 · Assez Bien ≥ 12 · Passable ≥ 10 · Insuffisant ≥ 8 · Très Insuffisant &lt; 8<br><b>Mention (moyenne générale) :</b> Excellent ≥ 18 · Félicitations ≥ 16 · Tableau d'honneur ≥ 14 · Encouragements ≥ 12 · Passable ≥ 10 · Insuffisant &lt; 10<br><b>Décision :</b> ADMIS(E) ≥ 12 · À SUIVRE ≥ 8 · EN DIFFICULTÉ &lt; 8</div>
-      <div class="keep" style="margin-top:8px;border:1.5px solid #3b82f6;border-radius:8px;padding:7px 12px;background:#eff6ff;">
-        <div style="font-size:7pt;font-weight:700;color:#1d4ed8;text-transform:uppercase;margin-bottom:4px;">Appréciation du conseil de classe</div>
+      <div class="keep" style="margin-top:8px;border:1.5px solid #059669;border-radius:8px;padding:7px 12px;background:#ecfdf5;">
+        <div style="font-size:7pt;font-weight:700;color:#065f46;text-transform:uppercase;margin-bottom:4px;">Appréciation du conseil de classe</div>
         <div class="hand-lines"></div>
       </div>
     </div>
@@ -1968,12 +1968,12 @@ exports[`rendu des bulletins (instantané) > model3 : impression de toute la cla
           <text x="16" y="54.5" text-anchor="end" font-size="6.5" fill="#94a3b8">0</text><line x1="20" y1="33" x2="144" y2="33" stroke="#e2e8f0" stroke-width="1"></line>
           <text x="16" y="35.5" text-anchor="end" font-size="6.5" fill="#94a3b8">10</text><line x1="20" y1="14" x2="144" y2="14" stroke="#e2e8f0" stroke-width="1"></line>
           <text x="16" y="16.5" text-anchor="end" font-size="6.5" fill="#94a3b8">20</text>
-        <polyline points="24,26.749000000000002 74,28.116999999999997" fill="none" stroke="#3b82f6" stroke-width="2" stroke-linejoin="round"></polyline>
+        <polyline points="24,26.749000000000002 74,28.116999999999997" fill="none" stroke="#059669" stroke-width="2" stroke-linejoin="round"></polyline>
         
-          <circle cx="24" cy="26.749000000000002" r="3.5" fill="#3b82f6"></circle>
-          <text x="24" y="20.749000000000002" text-anchor="middle" font-size="8" fill="#1e40af" font-weight="bold">13.3</text>
-          <circle cx="74" cy="28.116999999999997" r="3.5" fill="#3b82f6"></circle>
-          <text x="74" y="22.116999999999997" text-anchor="middle" font-size="8" fill="#1e40af" font-weight="bold">12.6</text>
+          <circle cx="24" cy="26.749000000000002" r="3.5" fill="#059669"></circle>
+          <text x="24" y="20.749000000000002" text-anchor="middle" font-size="8" fill="#065f46" font-weight="bold">13.3</text>
+          <circle cx="74" cy="28.116999999999997" r="3.5" fill="#059669"></circle>
+          <text x="74" y="22.116999999999997" text-anchor="middle" font-size="8" fill="#065f46" font-weight="bold">12.6</text>
         <text x="24" y="68" text-anchor="middle" font-size="7.5" fill="#64748b">T1</text><text x="74" y="68" text-anchor="middle" font-size="7.5" fill="#64748b">T2</text><text x="124" y="68" text-anchor="middle" font-size="7.5" fill="#64748b">T3</text>
       </svg>
       </div>
@@ -1996,9 +1996,9 @@ exports[`rendu des bulletins (instantané) > model3 : impression de toute la cla
       <div style="font-size:7pt;font-weight:700;color:#64748b;text-transform:uppercase;letter-spacing:.06em;margin-bottom:4px;">Signature du Directeur</div>
       <div style="flex:1;display:flex;align-items:center;justify-content:center;">
         <div style="text-align:center;">
-          <div style="font-family:'Brush Script MT','Segoe Script',cursive;font-size:13pt;color:#1e3a5f;line-height:1.1;border-bottom:1.5px solid #94a3b8;padding-bottom:3px;min-width:110px;">Mme Adjovi</div>
+          <div style="font-family:'Brush Script MT','Segoe Script',cursive;font-size:13pt;color:#064e3b;line-height:1.1;border-bottom:1.5px solid #94a3b8;padding-bottom:3px;min-width:110px;">Mme Adjovi</div>
          <div style="font-size:7pt;color:#64748b;margin-top:3px;">Directeur — 15/01/2026</div>
-         <div style="margin-top:4px;display:inline-block;background:#dbeafe;color:#1d4ed8;font-size:6pt;font-weight:700;padding:1px 6px;border-radius:20px;">✓ Signé numériquement</div>
+         <div style="margin-top:4px;display:inline-block;background:#d1fae5;color:#065f46;font-size:6pt;font-weight:700;padding:1px 6px;border-radius:20px;">✓ Signé numériquement</div>
         </div>
       </div>
     </div>
@@ -2007,9 +2007,9 @@ exports[`rendu des bulletins (instantané) > model3 : impression de toute la cla
       <div style="font-size:7pt;font-weight:700;color:#64748b;text-transform:uppercase;letter-spacing:.06em;margin-bottom:4px;">Visa du Prof. Principal</div>
       <div style="flex:1;display:flex;align-items:center;justify-content:center;">
         <div style="text-align:center;">
-          <div style="font-family:'Brush Script MT','Segoe Script',cursive;font-size:13pt;color:#1e3a5f;line-height:1.1;border-bottom:1.5px solid #94a3b8;padding-bottom:3px;min-width:110px;">M. Kodjo</div>
+          <div style="font-family:'Brush Script MT','Segoe Script',cursive;font-size:13pt;color:#064e3b;line-height:1.1;border-bottom:1.5px solid #94a3b8;padding-bottom:3px;min-width:110px;">M. Kodjo</div>
          <div style="font-size:7pt;color:#64748b;margin-top:3px;">Prof. Principal — 15/01/2026</div>
-         <div style="margin-top:4px;display:inline-block;background:#dbeafe;color:#1d4ed8;font-size:6pt;font-weight:700;padding:1px 6px;border-radius:20px;">✓ Signé numériquement</div>
+         <div style="margin-top:4px;display:inline-block;background:#d1fae5;color:#065f46;font-size:6pt;font-weight:700;padding:1px 6px;border-radius:20px;">✓ Signé numériquement</div>
         </div>
       </div>
     </div>
@@ -2034,11 +2034,11 @@ exports[`rendu des bulletins (instantané) > model3 : impression de toute la cla
 
   <div class="official-top">
     <div>
-      <span style="font-weight:800;text-transform:uppercase;color:#1e3a5f;">RÉPUBLIQUE TOGOLAISE</span>
+      <span style="font-weight:800;text-transform:uppercase;color:#064e3b;">RÉPUBLIQUE TOGOLAISE</span>
       <span style="font-style:italic;margin-left:6px;">Travail · Liberté · Patrie</span>
       <span style="font-weight:600;margin-left:8px;">| Ministère des Enseignements</span>
     </div>
-    <div style="font-style:italic;color:#1e40af;">"L'excellence avant tout"</div>
+    <div style="font-style:italic;color:#065f46;">"L'excellence avant tout"</div>
   </div>
 
   <div class="cover">
@@ -2077,7 +2077,7 @@ exports[`rendu des bulletins (instantané) > model3 : impression de toute la cla
     <div class="kpi"><div class="kpi-val">8.57</div><div class="kpi-lbl">Min classe</div></div>
     <div class="kpi"><div class="kpi-val">7</div><div class="kpi-lbl">Coeff. total</div></div>
     <div class="kpi"><div class="kpi-val">60.0</div><div class="kpi-lbl">Total pts</div></div>
-    <div class="kpi" style="background:inherit;"><div class="kpi-val" style="color:#1e40af;">1</div><div class="kpi-lbl">Absences</div><div style="font-size:6pt;color:#94a3b8;">0 ret. · 1 injust.</div></div>
+    <div class="kpi" style="background:inherit;"><div class="kpi-val" style="color:#065f46;">1</div><div class="kpi-lbl">Absences</div><div style="font-size:6pt;color:#94a3b8;">0 ret. · 1 injust.</div></div>
   </div>
 
   <div class="body-grid">
@@ -2111,8 +2111,8 @@ exports[`rendu des bulletins (instantané) > model3 : impression de toute la cla
           <td style="overflow-wrap:normal;"><span style="color:#d97706;font-size:7.5pt;font-style:italic;font-weight:600;">Insuffisant</span></td>
           <td style="font-size:7pt;color:#475569;font-style:italic;"></td>
           <td class="center" style="font-size:7.5pt;">
-            <div style="font-family:'Brush Script MT',cursive;font-size:8pt;color:#1e3a5f;line-height:1.1;">M. Kodjo</div>
-             <div style="font-size:5.5pt;color:#2563eb;">✓ Signé</div>
+            <div style="font-family:'Brush Script MT',cursive;font-size:8pt;color:#064e3b;line-height:1.1;">M. Kodjo</div>
+             <div style="font-size:5.5pt;color:#047857;">✓ Signé</div>
           </td>
         </tr>
         <tr>
@@ -2145,8 +2145,8 @@ exports[`rendu des bulletins (instantané) > model3 : impression de toute la cla
       </table>
       <div class="scale-legend keep">I = interrogation · D = devoir · C = composition · le bonus éventuel s'ajoute à la note (plafonnée à 20)</div>
       <div class="scale-legend keep"><b>Niveau par matière :</b> Excellent ≥ 18 · Très Bien ≥ 16 · Bien ≥ 14 · Assez Bien ≥ 12 · Passable ≥ 10 · Insuffisant ≥ 8 · Très Insuffisant &lt; 8<br><b>Mention (moyenne générale) :</b> Excellent ≥ 18 · Félicitations ≥ 16 · Tableau d'honneur ≥ 14 · Encouragements ≥ 12 · Passable ≥ 10 · Insuffisant &lt; 10<br><b>Décision :</b> ADMIS(E) ≥ 12 · À SUIVRE ≥ 8 · EN DIFFICULTÉ &lt; 8</div>
-      <div class="keep" style="margin-top:8px;border:1.5px solid #3b82f6;border-radius:8px;padding:7px 12px;background:#eff6ff;">
-        <div style="font-size:7pt;font-weight:700;color:#1d4ed8;text-transform:uppercase;margin-bottom:4px;">Appréciation du conseil de classe</div>
+      <div class="keep" style="margin-top:8px;border:1.5px solid #059669;border-radius:8px;padding:7px 12px;background:#ecfdf5;">
+        <div style="font-size:7pt;font-weight:700;color:#065f46;text-transform:uppercase;margin-bottom:4px;">Appréciation du conseil de classe</div>
         <div class="hand-lines"></div>
       </div>
     </div>
@@ -2165,12 +2165,12 @@ exports[`rendu des bulletins (instantané) > model3 : impression de toute la cla
           <text x="16" y="54.5" text-anchor="end" font-size="6.5" fill="#94a3b8">0</text><line x1="20" y1="33" x2="144" y2="33" stroke="#e2e8f0" stroke-width="1"></line>
           <text x="16" y="35.5" text-anchor="end" font-size="6.5" fill="#94a3b8">10</text><line x1="20" y1="14" x2="144" y2="14" stroke="#e2e8f0" stroke-width="1"></line>
           <text x="16" y="16.5" text-anchor="end" font-size="6.5" fill="#94a3b8">20</text>
-        <polyline points="24,35.717 74,33" fill="none" stroke="#3b82f6" stroke-width="2" stroke-linejoin="round"></polyline>
+        <polyline points="24,35.717 74,33" fill="none" stroke="#059669" stroke-width="2" stroke-linejoin="round"></polyline>
         
-          <circle cx="24" cy="35.717" r="3.5" fill="#3b82f6"></circle>
-          <text x="24" y="29.717" text-anchor="middle" font-size="8" fill="#1e40af" font-weight="bold">8.6</text>
-          <circle cx="74" cy="33" r="3.5" fill="#3b82f6"></circle>
-          <text x="74" y="27" text-anchor="middle" font-size="8" fill="#1e40af" font-weight="bold">10.0</text>
+          <circle cx="24" cy="35.717" r="3.5" fill="#059669"></circle>
+          <text x="24" y="29.717" text-anchor="middle" font-size="8" fill="#065f46" font-weight="bold">8.6</text>
+          <circle cx="74" cy="33" r="3.5" fill="#059669"></circle>
+          <text x="74" y="27" text-anchor="middle" font-size="8" fill="#065f46" font-weight="bold">10.0</text>
         <text x="24" y="68" text-anchor="middle" font-size="7.5" fill="#64748b">T1</text><text x="74" y="68" text-anchor="middle" font-size="7.5" fill="#64748b">T2</text><text x="124" y="68" text-anchor="middle" font-size="7.5" fill="#64748b">T3</text>
       </svg>
       </div>
@@ -2193,9 +2193,9 @@ exports[`rendu des bulletins (instantané) > model3 : impression de toute la cla
       <div style="font-size:7pt;font-weight:700;color:#64748b;text-transform:uppercase;letter-spacing:.06em;margin-bottom:4px;">Signature du Directeur</div>
       <div style="flex:1;display:flex;align-items:center;justify-content:center;">
         <div style="text-align:center;">
-          <div style="font-family:'Brush Script MT','Segoe Script',cursive;font-size:13pt;color:#1e3a5f;line-height:1.1;border-bottom:1.5px solid #94a3b8;padding-bottom:3px;min-width:110px;">Mme Adjovi</div>
+          <div style="font-family:'Brush Script MT','Segoe Script',cursive;font-size:13pt;color:#064e3b;line-height:1.1;border-bottom:1.5px solid #94a3b8;padding-bottom:3px;min-width:110px;">Mme Adjovi</div>
          <div style="font-size:7pt;color:#64748b;margin-top:3px;">Directeur — 15/01/2026</div>
-         <div style="margin-top:4px;display:inline-block;background:#dbeafe;color:#1d4ed8;font-size:6pt;font-weight:700;padding:1px 6px;border-radius:20px;">✓ Signé numériquement</div>
+         <div style="margin-top:4px;display:inline-block;background:#d1fae5;color:#065f46;font-size:6pt;font-weight:700;padding:1px 6px;border-radius:20px;">✓ Signé numériquement</div>
         </div>
       </div>
     </div>
@@ -2204,9 +2204,9 @@ exports[`rendu des bulletins (instantané) > model3 : impression de toute la cla
       <div style="font-size:7pt;font-weight:700;color:#64748b;text-transform:uppercase;letter-spacing:.06em;margin-bottom:4px;">Visa du Prof. Principal</div>
       <div style="flex:1;display:flex;align-items:center;justify-content:center;">
         <div style="text-align:center;">
-          <div style="font-family:'Brush Script MT','Segoe Script',cursive;font-size:13pt;color:#1e3a5f;line-height:1.1;border-bottom:1.5px solid #94a3b8;padding-bottom:3px;min-width:110px;">M. Kodjo</div>
+          <div style="font-family:'Brush Script MT','Segoe Script',cursive;font-size:13pt;color:#064e3b;line-height:1.1;border-bottom:1.5px solid #94a3b8;padding-bottom:3px;min-width:110px;">M. Kodjo</div>
          <div style="font-size:7pt;color:#64748b;margin-top:3px;">Prof. Principal — 15/01/2026</div>
-         <div style="margin-top:4px;display:inline-block;background:#dbeafe;color:#1d4ed8;font-size:6pt;font-weight:700;padding:1px 6px;border-radius:20px;">✓ Signé numériquement</div>
+         <div style="margin-top:4px;display:inline-block;background:#d1fae5;color:#065f46;font-size:6pt;font-weight:700;padding:1px 6px;border-radius:20px;">✓ Signé numériquement</div>
         </div>
       </div>
     </div>
@@ -2231,11 +2231,11 @@ exports[`rendu des bulletins (instantané) > model3 : impression de toute la cla
 
   <div class="official-top">
     <div>
-      <span style="font-weight:800;text-transform:uppercase;color:#1e3a5f;">RÉPUBLIQUE TOGOLAISE</span>
+      <span style="font-weight:800;text-transform:uppercase;color:#064e3b;">RÉPUBLIQUE TOGOLAISE</span>
       <span style="font-style:italic;margin-left:6px;">Travail · Liberté · Patrie</span>
       <span style="font-weight:600;margin-left:8px;">| Ministère des Enseignements</span>
     </div>
-    <div style="font-style:italic;color:#1e40af;">"L'excellence avant tout"</div>
+    <div style="font-style:italic;color:#065f46;">"L'excellence avant tout"</div>
   </div>
 
   <div class="cover">
@@ -2274,7 +2274,7 @@ exports[`rendu des bulletins (instantané) > model3 : impression de toute la cla
     <div class="kpi"><div class="kpi-val">8.57</div><div class="kpi-lbl">Min classe</div></div>
     <div class="kpi"><div class="kpi-val">0</div><div class="kpi-lbl">Coeff. total</div></div>
     <div class="kpi"><div class="kpi-val">0.0</div><div class="kpi-lbl">Total pts</div></div>
-    <div class="kpi" style="background:inherit;"><div class="kpi-val" style="color:#1e40af;">0</div><div class="kpi-lbl">Absences</div><div style="font-size:6pt;color:#94a3b8;">0 ret.</div></div>
+    <div class="kpi" style="background:inherit;"><div class="kpi-val" style="color:#065f46;">0</div><div class="kpi-lbl">Absences</div><div style="font-size:6pt;color:#94a3b8;">0 ret.</div></div>
   </div>
 
   <div class="body-grid">
@@ -2303,8 +2303,8 @@ exports[`rendu des bulletins (instantané) > model3 : impression de toute la cla
       </table>
       <div class="scale-legend keep">I = interrogation · D = devoir · C = composition · le bonus éventuel s'ajoute à la note (plafonnée à 20)</div>
       <div class="scale-legend keep"><b>Niveau par matière :</b> Excellent ≥ 18 · Très Bien ≥ 16 · Bien ≥ 14 · Assez Bien ≥ 12 · Passable ≥ 10 · Insuffisant ≥ 8 · Très Insuffisant &lt; 8<br><b>Mention (moyenne générale) :</b> Excellent ≥ 18 · Félicitations ≥ 16 · Tableau d'honneur ≥ 14 · Encouragements ≥ 12 · Passable ≥ 10 · Insuffisant &lt; 10<br><b>Décision :</b> ADMIS(E) ≥ 12 · À SUIVRE ≥ 8 · EN DIFFICULTÉ &lt; 8</div>
-      <div class="keep" style="margin-top:8px;border:1.5px solid #3b82f6;border-radius:8px;padding:7px 12px;background:#eff6ff;">
-        <div style="font-size:7pt;font-weight:700;color:#1d4ed8;text-transform:uppercase;margin-bottom:4px;">Appréciation du conseil de classe</div>
+      <div class="keep" style="margin-top:8px;border:1.5px solid #059669;border-radius:8px;padding:7px 12px;background:#ecfdf5;">
+        <div style="font-size:7pt;font-weight:700;color:#065f46;text-transform:uppercase;margin-bottom:4px;">Appréciation du conseil de classe</div>
         <div class="hand-lines"></div>
       </div>
     </div>
@@ -2330,9 +2330,9 @@ exports[`rendu des bulletins (instantané) > model3 : impression de toute la cla
       <div style="font-size:7pt;font-weight:700;color:#64748b;text-transform:uppercase;letter-spacing:.06em;margin-bottom:4px;">Signature du Directeur</div>
       <div style="flex:1;display:flex;align-items:center;justify-content:center;">
         <div style="text-align:center;">
-          <div style="font-family:'Brush Script MT','Segoe Script',cursive;font-size:13pt;color:#1e3a5f;line-height:1.1;border-bottom:1.5px solid #94a3b8;padding-bottom:3px;min-width:110px;">Mme Adjovi</div>
+          <div style="font-family:'Brush Script MT','Segoe Script',cursive;font-size:13pt;color:#064e3b;line-height:1.1;border-bottom:1.5px solid #94a3b8;padding-bottom:3px;min-width:110px;">Mme Adjovi</div>
          <div style="font-size:7pt;color:#64748b;margin-top:3px;">Directeur — 15/01/2026</div>
-         <div style="margin-top:4px;display:inline-block;background:#dbeafe;color:#1d4ed8;font-size:6pt;font-weight:700;padding:1px 6px;border-radius:20px;">✓ Signé numériquement</div>
+         <div style="margin-top:4px;display:inline-block;background:#d1fae5;color:#065f46;font-size:6pt;font-weight:700;padding:1px 6px;border-radius:20px;">✓ Signé numériquement</div>
         </div>
       </div>
     </div>
@@ -2341,9 +2341,9 @@ exports[`rendu des bulletins (instantané) > model3 : impression de toute la cla
       <div style="font-size:7pt;font-weight:700;color:#64748b;text-transform:uppercase;letter-spacing:.06em;margin-bottom:4px;">Visa du Prof. Principal</div>
       <div style="flex:1;display:flex;align-items:center;justify-content:center;">
         <div style="text-align:center;">
-          <div style="font-family:'Brush Script MT','Segoe Script',cursive;font-size:13pt;color:#1e3a5f;line-height:1.1;border-bottom:1.5px solid #94a3b8;padding-bottom:3px;min-width:110px;">M. Kodjo</div>
+          <div style="font-family:'Brush Script MT','Segoe Script',cursive;font-size:13pt;color:#064e3b;line-height:1.1;border-bottom:1.5px solid #94a3b8;padding-bottom:3px;min-width:110px;">M. Kodjo</div>
          <div style="font-size:7pt;color:#64748b;margin-top:3px;">Prof. Principal — 15/01/2026</div>
-         <div style="margin-top:4px;display:inline-block;background:#dbeafe;color:#1d4ed8;font-size:6pt;font-weight:700;padding:1px 6px;border-radius:20px;">✓ Signé numériquement</div>
+         <div style="margin-top:4px;display:inline-block;background:#d1fae5;color:#065f46;font-size:6pt;font-weight:700;padding:1px 6px;border-radius:20px;">✓ Signé numériquement</div>
         </div>
       </div>
     </div>

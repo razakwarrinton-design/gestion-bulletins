@@ -50,8 +50,8 @@ export default function MFASetup({ onSuccess, onCancel }) {
     <div className="max-w-lg mx-auto">
       {/* Header */}
       <div className="text-center mb-8">
-        <div className="w-16 h-16 bg-blue-100 rounded-2xl flex items-center justify-center mx-auto mb-4">
-          <Shield className="w-8 h-8 text-blue-600" />
+        <div className="w-16 h-16 bg-brand-100 rounded-2xl flex items-center justify-center mx-auto mb-4">
+          <Shield className="w-8 h-8 text-brand-600" />
         </div>
         <h2 className="text-2xl font-bold text-gray-900">Activer l'authentification 2FA</h2>
         <p className="text-gray-500 mt-2 text-sm">Sécurisez votre compte avec une application d'authentification</p>
@@ -61,10 +61,10 @@ export default function MFASetup({ onSuccess, onCancel }) {
       <div className="flex items-center justify-center gap-2 mb-8">
         {STEPS.map((s, i) => (
           <React.Fragment key={s.id}>
-            <div className={`flex items-center gap-2 ${step >= s.id ? 'text-blue-600' : 'text-gray-400'}`}>
+            <div className={`flex items-center gap-2 ${step >= s.id ? 'text-brand-600' : 'text-gray-400'}`}>
               <div className={`w-8 h-8 rounded-full flex items-center justify-center text-sm font-bold border-2 transition-all ${
-                step > s.id ? 'bg-blue-600 border-blue-600 text-white' :
-                step === s.id ? 'border-blue-600 text-blue-600' :
+                step > s.id ? 'bg-brand-600 border-brand-600 text-white' :
+                step === s.id ? 'border-brand-600 text-brand-600' :
                 'border-gray-300 text-gray-400'
               }`}>
                 {step > s.id ? <Check className="w-4 h-4" /> : s.id}
@@ -72,7 +72,7 @@ export default function MFASetup({ onSuccess, onCancel }) {
               <span className="text-xs font-medium hidden sm:block">{s.label}</span>
             </div>
             {i < STEPS.length - 1 && (
-              <div className={`flex-1 h-0.5 max-w-12 ${step > s.id ? 'bg-blue-600' : 'bg-gray-200'}`} />
+              <div className={`flex-1 h-0.5 max-w-12 ${step > s.id ? 'bg-brand-600' : 'bg-gray-200'}`} />
             )}
           </React.Fragment>
         ))}
@@ -81,11 +81,11 @@ export default function MFASetup({ onSuccess, onCancel }) {
       {/* Étape 1 — Choisir une app */}
       {step === 1 && (
         <div className="space-y-4">
-          <div className="bg-blue-50 border border-blue-200 rounded-2xl p-5">
-            <h3 className="font-bold text-blue-900 mb-3 flex items-center gap-2">
+          <div className="bg-brand-50 border border-brand-200 rounded-2xl p-5">
+            <h3 className="font-bold text-brand-900 mb-3 flex items-center gap-2">
               <Smartphone className="w-5 h-5" /> Installez une app d'authentification
             </h3>
-            <p className="text-sm text-blue-700 mb-4">Téléchargez l'une de ces applications sur votre téléphone :</p>
+            <p className="text-sm text-brand-700 mb-4">Téléchargez l'une de ces applications sur votre téléphone :</p>
             <div className="grid grid-cols-2 gap-3">
               {[
                 { name: 'Google Authenticator', icon: '🔑', desc: 'Android & iOS' },
@@ -93,7 +93,7 @@ export default function MFASetup({ onSuccess, onCancel }) {
                 { name: 'Authy', icon: '📱', desc: 'Android & iOS' },
                 { name: '1Password', icon: '🔐', desc: 'Android & iOS' },
               ].map((app, i) => (
-                <div key={i} className="bg-white border border-blue-100 rounded-xl p-3 flex items-center gap-2">
+                <div key={i} className="bg-white border border-brand-100 rounded-xl p-3 flex items-center gap-2">
                   <span className="text-2xl">{app.icon}</span>
                   <div>
                     <div className="text-xs font-semibold text-gray-800">{app.name}</div>
@@ -109,7 +109,7 @@ export default function MFASetup({ onSuccess, onCancel }) {
               Annuler
             </button>
             <button onClick={handleStartSetup} disabled={loading}
-              className="flex-1 py-3 bg-blue-600 text-white rounded-xl text-sm font-semibold hover:bg-blue-700 transition disabled:opacity-50 flex items-center justify-center gap-2">
+              className="flex-1 py-3 bg-brand-600 text-white rounded-xl text-sm font-semibold hover:bg-brand-700 transition disabled:opacity-50 flex items-center justify-center gap-2">
               {loading ? <span className="w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin" /> : null}
               Continuer <ChevronRight className="w-4 h-4" />
             </button>
@@ -163,7 +163,7 @@ export default function MFASetup({ onSuccess, onCancel }) {
                 setCode(val);
               }}
               placeholder="000 000"
-              className="w-full px-4 py-3 border-2 border-gray-200 rounded-xl text-center text-2xl font-mono tracking-widest focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none"
+              className="w-full px-4 py-3 border-2 border-gray-200 rounded-xl text-center text-2xl font-mono tracking-widest focus:ring-2 focus:ring-brand-500 focus:border-brand-500 outline-none"
             />
             {error && (
               <div className="flex items-center gap-2 mt-2 text-red-600 text-sm">
@@ -178,7 +178,7 @@ export default function MFASetup({ onSuccess, onCancel }) {
               Retour
             </button>
             <button onClick={handleVerify} disabled={loading || code.replace(/\s/g, '').length !== 6}
-              className="flex-1 py-3 bg-blue-600 text-white rounded-xl text-sm font-semibold hover:bg-blue-700 transition disabled:opacity-50 flex items-center justify-center gap-2">
+              className="flex-1 py-3 bg-brand-600 text-white rounded-xl text-sm font-semibold hover:bg-brand-700 transition disabled:opacity-50 flex items-center justify-center gap-2">
               {loading ? <span className="w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin" /> : null}
               Vérifier et activer
             </button>

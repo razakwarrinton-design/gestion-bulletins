@@ -61,7 +61,7 @@ export default function SubjectModal({ isOpen, onClose, onSave }) {
             onKeyDown={(e) => e.key === 'Enter' && handleSave()}
             placeholder="Ex: Mathématiques, Français, SVT..."
             autoFocus
-            className={`w-full px-3 py-2 border rounded-lg text-sm outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition ${errors.name ? 'border-red-400' : 'border-gray-300'}`}
+            className={`w-full px-3 py-2 border rounded-lg text-sm outline-none focus:ring-2 focus:ring-brand-500 focus:border-transparent transition ${errors.name ? 'border-red-400' : 'border-gray-300'}`}
           />
           {errors.name && <p className="text-red-500 text-xs mt-1">{errors.name}</p>}
         </div>
@@ -75,7 +75,7 @@ export default function SubjectModal({ isOpen, onClose, onSave }) {
               <button
                 key={c}
                 onClick={() => setCoef(String(c))}
-                className={`w-10 h-10 rounded-lg text-sm font-medium border transition ${coefficient === String(c) ? 'bg-blue-600 text-white border-blue-600' : 'bg-white text-gray-700 border-gray-300 hover:border-blue-400'}`}
+                className={`w-10 h-10 rounded-lg text-sm font-medium border transition ${coefficient === String(c) ? 'bg-brand-600 text-white border-brand-600' : 'bg-white text-gray-700 border-gray-300 hover:border-brand-400'}`}
               >
                 {c}
               </button>
@@ -87,7 +87,7 @@ export default function SubjectModal({ isOpen, onClose, onSave }) {
               step="0.5"
               value={coefficient}
               onChange={(e) => setCoef(e.target.value)}
-              className={`w-20 px-3 py-2 border rounded-lg text-sm outline-none focus:ring-2 focus:ring-blue-500 transition ${errors.coefficient ? 'border-red-400' : 'border-gray-300'}`}
+              className={`w-20 px-3 py-2 border rounded-lg text-sm outline-none focus:ring-2 focus:ring-brand-500 transition ${errors.coefficient ? 'border-red-400' : 'border-gray-300'}`}
             />
           </div>
           {errors.coefficient && <p className="text-red-500 text-xs mt-1">{errors.coefficient}</p>}

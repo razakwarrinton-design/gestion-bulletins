@@ -126,7 +126,7 @@ export default function ParentAssignModal({ isOpen, onClose, students, classes, 
             {/* Onglets */}
             <div className="flex gap-2 mb-5">
                 <button onClick={() => { setTab('assign'); setError(''); }}
-                    className={`flex-1 py-2 rounded-lg text-sm font-semibold transition ${tab === 'assign' ? 'bg-blue-600 text-white' : 'bg-gray-100 text-gray-600 hover:bg-gray-200'}`}>
+                    className={`flex-1 py-2 rounded-lg text-sm font-semibold transition ${tab === 'assign' ? 'bg-brand-600 text-white' : 'bg-gray-100 text-gray-600 hover:bg-gray-200'}`}>
                     🔗 Lier un élève
                 </button>
                 <button onClick={() => { setTab('create'); setError(''); }}
@@ -147,7 +147,7 @@ export default function ParentAssignModal({ isOpen, onClose, students, classes, 
                     {parents.length === 0 ? (
                         <div className="text-center py-6 text-gray-400">
                             <p className="text-sm">Aucun compte parent existant.</p>
-                            <button onClick={() => setTab('create')} className="text-blue-600 text-sm font-semibold mt-1 hover:underline">
+                            <button onClick={() => setTab('create')} className="text-brand-600 text-sm font-semibold mt-1 hover:underline">
                                 Créer un compte parent →
                             </button>
                         </div>
@@ -156,7 +156,7 @@ export default function ParentAssignModal({ isOpen, onClose, students, classes, 
                             <div>
                                 <label className="block text-sm font-medium text-gray-700 mb-1">Parent <span className="text-red-500">*</span></label>
                                 <select value={selectedParent} onChange={e => setParent(e.target.value)}
-                                    className="w-full px-3 py-2 border border-gray-300 rounded-lg text-sm focus:ring-2 focus:ring-blue-500 outline-none">
+                                    className="w-full px-3 py-2 border border-gray-300 rounded-lg text-sm focus:ring-2 focus:ring-brand-500 outline-none">
                                     <option value="">Sélectionner un parent</option>
                                     {parents.map(p => (
                                         <option key={p.id} value={p.id}>{p.first_name} {p.last_name} ({p.email})</option>
@@ -166,7 +166,7 @@ export default function ParentAssignModal({ isOpen, onClose, students, classes, 
                             <div>
                                 <label className="block text-sm font-medium text-gray-700 mb-1">Filtrer par classe</label>
                                 <select value={selectedClass} onChange={e => setClass(e.target.value)}
-                                    className="w-full px-3 py-2 border border-gray-300 rounded-lg text-sm focus:ring-2 focus:ring-blue-500 outline-none">
+                                    className="w-full px-3 py-2 border border-gray-300 rounded-lg text-sm focus:ring-2 focus:ring-brand-500 outline-none">
                                     <option value="">Toutes les classes</option>
                                     {classes.map(c => <option key={c.id} value={c.id}>{c.name}</option>)}
                                 </select>
@@ -174,7 +174,7 @@ export default function ParentAssignModal({ isOpen, onClose, students, classes, 
                             <div>
                                 <label className="block text-sm font-medium text-gray-700 mb-1">Élève <span className="text-red-500">*</span></label>
                                 <select value={selectedStudent} onChange={e => setStudent(e.target.value)}
-                                    className="w-full px-3 py-2 border border-gray-300 rounded-lg text-sm focus:ring-2 focus:ring-blue-500 outline-none">
+                                    className="w-full px-3 py-2 border border-gray-300 rounded-lg text-sm focus:ring-2 focus:ring-brand-500 outline-none">
                                     <option value="">Sélectionner un élève</option>
                                     {filteredStudents.map(s => (
                                         <option key={s.id} value={s.id}>{s.firstName} {s.lastName}</option>
@@ -182,7 +182,7 @@ export default function ParentAssignModal({ isOpen, onClose, students, classes, 
                                 </select>
                             </div>
                             <button onClick={handleAssign} disabled={!selectedParent || !selectedStudent || loading}
-                                className="w-full bg-blue-600 text-white py-2.5 rounded-lg font-semibold hover:bg-blue-700 transition disabled:opacity-50 flex items-center justify-center gap-2">
+                                className="w-full bg-brand-600 text-white py-2.5 rounded-lg font-semibold hover:bg-brand-700 transition disabled:opacity-50 flex items-center justify-center gap-2">
                                 {loading ? <span className="w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin" /> : '🔗'}
                                 Associer l'élève au parent
                             </button>
@@ -199,26 +199,26 @@ export default function ParentAssignModal({ isOpen, onClose, students, classes, 
                             <label className="block text-sm font-medium text-gray-700 mb-1">Prénom <span className="text-red-500">*</span></label>
                             <input type="text" value={firstName} onChange={e => setFirstName(e.target.value)}
                                 placeholder="Ex: Marie" autoFocus
-                                className="w-full px-3 py-2 border border-gray-300 rounded-lg text-sm focus:ring-2 focus:ring-blue-500 outline-none" />
+                                className="w-full px-3 py-2 border border-gray-300 rounded-lg text-sm focus:ring-2 focus:ring-brand-500 outline-none" />
                         </div>
                         <div>
                             <label className="block text-sm font-medium text-gray-700 mb-1">Nom <span className="text-red-500">*</span></label>
                             <input type="text" value={lastName} onChange={e => setLastName(e.target.value)}
                                 placeholder="Ex: Diallo"
-                                className="w-full px-3 py-2 border border-gray-300 rounded-lg text-sm focus:ring-2 focus:ring-blue-500 outline-none" />
+                                className="w-full px-3 py-2 border border-gray-300 rounded-lg text-sm focus:ring-2 focus:ring-brand-500 outline-none" />
                         </div>
                     </div>
                     <div>
                         <label className="block text-sm font-medium text-gray-700 mb-1">Email <span className="text-red-500">*</span></label>
                         <input type="email" value={email} onChange={e => setEmail(e.target.value)}
                             placeholder="parent@gmail.com ou tout autre email"
-                            className="w-full px-3 py-2 border border-gray-300 rounded-lg text-sm focus:ring-2 focus:ring-blue-500 outline-none" />
+                            className="w-full px-3 py-2 border border-gray-300 rounded-lg text-sm focus:ring-2 focus:ring-brand-500 outline-none" />
                     </div>
                     <div>
                         <label className="block text-sm font-medium text-gray-700 mb-1">Mot de passe <span className="text-red-500">*</span></label>
                         <input type="password" value={password} onChange={e => setPassword(e.target.value)}
                             placeholder="Minimum 6 caractères"
-                            className="w-full px-3 py-2 border border-gray-300 rounded-lg text-sm focus:ring-2 focus:ring-blue-500 outline-none" />
+                            className="w-full px-3 py-2 border border-gray-300 rounded-lg text-sm focus:ring-2 focus:ring-brand-500 outline-none" />
                     </div>
 
                     {/* Lier directement à un élève */}
@@ -228,7 +228,7 @@ export default function ParentAssignModal({ isOpen, onClose, students, classes, 
                             <div>
                                 <label className="block text-xs font-medium text-gray-600 mb-1">Classe</label>
                                 <select value={linkClass} onChange={e => setLinkClass(e.target.value)}
-                                    className="w-full px-3 py-2 border border-gray-300 rounded-lg text-sm focus:ring-2 focus:ring-blue-500 outline-none">
+                                    className="w-full px-3 py-2 border border-gray-300 rounded-lg text-sm focus:ring-2 focus:ring-brand-500 outline-none">
                                     <option value="">Toutes</option>
                                     {classes.map(c => <option key={c.id} value={c.id}>{c.name}</option>)}
                                 </select>
@@ -236,7 +236,7 @@ export default function ParentAssignModal({ isOpen, onClose, students, classes, 
                             <div>
                                 <label className="block text-xs font-medium text-gray-600 mb-1">Élève</label>
                                 <select value={linkStudent} onChange={e => setLinkStudent(e.target.value)}
-                                    className="w-full px-3 py-2 border border-gray-300 rounded-lg text-sm focus:ring-2 focus:ring-blue-500 outline-none">
+                                    className="w-full px-3 py-2 border border-gray-300 rounded-lg text-sm focus:ring-2 focus:ring-brand-500 outline-none">
                                     <option value="">Aucun</option>
                                     {filteredStudentsCreate.map(s => (
                                         <option key={s.id} value={s.id}>{s.firstName} {s.lastName}</option>
@@ -246,7 +246,7 @@ export default function ParentAssignModal({ isOpen, onClose, students, classes, 
                         </div>
                     </div>
 
-                    <div className="bg-blue-50 border border-blue-200 rounded-lg px-3 py-2 text-xs text-blue-700">
+                    <div className="bg-brand-50 border border-brand-200 rounded-lg px-3 py-2 text-xs text-brand-700">
                         💡 Le parent pourra se connecter avec n'importe quel email valide (Gmail, Yahoo, etc.)
                     </div>
 

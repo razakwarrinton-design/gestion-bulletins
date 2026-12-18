@@ -81,7 +81,7 @@ export default function AppreciationManager({
   return (
     <div className="space-y-6">
       <div className="flex items-center space-x-2 mb-6">
-        <MessageSquare className="w-6 h-6 text-blue-600" />
+        <MessageSquare className="w-6 h-6 text-brand-600" />
         <h3 className="text-2xl font-bold">Gestion des appréciations</h3>
       </div>
 
@@ -91,7 +91,7 @@ export default function AppreciationManager({
           onClick={() => { setActiveTab('teacher'); resetForm(); }}
           className={`px-6 py-3 font-medium border-b-2 transition-colors ${
             activeTab === 'teacher'
-              ? 'border-blue-600 text-blue-600'
+              ? 'border-brand-600 text-brand-600'
               : 'border-transparent text-gray-500 hover:text-gray-700'
           }`}
         >
@@ -101,7 +101,7 @@ export default function AppreciationManager({
           onClick={() => { setActiveTab('council'); resetForm(); }}
           className={`px-6 py-3 font-medium border-b-2 transition-colors ${
             activeTab === 'council'
-              ? 'border-blue-600 text-blue-600'
+              ? 'border-brand-600 text-brand-600'
               : 'border-transparent text-gray-500 hover:text-gray-700'
           }`}
         >
@@ -175,7 +175,7 @@ export default function AppreciationManager({
             onChange={(e) => setFormData({ ...formData, text: e.target.value })}
             placeholder="Entrez l'appréciation..."
             rows="4"
-            className="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500"
+            className="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-brand-500"
           />
         </div>
 
@@ -183,7 +183,7 @@ export default function AppreciationManager({
           <button
             onClick={handleAddAppreciation}
             disabled={saving}
-            className="flex-1 bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700 transition-colors disabled:opacity-60"
+            className="flex-1 bg-brand-600 text-white px-4 py-2 rounded-lg hover:bg-brand-700 transition-colors disabled:opacity-60"
           >
             Enregistrer
           </button>
@@ -211,7 +211,7 @@ export default function AppreciationManager({
             const subject = app.subjectId ? subjects.find(s => s.id === app.subjectId) : null;
 
             return (
-              <div key={app.id} className="bg-white rounded-lg shadow p-4 border-l-4 border-blue-500">
+              <div key={app.id} className="bg-white rounded-lg shadow p-4 border-l-4 border-brand-500">
                 <div className="flex justify-between items-start">
                   <div className="flex-1">
                     <p className="font-bold text-sm">

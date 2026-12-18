@@ -53,8 +53,8 @@ export function renderModel3(c, s, sGrades, sAvg, sRank, sStatus, sMention, sTot
           <td style="font-size:7pt;color:#475569;font-style:italic;">${esc(g.appreciation || '')}</td>
           <td class="center" style="font-size:7.5pt;">
             ${teacherName
-          ? `<div style="font-family:'Brush Script MT',cursive;font-size:8pt;color:#1e3a5f;line-height:1.1;">${teacherName}</div>
-             <div style="font-size:5.5pt;color:#2563eb;">✓ Signé</div>`
+          ? `<div style="font-family:'Brush Script MT',cursive;font-size:8pt;color:#064e3b;line-height:1.1;">${teacherName}</div>
+             <div style="font-size:5.5pt;color:#047857;">✓ Signé</div>`
           : `<span style="color:#d1d5db;">—</span>`}
           </td>
         </tr>`;
@@ -68,10 +68,10 @@ export function renderModel3(c, s, sGrades, sAvg, sRank, sStatus, sMention, sTot
       <svg viewBox="0 0 148 72" width="100%" style="display:block;">
         ${[0, 10, 20].map(v => `<line x1="20" y1="${evY(v)}" x2="144" y2="${evY(v)}" stroke="#e2e8f0" stroke-width="1"/>
           <text x="16" y="${evY(v) + 2.5}" text-anchor="end" font-size="6.5" fill="#94a3b8">${v}</text>`).join('')}
-        <polyline points="${evol.map(([t, v]) => `${evX(t)},${evY(v)}`).join(' ')}" fill="none" stroke="#3b82f6" stroke-width="2" stroke-linejoin="round"/>
+        <polyline points="${evol.map(([t, v]) => `${evX(t)},${evY(v)}`).join(' ')}" fill="none" stroke="#059669" stroke-width="2" stroke-linejoin="round"/>
         ${evol.map(([t, v]) => `
-          <circle cx="${evX(t)}" cy="${evY(v)}" r="3.5" fill="#3b82f6"/>
-          <text x="${evX(t)}" y="${evY(v) - 6}" text-anchor="middle" font-size="8" fill="#1e40af" font-weight="bold">${v.toFixed(1)}</text>`).join('')}
+          <circle cx="${evX(t)}" cy="${evY(v)}" r="3.5" fill="#059669"/>
+          <text x="${evX(t)}" y="${evY(v) - 6}" text-anchor="middle" font-size="8" fill="#065f46" font-weight="bold">${v.toFixed(1)}</text>`).join('')}
         ${[1, 2, 3].map(t => `<text x="${evX(t)}" y="68" text-anchor="middle" font-size="7.5" fill="#64748b">T${t}</text>`).join('')}
       </svg>` : '<p style="color:#94a3b8;font-size:8pt;">Données insuffisantes</p>';
 
@@ -83,7 +83,7 @@ export function renderModel3(c, s, sGrades, sAvg, sRank, sStatus, sMention, sTot
   body { font-family: 'Segoe UI', Arial, sans-serif; background: #fff; color: #1e293b; font-size: 9pt; }
   .page { width: 210mm; background: white; overflow: hidden; }
   .official-top { font-size: 6.5pt; padding: 4px 18px; background: #f8fafc; display: flex; justify-content: space-between; color: #374151; border-bottom: 1px solid #e2e8f0; }
-  .cover { background: linear-gradient(160deg,#0f172a 0%,#1e3a8a 60%,#1e40af 100%); padding: 14px 20px 10px; color: white; position: relative; overflow: hidden; }
+  .cover { background: linear-gradient(160deg,#0f172a 0%,#064e3b 60%,#065f46 100%); padding: 14px 20px 10px; color: white; position: relative; overflow: hidden; }
   .cover::before { content:''; position:absolute; right:-40px; top:-40px; width:180px; height:180px; background:rgba(255,255,255,.04); border-radius:50%; }
   .cover-row { display: flex; justify-content: space-between; align-items: flex-start; }
   .cover-left { flex: 1; }
@@ -94,16 +94,16 @@ export function renderModel3(c, s, sGrades, sAvg, sRank, sStatus, sMention, sTot
   .cover-badge-year { font-size: 7.5pt; opacity: .7; }
   .cover-badge-trim { font-size: 11pt; font-weight: 800; margin: 1px 0; }
   .logo-img { width: 50px; height: 50px; object-fit: contain; border-radius: 6px; background: white; padding: 3px; }
-  .student-banner { background: #f8fafc; border-left: 6px solid #2563eb; padding: 8px 16px; display: flex; justify-content: space-between; align-items: center; }
+  .student-banner { background: #f8fafc; border-left: 6px solid #047857; padding: 8px 16px; display: flex; justify-content: space-between; align-items: center; }
   .student-fullname { font-size: 13pt; font-weight: 800; color: #0f172a; }
   .student-class { font-size: 8.5pt; color: #64748b; margin-top: 1px; }
-  .avg-display { text-align: center; background: #1e40af; color: white; padding: 6px 16px; border-radius: 8px; }
+  .avg-display { text-align: center; background: #065f46; color: white; padding: 6px 16px; border-radius: 8px; }
   .avg-num { font-size: 18pt; font-weight: 900; line-height: 1; }
   .avg-label { font-size: 7pt; opacity: .8; }
   .kpis { display: grid; grid-template-columns: repeat(6,1fr); border: 1.5px solid #e2e8f0; }
   .kpi { padding: 6px; text-align: center; border-right: 1px solid #e2e8f0; }
   .kpi:last-child { border-right: none; }
-  .kpi-val { font-size: 11pt; font-weight: 800; color: #1e40af; }
+  .kpi-val { font-size: 11pt; font-weight: 800; color: #065f46; }
   .kpi-lbl { font-size: 6.5pt; color: #94a3b8; text-transform: uppercase; font-weight: 600; margin-top: 1px; }
   /* minmax(0, …) : la colonne du tableau ne déborde plus sur le panneau de droite, qui n'est plus coupé */
   .body-grid { display: grid; grid-template-columns: minmax(0, 1fr) 152px; padding: 10px 14px; gap: 10px; }
@@ -116,7 +116,7 @@ export function renderModel3(c, s, sGrades, sAvg, sRank, sStatus, sMention, sTot
   .center { text-align: center; }
   .idc { font-size: 7.5pt; color: #475569; white-space: nowrap; }
   .bonus-chip { display: inline-block; margin-left: 3px; background: #d1fae5; color: #059669; border-radius: 3px; padding: 0 3px; font-weight: 700; }
-  .coef-badge { background: #e0e7ff; color: #3730a3; padding: 1px 5px; border-radius: 8px; font-size: 7.5pt; font-weight: 700; }
+  .coef-badge { background: #d1fae5; color: #065f46; padding: 1px 5px; border-radius: 8px; font-size: 7.5pt; font-weight: 700; }
   .total-row td { background: #0f172a !important; color: white; font-weight: 700; }
   .side-panel { display: flex; flex-direction: column; gap: 8px; }
   .panel-box { border: 1.5px solid #e2e8f0; border-radius: 8px; padding: 8px; }
@@ -140,11 +140,11 @@ export function renderModel3(c, s, sGrades, sAvg, sRank, sStatus, sMention, sTot
 
   <div class="official-top">
     <div>
-      ${republic ? `<span style="font-weight:800;text-transform:uppercase;color:#1e3a5f;">${republic}</span>` : ''}
+      ${republic ? `<span style="font-weight:800;text-transform:uppercase;color:#064e3b;">${republic}</span>` : ''}
       ${countryMotto ? `<span style="font-style:italic;margin-left:6px;">${countryMotto}</span>` : ''}
       ${ministry ? `<span style="font-weight:600;margin-left:8px;">| ${ministry}</span>` : ''}
     </div>
-    <div style="font-style:italic;color:#1e40af;">${schoolDevise ? `"${schoolDevise}"` : ''}</div>
+    <div style="font-style:italic;color:#065f46;">${schoolDevise ? `"${schoolDevise}"` : ''}</div>
   </div>
 
   <div class="cover">
@@ -183,7 +183,7 @@ export function renderModel3(c, s, sGrades, sAvg, sRank, sStatus, sMention, sTot
     <div class="kpi"><div class="kpi-val">${fmtAvg(classMin)}</div><div class="kpi-lbl">Min classe</div></div>
     <div class="kpi"><div class="kpi-val">${sTotalCoef}</div><div class="kpi-lbl">Coeff. total</div></div>
     <div class="kpi"><div class="kpi-val">${sTotalPts.toFixed(1)}</div><div class="kpi-lbl">Total pts</div></div>
-    <div class="kpi" style="background:${absData.absents > 3 ? '#fef2f2' : 'inherit'};"><div class="kpi-val" style="color:${absData.absents > 3 ? '#dc2626' : '#1e40af'};">${absData.absents}</div><div class="kpi-lbl">Absences</div><div style="font-size:6pt;color:#94a3b8;">${absData.retards} ret.${absData.injustifies ? ` · ${absData.injustifies} injust.` : ''}</div></div>
+    <div class="kpi" style="background:${absData.absents > 3 ? '#fef2f2' : 'inherit'};"><div class="kpi-val" style="color:${absData.absents > 3 ? '#dc2626' : '#065f46'};">${absData.absents}</div><div class="kpi-lbl">Absences</div><div style="font-size:6pt;color:#94a3b8;">${absData.retards} ret.${absData.injustifies ? ` · ${absData.injustifies} injust.` : ''}</div></div>
   </div>
 
   <div class="body-grid">
@@ -212,18 +212,18 @@ export function renderModel3(c, s, sGrades, sAvg, sRank, sStatus, sMention, sTot
       </table>
       <div class="scale-legend keep">I = interrogation · D = devoir · C = composition · le bonus éventuel s'ajoute à la note (plafonnée à 20)</div>
       ${legend({ withSubjectLevels: true })}
-      <div class="keep" style="margin-top:8px;border:1.5px solid #3b82f6;border-radius:8px;padding:7px 12px;background:#eff6ff;">
-        <div style="font-size:7pt;font-weight:700;color:#1d4ed8;text-transform:uppercase;margin-bottom:4px;">Appréciation du conseil de classe</div>
+      <div class="keep" style="margin-top:8px;border:1.5px solid #059669;border-radius:8px;padding:7px 12px;background:#ecfdf5;">
+        <div style="font-size:7pt;font-weight:700;color:#065f46;text-transform:uppercase;margin-bottom:4px;">Appréciation du conseil de classe</div>
         ${generalAppreciation
-          ? `<div style="font-size:9.5pt;color:#1e3a5f;">${esc(generalAppreciation)}</div>`
+          ? `<div style="font-size:9.5pt;color:#064e3b;">${esc(generalAppreciation)}</div>`
           : `<div class="hand-lines"></div>`}
       </div>
     </div>
 
     <div class="side-panel">
-      <div class="mention-box keep" style="background:linear-gradient(135deg,${sMention.color || '#2563eb'}15,${sMention.color || '#2563eb'}08);border:2px solid ${sMention.color || '#2563eb'};">
+      <div class="mention-box keep" style="background:linear-gradient(135deg,${sMention.color || '#047857'}15,${sMention.color || '#047857'}08);border:2px solid ${sMention.color || '#047857'};">
         <div style="font-size:7pt;color:#64748b;text-transform:uppercase;font-weight:700;margin-bottom:3px;">Mention</div>
-        <div class="mention-val" style="color:${sMention.color || '#2563eb'};">${esc(sMention.text || 'N/A')}</div>
+        <div class="mention-val" style="color:${sMention.color || '#047857'};">${esc(sMention.text || 'N/A')}</div>
         <div class="decision-tag" style="background:${sStatus.color}18;color:${sStatus.color};border:1.5px solid ${sStatus.color};">${sStatus.text}</div>
       </div>
       <div class="evol-box keep">

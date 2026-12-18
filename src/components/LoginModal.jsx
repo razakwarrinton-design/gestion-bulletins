@@ -59,7 +59,7 @@ export default function LoginModal({
                   required
                   value={registerData.firstName}
                   onChange={(e) => setRegisterData({ ...registerData, firstName: e.target.value })}
-                  className="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500"
+                  className="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-brand-500"
                   placeholder="Jean"
                 />
               </div>
@@ -71,7 +71,7 @@ export default function LoginModal({
                   required
                   value={registerData.lastName}
                   onChange={(e) => setRegisterData({ ...registerData, lastName: e.target.value })}
-                  className="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500"
+                  className="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-brand-500"
                   placeholder="Dupont"
                 />
               </div>
@@ -81,7 +81,7 @@ export default function LoginModal({
                 <select
                   value={registerData.role}
                   onChange={(e) => setRegisterData({ ...registerData, role: e.target.value })}
-                  className="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500"
+                  className="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-brand-500"
                   disabled
                 >
                   <option value="secretaire">Secrétaire</option>
@@ -101,7 +101,7 @@ export default function LoginModal({
                 ? setRegisterData({ ...registerData, email: e.target.value })
                 : setLoginEmail(e.target.value)
               }
-              className="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500"
+              className="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-brand-500"
               placeholder="email@exemple.com"
             />
           </div>
@@ -116,14 +116,14 @@ export default function LoginModal({
                 ? setRegisterData({ ...registerData, password: e.target.value })
                 : setLoginPassword(e.target.value)
               }
-              className="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500"
+              className="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-brand-500"
               placeholder="••••••••"
             />
           </div>
 
           <button
             type="submit"
-            className="w-full bg-blue-600 text-white py-3 rounded-lg font-medium hover:bg-blue-700 transition-colors"
+            className="w-full bg-brand-600 text-white py-3 rounded-lg font-medium hover:bg-brand-700 transition-colors"
           >
             {isRegister ? 'Créer mon compte' : 'Se connecter'}
           </button>
@@ -132,7 +132,7 @@ export default function LoginModal({
         <div className="mt-4 text-center">
           <button
             onClick={() => setIsRegister(!isRegister)}
-            className="text-blue-600 hover:underline text-sm"
+            className="text-brand-600 hover:underline text-sm"
           >
             {isRegister ? 'Déjà un compte ? Se connecter' : 'Créer un compte'}
           </button>

@@ -9,12 +9,12 @@ const Topbar = ({
     currentYear, isDark, toggleDark, currentUser, onLogout, notifications, onNavigate,
 }) => (
 <header className="bg-white flex items-center gap-2 sm:gap-3 px-3 sm:px-5 py-2.5 flex-shrink-0"
-    style={{ borderBottom: '1px solid #EFF6FF' }}>
+    style={{ borderBottom: '1px solid #ecfdf5' }}>
 
     {/* Mobile burger */}
     <button
         onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-        className="md:hidden p-1.5 rounded-lg text-gray-500 hover:bg-blue-50 transition-colors"
+        className="md:hidden p-1.5 rounded-lg text-gray-500 hover:bg-brand-50 transition-colors"
     >
         {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
     </button>
@@ -27,7 +27,7 @@ const Topbar = ({
             const { Icon } = item;
             return (
                 <>
-                    <Icon className="w-4 h-4 text-blue-600 flex-shrink-0" />
+                    <Icon className="w-4 h-4 text-brand-600 flex-shrink-0" />
                     <span className="text-[15px] font-bold text-gray-900 truncate whitespace-nowrap">{item.label}</span>
                 </>
             );
@@ -35,8 +35,8 @@ const Topbar = ({
     </div>
 
     {/* Year badge */}
-    <div className="hidden md:flex items-center text-[11px] font-semibold text-blue-600 rounded-lg px-2.5 py-1.5"
-        style={{ background: '#EFF6FF', border: '1px solid #DBEAFE' }}>
+    <div className="hidden md:flex items-center text-[11px] font-semibold text-brand-600 rounded-lg px-2.5 py-1.5"
+        style={{ background: '#ecfdf5', border: '1px solid #d1fae5' }}>
         {currentYear}
     </div>
 

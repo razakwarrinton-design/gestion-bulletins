@@ -29,10 +29,10 @@ function useDebounced(value, delay) {
 
 const tone = (v) => {
   const n = parseFloat(v);
-  if (v === '' || Number.isNaN(n)) return { bg: '#F8FAFF', border: '#E2E8F0' };
+  if (v === '' || Number.isNaN(n)) return { bg: '#f6fbf8', border: '#E2E8F0' };
   if (n < 8) return { bg: '#FFF7ED', border: '#FDBA74' };
   if (n < 10) return { bg: '#FEFCE8', border: '#FCD34D' };
-  if (n < 14) return { bg: '#EFF6FF', border: '#93C5FD' };
+  if (n < 14) return { bg: '#ecfdf5', border: '#6ee7b7' };
   return { bg: '#F0FDF4', border: '#6EE7B7' };
 };
 
@@ -105,7 +105,7 @@ function Cell({ student, subject, trimester, grade, onSave, row, col }) {
           else if (e.key === 'ArrowUp') move(e, -1);
         }}
         placeholder="—"
-        className="text-center text-sm font-semibold rounded-lg outline-none focus:ring-2 focus:ring-blue-400"
+        className="text-center text-sm font-semibold rounded-lg outline-none focus:ring-2 focus:ring-brand-400"
         style={{ width: 64, padding: '6px 4px', background: colors.bg, border: `1.5px solid ${status.saved ? '#22C55E' : colors.border}` }}
       />
       {invalid && <div role="alert" className="text-[10px] text-red-600 leading-tight max-w-[80px] mx-auto">{message}</div>}
@@ -115,13 +115,13 @@ function Cell({ student, subject, trimester, grade, onSave, row, col }) {
 
 export default function GradesTable({ students, subjects, trimester, getGrade, onSave, calculateAverage, getMention }) {
   return (
-    <div className="bg-white rounded-2xl border border-blue-100 overflow-x-auto" style={{ boxShadow: '0 2px 8px rgba(37,99,235,0.06)' }}>
+    <div className="bg-white rounded-2xl border border-brand-100 overflow-x-auto" style={{ boxShadow: '0 2px 8px rgba(4,120,87,0.06)' }}>
       <table className="border-collapse text-sm" style={{ minWidth: '100%' }}>
         <thead>
-          <tr className="bg-blue-50 text-gray-600">
+          <tr className="bg-brand-50 text-gray-600">
             <th
               scope="col"
-              className="text-left px-3 py-2 text-xs font-bold uppercase tracking-wide sticky left-0 z-10 bg-blue-50"
+              className="text-left px-3 py-2 text-xs font-bold uppercase tracking-wide sticky left-0 z-10 bg-brand-50"
               style={{ minWidth: 150 }}
             >
               Élève
@@ -140,7 +140,7 @@ export default function GradesTable({ students, subjects, trimester, getGrade, o
             const average = calculateAverage(student.id, trimester);
             const mention = getMention(average);
             return (
-              <tr key={student.id} className="border-t border-blue-50">
+              <tr key={student.id} className="border-t border-brand-50">
                 <th scope="row" className="text-left px-3 py-1 font-semibold text-gray-900 whitespace-nowrap sticky left-0 z-10 bg-white">
                   {student.lastName} {student.firstName}
                 </th>

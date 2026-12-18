@@ -23,33 +23,23 @@ const getMention = (v) => {
     return { text: level.short, color: level.color, bg: level.bg };
 };
 
-/* ─── KPI Card ─────────────────────────────────────────────── */
-function KPICard({ icon: Icon, label, value, sub, color, bg, trend, onClick }) {
+/* ─── Tuile de comptage (trois par ligne, même sur téléphone) ─ */
+function StatTile({ icon: Icon, label, value, sub, color, bg, onClick }) {
     return (
-        <div
+        <button
+            type="button"
             onClick={onClick}
-            className={`relative rounded-2xl p-5 bg-white border border-blue-50 shadow-sm overflow-hidden transition-all duration-200
-                ${onClick ? 'cursor-pointer hover:-translate-y-1 hover:shadow-md hover:border-blue-200' : ''}`}
+            className="bg-white border border-gray-100 rounded-2xl shadow-sm p-3 sm:p-4 min-w-0 flex flex-col sm:flex-row items-center gap-1 sm:gap-3 text-center sm:text-left transition-all duration-150 hover:-translate-y-0.5 hover:shadow-md"
         >
-            {/* subtle top accent bar */}
-            <div className="absolute top-0 left-0 right-0 h-0.5 rounded-t-2xl" style={{ background: color }} />
-
-            <div className="flex items-start justify-between mb-3">
-                <div className="w-10 h-10 rounded-xl flex items-center justify-center flex-shrink-0" style={{ background: bg }}>
-                    <Icon className="w-5 h-5" style={{ color }} />
-                </div>
-                {trend !== undefined && (
-                    <div className={`flex items-center gap-1 text-xs font-semibold px-2 py-1 rounded-full
-                        ${trend >= 0 ? 'bg-green-50 text-green-600' : 'bg-red-50 text-red-600'}`}>
-                        {trend >= 0 ? <TrendingUp className="w-3 h-3" /> : <TrendingDown className="w-3 h-3" />}
-                        {Math.abs(trend).toFixed(1)}%
-                    </div>
-                )}
-            </div>
-            <div className="text-2xl font-black text-gray-900 mb-0.5 tracking-tight">{value}</div>
-            <div className="text-sm font-semibold text-gray-600">{label}</div>
-            {sub && <div className="text-xs text-gray-400 mt-0.5">{sub}</div>}
-        </div>
+            <span className="w-9 h-9 sm:w-11 sm:h-11 rounded-full flex items-center justify-center flex-shrink-0" style={{ background: bg }}>
+                <Icon className="w-4 h-4 sm:w-5 sm:h-5" style={{ color }} />
+            </span>
+            <span className="min-w-0 block">
+                <span className="block text-xl sm:text-2xl font-black text-gray-900 leading-tight">{value}</span>
+                <span className="block text-xs font-semibold text-gray-600">{label}</span>
+                {sub && <span className="hidden sm:block text-xs text-gray-400">{sub}</span>}
+            </span>
+        </button>
     );
 }
 
@@ -57,16 +47,16 @@ function KPICard({ icon: Icon, label, value, sub, color, bg, trend, onClick }) {
 function MiniProgress({ value, max = 20, color }) {
     const pct = Math.min((value / max) * 100, 100);
     return (
-        <div className="h-1.5 bg-blue-50 rounded-full overflow-hidden flex-1">
+        <div className="h-1.5 bg-brand-50 rounded-full overflow-hidden flex-1">
             <div className="h-full rounded-full transition-all duration-500" style={{ width: `${pct}%`, background: color }} />
         </div>
     );
 }
 
 /* ─── Section card wrapper ──────────────────────────────────── */
-function SectionCard({ title, icon: Icon, iconColor = '#2563eb', action, children }) {
+function SectionCard({ title, icon: Icon, iconColor = '#047857', action, children }) {
     return (
-        <div className="bg-white rounded-2xl border border-blue-50 shadow-sm p-5">
+        <div className="bg-white rounded-2xl border border-brand-50 shadow-sm p-5">
             <div className="flex items-center justify-between mb-4">
                 <h3 className="font-bold text-gray-800 flex items-center gap-2 text-sm">
                     {Icon && <Icon className="w-4 h-4 flex-shrink-0" style={{ color: iconColor }} />}
@@ -84,12 +74,10 @@ function QuickBtn({ icon: Icon, label, iconColor, bg, border, onClick }) {
     return (
         <button
             onClick={onClick}
-            className="flex items-center gap-2.5 p-3 rounded-xl border text-left w-full transition-all duration-150 hover:-translate-y-0.5 hover:shadow-sm"
+            className="flex flex-col sm:flex-row items-center justify-center gap-1.5 sm:gap-2.5 p-2.5 rounded-2xl border w-full min-w-0 transition-all duration-150 hover:-translate-y-0.5 hover:shadow-sm"
             style={{ background: bg, borderColor: border }}
         >
-            <div className="w-8 h-8 rounded-lg flex items-center justify-center flex-shrink-0" style={{ background: 'white' }}>
-                <Icon className="w-4 h-4" style={{ color: iconColor }} />
-            </div>
+            <Icon className="w-4 h-4 flex-shrink-0" style={{ color: iconColor }} />
             <span className="text-xs font-semibold" style={{ color: iconColor }}>{label}</span>
         </button>
     );
@@ -184,46 +172,77 @@ export default function DashboardKPIs({
     return (
         <div className="space-y-5">
 
-            {/* ── Header ── */}
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                <div>
-                    <h2 className="text-xl font-black text-gray-900 flex items-center gap-2 tracking-tight">
-                        <BarChart3 className="w-5 h-5 text-blue-600" />
-                        Tableau de bord
-                    </h2>
-                    <p className="text-xs text-gray-400 mt-0.5">
-                        Vue d'ensemble — {currentYear}
-                        {currentUser && (
-                            <span className="ml-2 text-blue-500 font-semibold">
-                                Bienvenue, {currentUser.firstName} 👋
-                            </span>
-                        )}
-                    </p>
+            {/* ── Bandeau d'accueil : moyenne générale et choix du trimestre ── */}
+            <div className="relative overflow-hidden rounded-3xl p-5 sm:p-7 text-white shadow-md"
+                style={{ background: 'linear-gradient(135deg, #022c22 0%, #064e3b 45%, #047857 100%)' }}>
+                <div aria-hidden="true" className="absolute -right-12 -top-16 w-52 h-52 rounded-full" style={{ background: 'rgba(167,243,208,0.12)' }} />
+                <div aria-hidden="true" className="absolute right-24 -bottom-20 w-40 h-40 rounded-full" style={{ background: 'rgba(167,243,208,0.08)' }} />
+
+                <div className="relative flex flex-col sm:flex-row sm:items-start justify-between gap-3">
+                    <div className="min-w-0">
+                        <h2 className="text-lg font-black tracking-tight" style={{ color: '#fff' }}>Tableau de bord</h2>
+                        <p className="text-xs mt-0.5" style={{ color: '#a7f3d0' }}>
+                            Vue d'ensemble — {currentYear}
+                            {currentUser && <span className="ml-2 font-semibold">Bienvenue, {currentUser.firstName} 👋</span>}
+                        </p>
+                    </div>
+                    {/* Trimester selector */}
+                    <div className="flex items-center gap-1 p-1 rounded-full self-start" style={{ background: 'rgba(255,255,255,0.14)' }}>
+                        {['1', '2', '3'].map(t => (
+                            <button
+                                key={t}
+                                onClick={() => setSelectedTrimester(t)}
+                                aria-pressed={selectedTrimester === t}
+                                className="px-4 py-1.5 rounded-full text-xs font-bold transition-all duration-150"
+                                style={selectedTrimester === t
+                                    ? { background: '#fff', color: '#064e3b' }
+                                    : { background: 'transparent', color: '#d1fae5' }}
+                            >
+                                T{t}
+                            </button>
+                        ))}
+                    </div>
                 </div>
-                {/* Trimester selector */}
-                <div className="flex items-center gap-1.5 bg-blue-50 p-1 rounded-xl border border-blue-100">
-                    {['1', '2', '3'].map(t => (
-                        <button
-                            key={t}
-                            onClick={() => setSelectedTrimester(t)}
-                            className={`px-4 py-1.5 rounded-lg text-xs font-bold transition-all duration-150
-                                ${selectedTrimester === t
-                                    ? 'bg-blue-600 text-white shadow-sm'
-                                    : 'text-blue-400 hover:text-blue-600'}`}
-                        >
-                            T{t}
-                        </button>
-                    ))}
+
+                <div className="relative mt-5 flex items-end justify-between gap-3 flex-wrap">
+                    <div>
+                        <div className="text-[11px] font-bold uppercase tracking-widest flex items-center gap-1.5" style={{ color: '#a7f3d0' }}>
+                            <Target className="w-3.5 h-3.5" aria-hidden="true" />
+                            Moy. générale
+                        </div>
+                        <div className="text-5xl font-black leading-none mt-1.5 tracking-tight">
+                            {fmt(stats.globalAvg)}<span className="text-xl font-bold" style={{ color: '#6ee7b7' }}>/20</span>
+                        </div>
+                    </div>
+                    <span className="text-xs font-bold px-3 py-1.5 rounded-full" style={{ background: '#fff', color: globalMention.color }}>
+                        {globalMention.text}
+                    </span>
                 </div>
             </div>
 
-            {/* ── KPI Cards ── */}
-            <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
-                <KPICard icon={GraduationCap} label="Classes" value={stats.totalClasses} sub={`${stats.totalStudents} élèves`} color="#2563eb" bg="#eff6ff" onClick={() => setCurrentView('classes')} />
-                <KPICard icon={Users} label="Élèves" value={stats.totalStudents} sub={`${stats.totalClasses} classes`} color="#059669" bg="#f0fdf4" onClick={() => setCurrentView('students')} />
-                <KPICard icon={BookOpen} label="Matières" value={stats.totalSubjects} sub={`${stats.totalGrades} notes saisies`} color="#7c3aed" bg="#faf5ff" onClick={() => setCurrentView('subjects')} />
-                <KPICard icon={Target} label="Moy. générale" value={`${fmt(stats.globalAvg)}/20`} sub={globalMention.text} color={globalMention.color} bg={globalMention.bg} />
+            {/* ── Comptages ── */}
+            <div className="grid grid-cols-3 gap-2 sm:gap-3">
+                <StatTile icon={GraduationCap} label="Classes" value={stats.totalClasses} sub={`${stats.totalStudents} élèves`} color="#047857" bg="#ecfdf5" onClick={() => setCurrentView('classes')} />
+                <StatTile icon={Users} label="Élèves" value={stats.totalStudents} sub={`${stats.totalClasses} classes`} color="#d97706" bg="#fffbeb" onClick={() => setCurrentView('students')} />
+                <StatTile icon={BookOpen} label="Matières" value={stats.totalSubjects} sub={`${stats.totalGrades} notes saisies`} color="#7c3aed" bg="#faf5ff" onClick={() => setCurrentView('subjects')} />
             </div>
+
+            {/* ── Quick actions ── */}
+            {quickActions.length > 0 && (
+                <div className="grid grid-cols-3 gap-2 sm:gap-3">
+                    {quickActions.map((item, i) => (
+                        <QuickBtn
+                            key={i}
+                            icon={item.icon}
+                            label={item.label}
+                            iconColor={item.iconColor}
+                            bg={item.bg}
+                            border={item.border}
+                            onClick={() => setCurrentView(item.view)}
+                        />
+                    ))}
+                </div>
+            )}
 
             {/* ── Taux de réussite + Extrêmes + Mentions ── */}
             <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
@@ -249,11 +268,11 @@ export default function DashboardKPIs({
                     </div>
                 </SectionCard>
 
-                <SectionCard title={`Extrêmes (T${selectedTrimester})`} icon={Activity} iconColor="#2563eb">
+                <SectionCard title={`Extrêmes (T${selectedTrimester})`} icon={Activity} iconColor="#047857">
                     <div className="space-y-2">
                         {[
                             { label: 'MEILLEURE', val: stats.bestAvg, color: '#059669', bg: '#f0fdf4', icon: Award },
-                            { label: 'MOYENNE', val: stats.globalAvg, color: '#2563eb', bg: '#eff6ff', icon: BarChart3 },
+                            { label: 'MOYENNE', val: stats.globalAvg, color: '#475569', bg: '#f1f5f9', icon: BarChart3 },
                             { label: 'PLUS BASSE', val: stats.worstAvg, color: '#dc2626', bg: '#fef2f2', icon: TrendingDown },
                         ].map(({ label, val, color, bg, icon: Ic }, i) => (
                             <div key={i} className="flex items-center justify-between p-3 rounded-xl" style={{ background: bg }}>
@@ -290,25 +309,25 @@ export default function DashboardKPIs({
             {/* ── Charts ── */}
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-3">
 
-                <SectionCard title="Évolution sur l'année" icon={TrendingUp} iconColor="#2563eb">
+                <SectionCard title="Évolution sur l'année" icon={TrendingUp} iconColor="#047857">
                     {stats.evolution.some(e => e.moyenne > 0) ? (
                         <ResponsiveContainer width="100%" height={190}>
                             <AreaChart data={stats.evolution}>
                                 <defs>
                                     <linearGradient id="avgGrad" x1="0" y1="0" x2="0" y2="1">
-                                        <stop offset="5%" stopColor="#2563eb" stopOpacity={0.15} />
-                                        <stop offset="95%" stopColor="#2563eb" stopOpacity={0} />
+                                        <stop offset="5%" stopColor="#047857" stopOpacity={0.15} />
+                                        <stop offset="95%" stopColor="#047857" stopOpacity={0} />
                                     </linearGradient>
                                 </defs>
-                                <CartesianGrid strokeDasharray="3 3" stroke="#f0f5ff" />
+                                <CartesianGrid strokeDasharray="3 3" stroke="#effaf4" />
                                 <XAxis dataKey="trimestre" tick={{ fontSize: 11, fill: '#94a3b8' }} axisLine={false} tickLine={false} />
                                 <YAxis domain={[0, 20]} tick={{ fontSize: 11, fill: '#94a3b8' }} axisLine={false} tickLine={false} />
                                 <Tooltip
-                                    contentStyle={{ borderRadius: 10, border: '1px solid #dbeafe', fontSize: 12 }}
+                                    contentStyle={{ borderRadius: 10, border: '1px solid #d1fae5', fontSize: 12 }}
                                     formatter={(v) => [`${v}/20`, 'Moyenne']}
                                 />
-                                <Area type="monotone" dataKey="moyenne" stroke="#2563eb" strokeWidth={2.5}
-                                    fill="url(#avgGrad)" dot={{ r: 5, fill: '#2563eb', strokeWidth: 2, stroke: 'white' }} />
+                                <Area type="monotone" dataKey="moyenne" stroke="#047857" strokeWidth={2.5}
+                                    fill="url(#avgGrad)" dot={{ r: 5, fill: '#047857', strokeWidth: 2, stroke: 'white' }} />
                             </AreaChart>
                         </ResponsiveContainer>
                     ) : <div className="h-48 flex items-center justify-center text-gray-300 text-sm">Données insuffisantes</div>}
@@ -318,11 +337,11 @@ export default function DashboardKPIs({
                     {stats.classStats.length > 0 ? (
                         <ResponsiveContainer width="100%" height={190}>
                             <BarChart data={stats.classStats} barCategoryGap="35%">
-                                <CartesianGrid strokeDasharray="3 3" stroke="#f0f5ff" />
+                                <CartesianGrid strokeDasharray="3 3" stroke="#effaf4" />
                                 <XAxis dataKey="name" tick={{ fontSize: 11, fill: '#94a3b8' }} axisLine={false} tickLine={false} />
                                 <YAxis domain={[0, 20]} tick={{ fontSize: 11, fill: '#94a3b8' }} axisLine={false} tickLine={false} />
                                 <Tooltip
-                                    contentStyle={{ borderRadius: 10, border: '1px solid #dbeafe', fontSize: 12 }}
+                                    contentStyle={{ borderRadius: 10, border: '1px solid #d1fae5', fontSize: 12 }}
                                     formatter={(v) => [`${v}/20`, 'Moyenne']}
                                 />
                                 <Bar dataKey="moyenne" radius={[8, 8, 0, 0]}>
@@ -342,12 +361,12 @@ export default function DashboardKPIs({
                     {stats.subjectStats.length > 0 ? (
                         <ResponsiveContainer width="100%" height={190}>
                             <RadarChart data={stats.subjectStats}>
-                                <PolarGrid stroke="#e0e7ff" />
+                                <PolarGrid stroke="#d1fae5" />
                                 <PolarAngleAxis dataKey="name" tick={{ fontSize: 10, fill: '#94a3b8' }} />
                                 <PolarRadiusAxis domain={[0, 20]} tick={{ fontSize: 9, fill: '#cbd5e1' }} />
-                                <Radar dataKey="moyenne" stroke="#2563eb" fill="#2563eb" fillOpacity={0.15} strokeWidth={2} />
+                                <Radar dataKey="moyenne" stroke="#047857" fill="#047857" fillOpacity={0.15} strokeWidth={2} />
                                 <Tooltip
-                                    contentStyle={{ borderRadius: 10, border: '1px solid #dbeafe', fontSize: 12 }}
+                                    contentStyle={{ borderRadius: 10, border: '1px solid #d1fae5', fontSize: 12 }}
                                     formatter={(v) => [`${v}/20`, 'Moyenne']}
                                 />
                             </RadarChart>
@@ -368,7 +387,7 @@ export default function DashboardKPIs({
                                         ))}
                                     </Pie>
                                     <Tooltip
-                                        contentStyle={{ borderRadius: 10, border: '1px solid #dbeafe', fontSize: 12 }}
+                                        contentStyle={{ borderRadius: 10, border: '1px solid #d1fae5', fontSize: 12 }}
                                         formatter={(v) => [v + ' élève(s)']}
                                     />
                                 </PieChart>
@@ -471,9 +490,9 @@ export default function DashboardKPIs({
                 <SectionCard title="Activités récentes" icon={Clock} iconColor="#64748b">
                     <div className="space-y-1">
                         {activities.slice(0, 6).map((activity, i) => (
-                            <div key={i} className="flex items-start gap-3 py-2.5 border-b border-blue-50 last:border-0">
-                                <div className="w-7 h-7 bg-blue-50 rounded-lg flex items-center justify-center flex-shrink-0 mt-0.5">
-                                    <Activity className="w-3.5 h-3.5 text-blue-500" />
+                            <div key={i} className="flex items-start gap-3 py-2.5 border-b border-brand-50 last:border-0">
+                                <div className="w-7 h-7 bg-brand-50 rounded-lg flex items-center justify-center flex-shrink-0 mt-0.5">
+                                    <Activity className="w-3.5 h-3.5 text-brand-500" />
                                 </div>
                                 <div className="flex-1 min-w-0">
                                     <p className="text-xs text-gray-700">
@@ -490,23 +509,6 @@ export default function DashboardKPIs({
                         ))}
                     </div>
                 </SectionCard>
-            )}
-
-            {/* ── Quick actions ── */}
-            {quickActions.length > 0 && (
-                <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
-                    {quickActions.map((item, i) => (
-                        <QuickBtn
-                            key={i}
-                            icon={item.icon}
-                            label={item.label}
-                            iconColor={item.iconColor}
-                            bg={item.bg}
-                            border={item.border}
-                            onClick={() => setCurrentView(item.view)}
-                        />
-                    ))}
-                </div>
             )}
 
         </div>

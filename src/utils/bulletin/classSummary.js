@@ -63,10 +63,10 @@ const CSS = `
   * { box-sizing: border-box; }
   body { margin: 0; font-family: Arial, Helvetica, sans-serif; color: #0f172a; }
   .page { width: 297mm; min-height: 210mm; padding: 8mm 10mm 6mm; }
-  h1 { margin: 0; font-size: 14pt; color: #1e3a5f; }
+  h1 { margin: 0; font-size: 14pt; color: #064e3b; }
   .meta { display: flex; justify-content: space-between; align-items: flex-end; margin: 2mm 0 3mm; font-size: 8.5pt; color: #334155; }
   table { width: 100%; border-collapse: collapse; font-size: 7.5pt; }
-  th { background: #1e3a5f; color: #fff; padding: 3px 2px; font-weight: 700; text-align: center; vertical-align: bottom; }
+  th { background: #064e3b; color: #fff; padding: 3px 2px; font-weight: 700; text-align: center; vertical-align: bottom; }
   td { border-bottom: 1px solid #e2e8f0; padding: 2.5px 3px; text-align: center; }
   td.name, th.name { text-align: left; }
   tr:nth-child(even) td { background: #f8fafc; }

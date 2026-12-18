@@ -194,7 +194,7 @@ export default function LegalPage({ kind }) {
   return (
     <main className="min-h-screen bg-gray-50 px-4 py-8">
       <article className="max-w-3xl mx-auto bg-white rounded-lg shadow-md p-6 md:p-10">
-        <a href="#/" className="text-sm text-blue-600 underline">← Retour à l'application</a>
+        <a href="#/" className="text-sm text-brand-600 underline">← Retour à l'application</a>
         <h1 className="text-2xl md:text-3xl font-bold mt-4">{title}</h1>
         <p className="mt-3 text-sm bg-yellow-50 border-l-4 border-yellow-400 p-3 text-yellow-900">
           Modèle de texte : à faire relire et valider par l'établissement et l'éditeur avant l'utilisation. Les
@@ -202,7 +202,7 @@ export default function LegalPage({ kind }) {
         </p>
         <div className="mt-4 space-y-2 text-gray-700 leading-relaxed"><Body /></div>
         <footer className="mt-10 pt-4 border-t text-sm">
-          <a href={`#/${other}`} className="text-blue-600 underline">
+          <a href={`#/${other}`} className="text-brand-600 underline">
             {other === 'conditions' ? "Conditions d'utilisation" : 'Politique de confidentialité'}
           </a>
         </footer>

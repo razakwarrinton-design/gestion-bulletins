@@ -59,7 +59,7 @@ export default function MFAManager({ showNotification }) {
   return (
     <div className="space-y-4">
       <div className="flex items-center gap-2">
-        <Shield className="w-5 h-5 text-blue-600" />
+        <Shield className="w-5 h-5 text-brand-600" />
         <h3 className="text-lg font-bold text-gray-900">Authentification à deux facteurs</h3>
       </div>
 
@@ -109,7 +109,7 @@ export default function MFAManager({ showNotification }) {
           ) : (
             <button
               onClick={() => setShowSetup(true)}
-              className="w-full py-3 bg-blue-600 text-white rounded-xl text-sm font-bold hover:bg-blue-700 transition flex items-center justify-center gap-2 shadow-md"
+              className="w-full py-3 bg-brand-600 text-white rounded-xl text-sm font-bold hover:bg-brand-700 transition flex items-center justify-center gap-2 shadow-md"
             >
               <ShieldCheck className="w-4 h-4" /> Activer le 2FA
             </button>

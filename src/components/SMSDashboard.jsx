@@ -76,9 +76,9 @@ export default function SMSDashboard() {
         <div className="space-y-6 p-6 bg-gray-50 rounded-xl">
             {/* ──── STATISTIQUES ──── */}
             <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
-                <div className="bg-white p-4 rounded-lg shadow border-l-4 border-blue-600">
+                <div className="bg-white p-4 rounded-lg shadow border-l-4 border-brand-600">
                     <p className="text-gray-600 text-sm font-medium">Total SMS</p>
-                    <p className="text-3xl font-bold text-blue-600 mt-2">{smsHistory.length}</p>
+                    <p className="text-3xl font-bold text-brand-600 mt-2">{smsHistory.length}</p>
                 </div>
 
                 <div className="bg-white p-4 rounded-lg shadow border-l-4 border-green-600">
@@ -111,7 +111,7 @@ export default function SMSDashboard() {
                             key={status}
                             onClick={() => setFilterStatus(status)}
                             className={`px-4 py-2 rounded-lg font-medium transition ${filterStatus === status
-                                    ? 'bg-blue-600 text-white'
+                                    ? 'bg-brand-600 text-white'
                                     : 'bg-gray-200 text-gray-800 hover:bg-gray-300'
                                 }`}
                         >
@@ -178,8 +178,8 @@ export default function SMSDashboard() {
             </div>
 
             {/* ──── INFO ──── */}
-            <div className="bg-blue-50 border border-blue-200 rounded-xl p-4">
-                <p className="text-sm text-blue-800">
+            <div className="bg-brand-50 border border-brand-200 rounded-xl p-4">
+                <p className="text-sm text-brand-800">
                     💡 <strong>Info :</strong> Tous les SMS envoyés aux parents sont enregistrés ici. L'historique couvre la session en cours. En mode test (AT_ENV=sandbox côté serveur), aucun SMS réel n'est remis.
                 </p>
             </div>

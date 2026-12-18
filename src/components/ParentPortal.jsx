@@ -47,14 +47,14 @@ function ChildSummaryCard({ child, trimester, calculateAverage, isSelected, onSe
         <div
             onClick={onSelect}
             className={`cursor-pointer rounded-2xl p-5 border-2 transition-all ${isSelected
-                ? 'border-blue-500 shadow-lg bg-blue-50'
-                : 'border-gray-100 bg-white hover:border-blue-300 hover:shadow-md'
+                ? 'border-brand-500 shadow-lg bg-brand-50'
+                : 'border-gray-100 bg-white hover:border-brand-300 hover:shadow-md'
                 }`}
         >
             {/* Avatar + nom */}
             <div className="flex items-center gap-3 mb-4">
                 <div className="w-12 h-12 rounded-full flex items-center justify-center text-white font-bold text-lg flex-shrink-0"
-                    style={{ background: 'linear-gradient(135deg, #2563eb, #7c3aed)' }}>
+                    style={{ background: 'linear-gradient(135deg, #047857, #7c3aed)' }}>
                     {child.firstName?.[0]}{child.lastName?.[0]}
                 </div>
                 <div className="flex-1 min-w-0">
@@ -238,8 +238,8 @@ function ChangePasswordSection({ onNotify }) {
                 className="w-full flex items-center justify-between px-5 py-4 hover:bg-gray-50 transition-colors"
             >
                 <div className="flex items-center gap-3">
-                    <div className="w-9 h-9 bg-blue-50 rounded-xl flex items-center justify-center">
-                        <KeyRound className="w-4 h-4 text-blue-600" />
+                    <div className="w-9 h-9 bg-brand-50 rounded-xl flex items-center justify-center">
+                        <KeyRound className="w-4 h-4 text-brand-600" />
                     </div>
                     <div className="text-left">
                         <p className="font-semibold text-gray-800 text-sm">Changer mon mot de passe</p>
@@ -266,7 +266,7 @@ function ChangePasswordSection({ onNotify }) {
                                 value={newPassword}
                                 onChange={e => setNewPassword(e.target.value)}
                                 placeholder="Minimum 6 caractères"
-                                className="w-full border border-gray-200 rounded-xl px-4 py-2.5 text-sm pr-10 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                                className="w-full border border-gray-200 rounded-xl px-4 py-2.5 text-sm pr-10 focus:outline-none focus:ring-2 focus:ring-brand-500 focus:border-transparent"
                             />
                             <button
                                 type="button"
@@ -289,7 +289,7 @@ function ChangePasswordSection({ onNotify }) {
                                 value={confirmPassword}
                                 onChange={e => setConfirmPassword(e.target.value)}
                                 placeholder="Répétez le mot de passe"
-                                className="w-full border border-gray-200 rounded-xl px-4 py-2.5 text-sm pr-10 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                                className="w-full border border-gray-200 rounded-xl px-4 py-2.5 text-sm pr-10 focus:outline-none focus:ring-2 focus:ring-brand-500 focus:border-transparent"
                             />
                             <button
                                 type="button"
@@ -334,7 +334,7 @@ function ChangePasswordSection({ onNotify }) {
                     <button
                         onClick={handleSubmit}
                         disabled={loading || !newPassword || !confirmPassword}
-                        className="w-full bg-blue-600 hover:bg-blue-700 disabled:opacity-50 disabled:cursor-not-allowed text-white font-semibold py-2.5 rounded-xl text-sm transition-colors flex items-center justify-center gap-2"
+                        className="w-full bg-brand-600 hover:bg-brand-700 disabled:opacity-50 disabled:cursor-not-allowed text-white font-semibold py-2.5 rounded-xl text-sm transition-colors flex items-center justify-center gap-2"
                     >
                         {loading ? (
                             <><div className="w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin" /> Enregistrement...</>
@@ -396,7 +396,7 @@ function EvolutionTrimestrielle({ child, currentTrimester, calculateAverage, get
             {/* En-tête */}
             <div className="px-5 py-4 border-b border-gray-50 flex items-center justify-between">
                 <h3 className="font-bold text-gray-800 flex items-center gap-2">
-                    <TrendingUp className="w-4 h-4 text-blue-600" /> Évolution trimestrielle
+                    <TrendingUp className="w-4 h-4 text-brand-600" /> Évolution trimestrielle
                 </h3>
                 {/* Tendance globale */}
                 <span className={`text-xs font-bold px-2.5 py-1 rounded-full flex items-center gap-1 ${globalDelta > 0.5 ? 'bg-green-100 text-green-700' :
@@ -464,7 +464,7 @@ function EvolutionTrimestrielle({ child, currentTrimester, calculateAverage, get
                                 </div>
 
                                 {/* Label */}
-                                <span className={`text-xs font-bold ${isCurrent ? 'text-blue-600' : 'text-gray-400'}`}>
+                                <span className={`text-xs font-bold ${isCurrent ? 'text-brand-600' : 'text-gray-400'}`}>
                                     {label} {isCurrent && '●'}
                                 </span>
                                 {hasData && (
@@ -527,7 +527,7 @@ function EvolutionTrimestrielle({ child, currentTrimester, calculateAverage, get
                                 style={{ gridTemplateColumns: '1fr repeat(3, 64px) 56px' }}>
                                 <span className="text-xs font-bold text-gray-500">Matière</span>
                                 {avgs.map(({ t, label, hasData }) => (
-                                    <span key={t} className={`text-xs font-bold text-center ${t === currentTrimester ? 'text-blue-600' : 'text-gray-400'
+                                    <span key={t} className={`text-xs font-bold text-center ${t === currentTrimester ? 'text-brand-600' : 'text-gray-400'
                                         } ${!hasData ? 'opacity-40' : ''}`}>
                                         {label}
                                     </span>
@@ -602,7 +602,7 @@ function ChildGradesDetail({ child, trimester, calculateAverage, getStudentGrade
         <div className="space-y-4">
 
             {/* En-tête élève */}
-            <div className="bg-gradient-to-r from-blue-600 to-purple-600 rounded-2xl p-5 text-white">
+            <div className="bg-gradient-to-r from-brand-600 to-purple-600 rounded-2xl p-5 text-white">
                 <div className="flex items-center justify-between">
                     <div className="flex items-center gap-3">
                         <div className="w-14 h-14 rounded-full bg-white/20 flex items-center justify-center text-xl font-bold">
@@ -610,12 +610,12 @@ function ChildGradesDetail({ child, trimester, calculateAverage, getStudentGrade
                         </div>
                         <div>
                             <h2 className="text-xl font-bold">{child.firstName} {child.lastName}</h2>
-                            <p className="text-blue-100 text-sm">{child.className} — Trimestre {trimester}</p>
+                            <p className="text-brand-100 text-sm">{child.className} — Trimestre {trimester}</p>
                         </div>
                     </div>
                     <div className="text-right">
                         <div className="text-4xl font-black">{avg}</div>
-                        <div className="text-blue-100 text-sm">/ 20</div>
+                        <div className="text-brand-100 text-sm">/ 20</div>
                     </div>
                 </div>
 
@@ -654,7 +654,7 @@ function ChildGradesDetail({ child, trimester, calculateAverage, getStudentGrade
             <div className="bg-white rounded-2xl border border-gray-100 overflow-hidden">
                 <div className="px-5 py-4 border-b border-gray-50">
                     <h3 className="font-bold text-gray-800 flex items-center gap-2">
-                        <BookOpen className="w-4 h-4 text-blue-600" /> Résultats par matière
+                        <BookOpen className="w-4 h-4 text-brand-600" /> Résultats par matière
                     </h3>
                 </div>
                 <div className="divide-y divide-gray-50 px-5 py-2">
@@ -757,7 +757,7 @@ function AbsencesParent({ child }) {
 
     if (loading) return (
         <div className="flex items-center justify-center py-12 gap-3">
-            <div className="w-5 h-5 border-2 border-blue-600 border-t-transparent rounded-full animate-spin" />
+            <div className="w-5 h-5 border-2 border-brand-600 border-t-transparent rounded-full animate-spin" />
             <span className="text-sm text-gray-400">Chargement...</span>
         </div>
     );
@@ -802,11 +802,11 @@ function AbsencesParent({ child }) {
             <div className="bg-white border border-gray-200 rounded-2xl overflow-hidden">
                 <div className="px-5 py-4 border-b border-gray-100 flex items-center justify-between">
                     <h3 className="font-bold text-gray-800 text-sm flex items-center gap-2">
-                        <Calendar className="w-4 h-4 text-blue-600" />
+                        <Calendar className="w-4 h-4 text-brand-600" />
                         {filter === 'tous' ? 'Toutes les absences & retards' : filter === 'absent' ? 'Absences' : 'Retards'}
                     </h3>
                     {filter !== 'tous' && (
-                        <button onClick={() => setFilter('tous')} className="text-xs text-blue-600 hover:underline">
+                        <button onClick={() => setFilter('tous')} className="text-xs text-brand-600 hover:underline">
                             Voir tout
                         </button>
                     )}
@@ -831,7 +831,7 @@ function AbsencesParent({ child }) {
                                     <div className="flex items-center gap-2 flex-wrap">
                                         <p className="font-semibold text-gray-800 text-sm capitalize">{a.type}</p>
                                         {a.subjects?.name && (
-                                            <span className="text-xs text-blue-600 bg-blue-50 px-2 py-0.5 rounded-full">
+                                            <span className="text-xs text-brand-600 bg-brand-50 px-2 py-0.5 rounded-full">
                                                 {a.subjects.name}
                                             </span>
                                         )}
@@ -919,7 +919,7 @@ export default function ParentPortal({ currentUser, schoolInfo, onPrint, current
 
     if (loading) return (
         <div className="flex flex-col items-center justify-center py-20 gap-4">
-            <div className="w-10 h-10 border-4 border-blue-600 border-t-transparent rounded-full animate-spin" />
+            <div className="w-10 h-10 border-4 border-brand-600 border-t-transparent rounded-full animate-spin" />
             <p className="text-gray-500">Chargement de l'espace parent...</p>
         </div>
     );
@@ -939,17 +939,17 @@ export default function ParentPortal({ currentUser, schoolInfo, onPrint, current
 
     if (children.length === 0) return (
         <div className="text-center py-20">
-            <div className="w-20 h-20 bg-blue-50 rounded-full flex items-center justify-center mx-auto mb-4">
-                <GraduationCap className="w-10 h-10 text-blue-400" />
+            <div className="w-20 h-20 bg-brand-50 rounded-full flex items-center justify-center mx-auto mb-4">
+                <GraduationCap className="w-10 h-10 text-brand-400" />
             </div>
             <h3 className="text-xl font-bold text-gray-800 mb-2">Aucun élève associé</h3>
             <p className="text-gray-500 max-w-sm mx-auto mb-4">
                 Aucun élève n'est encore lié à votre compte. Contactez l'administration pour associer vos enfants.
             </p>
-            <div className="bg-blue-50 border border-blue-200 rounded-xl p-4 max-w-sm mx-auto text-left">
-                <p className="text-xs font-semibold text-blue-900 mb-2">ℹ️ Information technique</p>
-                <p className="text-xs text-blue-700">Parent ID: {currentUser?.id}</p>
-                <p className="text-xs text-blue-700 mt-1">Rôle: {currentUser?.role}</p>
+            <div className="bg-brand-50 border border-brand-200 rounded-xl p-4 max-w-sm mx-auto text-left">
+                <p className="text-xs font-semibold text-brand-900 mb-2">ℹ️ Information technique</p>
+                <p className="text-xs text-brand-700">Parent ID: {currentUser?.id}</p>
+                <p className="text-xs text-brand-700 mt-1">Rôle: {currentUser?.role}</p>
             </div>
         </div>
     );
@@ -978,7 +978,7 @@ export default function ParentPortal({ currentUser, schoolInfo, onPrint, current
                         <span className="text-sm text-gray-500 font-medium">Trimestre :</span>
                         {['1', '2', '3'].map(t => (
                             <button key={t} onClick={() => setSelectedTrimester(t)}
-                                className={`w-10 h-10 rounded-xl font-bold text-sm transition-all ${selectedTrimester === t ? 'bg-blue-600 text-white shadow-md' : 'bg-gray-100 text-gray-600 hover:bg-gray-200'
+                                className={`w-10 h-10 rounded-xl font-bold text-sm transition-all ${selectedTrimester === t ? 'bg-brand-600 text-white shadow-md' : 'bg-gray-100 text-gray-600 hover:bg-gray-200'
                                     }`}>T{t}</button>
                         ))}
                     </div>
@@ -991,10 +991,10 @@ export default function ParentPortal({ currentUser, schoolInfo, onPrint, current
                     {children.map(child => (
                         <button key={child.id} onClick={() => setSelectedChild(child)}
                             className={`flex items-center gap-2 px-3 py-2 rounded-xl text-sm font-semibold transition-all border-2 ${selectedChild?.id === child.id
-                                ? 'border-blue-500 bg-blue-50 text-blue-700'
-                                : 'border-gray-200 bg-white text-gray-600 hover:border-blue-300'
+                                ? 'border-brand-500 bg-brand-50 text-brand-700'
+                                : 'border-gray-200 bg-white text-gray-600 hover:border-brand-300'
                                 }`}>
-                            <div className="w-6 h-6 rounded-full bg-gradient-to-br from-blue-500 to-purple-600 flex items-center justify-center text-white text-xs font-bold">
+                            <div className="w-6 h-6 rounded-full bg-gradient-to-br from-brand-500 to-purple-600 flex items-center justify-center text-white text-xs font-bold">
                                 {child.firstName?.[0]}
                             </div>
                             {child.firstName} {child.lastName}
@@ -1014,7 +1014,7 @@ export default function ParentPortal({ currentUser, schoolInfo, onPrint, current
                         { key: 'infos', icon: <Megaphone className="w-4 h-4" />, label: 'Actualités' },
                     ].map(tab => (
                         <button key={tab.key} onClick={() => setActiveTab(tab.key)} aria-label={tab.label} title={tab.label}
-                            className={`flex-1 flex items-center justify-center gap-1.5 py-2.5 rounded-xl text-xs font-semibold transition-all ${activeTab === tab.key ? 'bg-white text-blue-600 shadow-sm' : 'text-gray-500 hover:text-gray-700'
+                            className={`flex-1 flex items-center justify-center gap-1.5 py-2.5 rounded-xl text-xs font-semibold transition-all ${activeTab === tab.key ? 'bg-white text-brand-600 shadow-sm' : 'text-gray-500 hover:text-gray-700'
                                 }`}>
                             {tab.icon}
                             <span className="hidden sm:inline">{tab.label}</span>
@@ -1058,15 +1058,15 @@ export default function ParentPortal({ currentUser, schoolInfo, onPrint, current
             {activeTab === 'paiements' && selectedChild && (
                 <div className="space-y-6">
                     {/* Bouton Payer */}
-                    <div className="bg-gradient-to-r from-blue-50 to-blue-100 rounded-2xl p-6 border border-blue-200">
+                    <div className="bg-gradient-to-r from-brand-50 to-brand-100 rounded-2xl p-6 border border-brand-200">
                         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                             <div>
-                                <h3 className="text-lg font-bold text-blue-900">Payer les frais scolaires</h3>
-                                <p className="text-blue-700 text-sm mt-1">Choisissez votre moyen de paiement</p>
+                                <h3 className="text-lg font-bold text-brand-900">Payer les frais scolaires</h3>
+                                <p className="text-brand-700 text-sm mt-1">Choisissez votre moyen de paiement</p>
                             </div>
                             <button
                                 onClick={() => setPaymentModalOpen(true)}
-                                className="flex items-center gap-2 bg-blue-600 hover:bg-blue-700 text-white px-6 py-3 rounded-xl font-semibold transition-colors shadow-lg flex-shrink-0"
+                                className="flex items-center gap-2 bg-brand-600 hover:bg-brand-700 text-white px-6 py-3 rounded-xl font-semibold transition-colors shadow-lg flex-shrink-0"
                             >
                                 <CreditCard className="w-5 h-5" />
                                 💳 Payer maintenant

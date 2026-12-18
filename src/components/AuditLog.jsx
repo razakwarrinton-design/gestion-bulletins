@@ -47,14 +47,14 @@ export default function AuditLog({ showNotification }) {
         }
     };
 
-    const fieldClass = 'border border-gray-200 rounded-lg px-3 py-2 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-blue-400';
+    const fieldClass = 'border border-gray-200 rounded-lg px-3 py-2 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-brand-400';
 
     return (
         <div className="space-y-4">
             <div className="flex flex-wrap items-start justify-between gap-3">
                 <div>
                     <h2 className="text-xl font-bold text-gray-900 flex items-center gap-2">
-                        <ScrollText className="w-5 h-5 text-blue-600" /> Journal d&apos;audit
+                        <ScrollText className="w-5 h-5 text-brand-600" /> Journal d&apos;audit
                     </h2>
                     <p className="text-sm text-gray-500 mt-0.5">
                         Toutes les créations, modifications et suppressions, avec leur auteur. Lecture seule.
@@ -63,7 +63,7 @@ export default function AuditLog({ showNotification }) {
                 <button
                     onClick={exportCsv}
                     disabled={loading || total === 0}
-                    className="flex items-center gap-2 px-3 py-2 rounded-lg text-sm font-semibold bg-blue-600 text-white hover:bg-blue-700 disabled:opacity-40"
+                    className="flex items-center gap-2 px-3 py-2 rounded-lg text-sm font-semibold bg-brand-600 text-white hover:bg-brand-700 disabled:opacity-40"
                 >
                     <Download className="w-4 h-4" /> Exporter en CSV
                 </button>

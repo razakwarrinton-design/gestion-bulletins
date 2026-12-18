@@ -40,7 +40,7 @@ export function useSchoolSettings({ notify }) {
     // Le barème de l'école s'applique à tous les écrans (bulletins, tableaux de bord, portail parents)
     applyGradingScale(schoolInfo?.gradingScale);
     const [appColors, setAppColors] = useSupabaseState('appColors', {
-        primary: '#2563eb', secondary: '#10b981', accent: '#f59e0b'
+        primary: '#047857', secondary: '#10b981', accent: '#f59e0b'
     });
     const [academicYears, setAcademicYears, isLoadingYears] = useSupabaseState('academicYears', [defaultAcademicYear()]);
     const [schoolLogo, setSchoolLogo] = useSupabaseState('schoolLogo', null);

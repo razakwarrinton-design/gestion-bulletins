@@ -5,7 +5,7 @@ const ClassesView = ({ currentUser, classes, students, onAddClass, onDeleteClass
         <div className="flex justify-between items-center">
             <h2 className="text-2xl font-bold">Gestion des classes</h2>
             {currentUser?.role === 'admin' && (
-                <button onClick={onAddClass} className="bg-blue-600 text-white px-4 py-2 rounded-lg flex items-center space-x-2 hover:bg-blue-700 transition-colors">
+                <button onClick={onAddClass} className="bg-brand-600 text-white px-4 py-2 rounded-lg flex items-center space-x-2 hover:bg-brand-700 transition-colors">
                     <Plus className="w-4 h-4" />
                     <span>Ajouter une classe</span>
                 </button>

@@ -90,11 +90,11 @@ export default function PaymentModal({
         <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-50">
             <div className="bg-white rounded-2xl shadow-2xl max-w-2xl w-full m-4 max-h-[90vh] overflow-y-auto">
                 {/* Header */}
-                <div className="bg-gradient-to-r from-blue-600 to-blue-700 text-white px-6 py-4 flex items-center justify-between">
+                <div className="bg-gradient-to-r from-brand-600 to-brand-700 text-white px-6 py-4 flex items-center justify-between">
                     <h2 className="text-lg font-bold">💳 Effectuer un paiement</h2>
                     <button
                         onClick={onClose}
-                        className="hover:bg-blue-500 p-2 rounded-lg transition"
+                        className="hover:bg-brand-500 p-2 rounded-lg transition"
                     >
                         <X className="w-5 h-5" />
                     </button>
@@ -103,13 +103,13 @@ export default function PaymentModal({
                 {/* Content */}
                 <div className="p-6">
                     {/* Montant à payer */}
-                    <div className="bg-blue-50 rounded-xl p-4 mb-6 border-2 border-blue-200">
-                        <p className="text-sm text-blue-600 font-semibold">Montant à payer</p>
-                        <p className="text-3xl font-bold text-blue-900">
+                    <div className="bg-brand-50 rounded-xl p-4 mb-6 border-2 border-brand-200">
+                        <p className="text-sm text-brand-600 font-semibold">Montant à payer</p>
+                        <p className="text-3xl font-bold text-brand-900">
                             {formatAmount(amount)}
                         </p>
                         {description && (
-                            <p className="text-sm text-blue-600 mt-2">{description}</p>
+                            <p className="text-sm text-brand-600 mt-2">{description}</p>
                         )}
                     </div>
 
@@ -124,7 +124,7 @@ export default function PaymentModal({
                                     <button
                                         key={provider.id}
                                         onClick={() => handleSelectProvider(provider)}
-                                        className="p-4 border-2 border-gray-200 rounded-xl hover:border-blue-500 hover:bg-blue-50 transition text-left"
+                                        className="p-4 border-2 border-gray-200 rounded-xl hover:border-brand-500 hover:bg-brand-50 transition text-left"
                                     >
                                         <div className="flex items-center gap-3">
                                             <span className="text-2xl">{provider.icon}</span>
@@ -159,7 +159,7 @@ export default function PaymentModal({
                                             value={phoneNumber}
                                             onChange={(e) => setPhoneNumber(e.target.value)}
                                             placeholder="+228 90 123 456"
-                                            className="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500"
+                                            className="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-brand-500"
                                             required
                                         />
                                     </div>
@@ -183,7 +183,7 @@ export default function PaymentModal({
                                 <button
                                     type="submit"
                                     disabled={loading}
-                                    className="flex-1 px-4 py-3 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition font-medium disabled:opacity-50"
+                                    className="flex-1 px-4 py-3 bg-brand-600 text-white rounded-lg hover:bg-brand-700 transition font-medium disabled:opacity-50"
                                 >
                                     {loading ? 'Traitement...' : 'Confirmer le paiement'}
                                 </button>
@@ -194,7 +194,7 @@ export default function PaymentModal({
                     {/* STEP 3: En cours de traitement */}
                     {step === 'processing' && (
                         <div className="text-center py-8">
-                            <Loader className="w-12 h-12 text-blue-600 animate-spin mx-auto mb-4" />
+                            <Loader className="w-12 h-12 text-brand-600 animate-spin mx-auto mb-4" />
                             <p className="text-gray-700 font-medium">Traitement en cours...</p>
                             <p className="text-sm text-gray-500 mt-2">
                                 Redirection vers {selectedProvider?.label}
@@ -219,7 +219,7 @@ export default function PaymentModal({
                             )}
                             <button
                                 onClick={onClose}
-                                className="mt-6 px-6 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700"
+                                className="mt-6 px-6 py-2 bg-brand-600 text-white rounded-lg hover:bg-brand-700"
                             >
                                 Fermer
                             </button>
@@ -236,7 +236,7 @@ export default function PaymentModal({
                             <p className="text-sm text-red-600">{error}</p>
                             <button
                                 onClick={() => setStep('details')}
-                                className="mt-6 px-6 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700"
+                                className="mt-6 px-6 py-2 bg-brand-600 text-white rounded-lg hover:bg-brand-700"
                             >
                                 Réessayer
                             </button>

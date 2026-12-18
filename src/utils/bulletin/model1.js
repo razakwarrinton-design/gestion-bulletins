@@ -28,8 +28,8 @@ export function renderModel1(c, s, sGrades, sAvg, sRank, sStatus, sMention, sTot
       }).filter(v => v > 0);
       const subjClsAvg = cAvgs.length ? (cAvgs.reduce((a, b) => a + b, 0) / cAvgs.length).toFixed(2) : '—';
       const sigCell = teacherName
-        ? `<div style="font-family:'Brush Script MT',cursive;font-size:9pt;color:#1e3a5f;">${teacherName}</div>
-           <div style="font-size:6pt;color:#2563eb;">✓ Signé</div>`
+        ? `<div style="font-family:'Brush Script MT',cursive;font-size:9pt;color:#064e3b;">${teacherName}</div>
+           <div style="font-size:6pt;color:#047857;">✓ Signé</div>`
         : `<span style="color:#d1d5db;font-size:7pt;">—</span>`;
       return `
         <tr>
@@ -59,23 +59,23 @@ export function renderModel1(c, s, sGrades, sAvg, sRank, sStatus, sMention, sTot
      body de chaque bulletin est repris, et les marges doivent rester. */
   .page { width: 210mm; min-height: 297mm; padding: 9mm 10mm 6mm; }
   .header { display: flex; justify-content: space-between; align-items: center;
-            border-bottom: 3px double #1e40af; padding-bottom: 7px; margin-bottom: 8px; gap: 8px; }
+            border-bottom: 3px double #065f46; padding-bottom: 7px; margin-bottom: 8px; gap: 8px; }
   .header-left { font-size: 8.5pt; line-height: 1.5; }
   .header-center { text-align: center; flex: 1; }
-  .header-center h1 { font-size: 13pt; color: #1e40af; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 1px; }
+  .header-center h1 { font-size: 13pt; color: #065f46; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 1px; }
   .header-center h2 { font-size: 9.5pt; color: #374151; }
-  .header-center .devise { font-size: 8pt; color: #1e40af; font-style: italic; margin-top: 2px; }
+  .header-center .devise { font-size: 8pt; color: #065f46; font-style: italic; margin-top: 2px; }
   .header-right { text-align: right; font-size: 8.5pt; line-height: 1.5; }
   .logo { width: 60px; height: 60px; object-fit: contain; }
-  .logo-placeholder { width: 60px; height: 60px; border: 2px solid #1e40af; display: flex; align-items: center; justify-content: center; font-size: 7pt; color: #1e40af; text-align: center; }
-  .bulletin-title { background: #1e40af; color: white; text-align: center; padding: 4px; font-size: 11pt; font-weight: bold; letter-spacing: 2px; margin: 7px 0; text-transform: uppercase; }
-  .student-box { border: 2px solid #1e40af; padding: 6px 10px; margin-bottom: 8px; display: flex; gap: 8px; align-items: center; }
+  .logo-placeholder { width: 60px; height: 60px; border: 2px solid #065f46; display: flex; align-items: center; justify-content: center; font-size: 7pt; color: #065f46; text-align: center; }
+  .bulletin-title { background: #065f46; color: white; text-align: center; padding: 4px; font-size: 11pt; font-weight: bold; letter-spacing: 2px; margin: 7px 0; text-transform: uppercase; }
+  .student-box { border: 2px solid #065f46; padding: 6px 10px; margin-bottom: 8px; display: flex; gap: 8px; align-items: center; }
   .student-fields { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; flex: 1; }
   .info-row { font-size: 9pt; }
-  .info-label { font-weight: bold; color: #1e40af; font-size: 7pt; text-transform: uppercase; }
+  .info-label { font-weight: bold; color: #065f46; font-size: 7pt; text-transform: uppercase; }
   .info-value { border-bottom: 1px solid #9ca3af; padding-bottom: 1px; }
   table { width: 100%; border-collapse: collapse; margin-bottom: 8px; font-size: 8.5pt; }
-  thead tr { background: #1e40af; color: white; }
+  thead tr { background: #065f46; color: white; }
   th { padding: 4px 5px; text-align: center; font-weight: bold; font-size: 7.5pt; }
   th.left { text-align: left; }
   td { padding: 3px 5px; border-bottom: 1px solid #e5e7eb; vertical-align: middle; }
@@ -86,12 +86,12 @@ export function renderModel1(c, s, sGrades, sAvg, sRank, sStatus, sMention, sTot
   .bonus { color: #059669; font-weight: 700; }
   .appreciate { font-style: italic; font-size: 7.5pt; color: #4b5563; max-width: 100px; }
   .sig-cell { min-width: 65px; }
-  .results-band { display: grid; grid-template-columns: repeat(6, 1fr); border: 2px solid #1e40af; margin-bottom: 8px; }
-  .result-cell { padding: 6px 4px; text-align: center; border-right: 1px solid #1e40af; }
+  .results-band { display: grid; grid-template-columns: repeat(6, 1fr); border: 2px solid #065f46; margin-bottom: 8px; }
+  .result-cell { padding: 6px 4px; text-align: center; border-right: 1px solid #065f46; }
   .result-cell:last-child { border-right: none; }
   .result-label { font-size: 6.5pt; text-transform: uppercase; color: #6b7280; font-weight: bold; }
-  .result-value { font-size: 12pt; font-weight: bold; color: #1e40af; margin-top: 1px; }
-  .council-box { border: 1.5px solid #1e40af; border-radius: 6px; padding: 7px 12px; margin-bottom: 8px; background: #f8faff; }
+  .result-value { font-size: 12pt; font-weight: bold; color: #065f46; margin-top: 1px; }
+  .council-box { border: 1.5px solid #065f46; border-radius: 6px; padding: 7px 12px; margin-bottom: 8px; background: #f6fbf8; }
   .signatures { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 8px; }
   .footer { text-align: center; font-size: 7pt; color: #9ca3af; margin-top: 8px; border-top: 1px solid #e5e7eb; padding-top: 4px; }
   /* Mise en page compacte (plus de ${DENSE_FROM_ROWS.model1} matières) */
@@ -155,7 +155,7 @@ export function renderModel1(c, s, sGrades, sAvg, sRank, sStatus, sMention, sTot
     </thead>
     <tbody>
       ${rows}
-      <tr style="background:#1e3a5f !important;">
+      <tr style="background:#064e3b !important;">
         <td colspan="6" style="font-weight:bold;color:white;font-size:9pt;">TOTAL GÉNÉRAL</td>
         <td class="center" style="font-weight:bold;color:white;font-size:11pt;">${fmtAvg(sAvg)}/20</td>
         <td class="center" style="color:white;font-size:8pt;">${fmtAvg(classAverage)}</td>
@@ -170,7 +170,7 @@ export function renderModel1(c, s, sGrades, sAvg, sRank, sStatus, sMention, sTot
     <div class="result-cell"><div class="result-label">Moy. générale</div><div class="result-value">${fmtAvg(sAvg)}<span style="font-size:8pt;">/20</span></div></div>
     <div class="result-cell"><div class="result-label">Moy. classe</div><div class="result-value" style="font-size:11pt;">${fmtAvg(classAverage)}</div><div style="font-size:6pt;color:#94a3b8;">max ${fmtAvg(classMax)} · min ${fmtAvg(classMin)}</div></div>
     <div class="result-cell"><div class="result-label">Rang</div><div class="result-value">${ordinalRank(sRank)}<span style="font-size:8pt;">/${classTotal}</span></div></div>
-    <div class="result-cell"><div class="result-label">Mention</div><div class="result-value" style="font-size:9.5pt;color:${sMention.color || '#1e40af'};">${sMention.text}</div></div>
+    <div class="result-cell"><div class="result-label">Mention</div><div class="result-value" style="font-size:9.5pt;color:${sMention.color || '#065f46'};">${sMention.text}</div></div>
     <div class="result-cell"><div class="result-label">Décision</div><div class="result-value" style="font-size:9.5pt;color:${sStatus.color};">${sStatus.text}</div></div>
     <div class="result-cell" style="background:${absData.absents > 3 ? '#fef2f2' : '#f8fafc'}"><div class="result-label">Absences</div><div class="result-value" style="font-size:9.5pt;color:${absData.absents > 3 ? '#dc2626' : '#374151'};">${absData.absents}<span style="font-size:7pt;"> abs.</span></div><div style="font-size:6.5pt;color:#94a3b8;">${absData.retards} retard${absData.retards > 1 ? 's' : ''}</div></div>
   </div>
@@ -178,11 +178,11 @@ export function renderModel1(c, s, sGrades, sAvg, sRank, sStatus, sMention, sTot
   ${legend()}
 
   <div class="council-box keep">
-    <div style="font-size:7.5pt;font-weight:700;color:#1e40af;text-transform:uppercase;margin-bottom:5px;">Appréciation du conseil de classe / Prof. principal</div>
-    <div style="font-family:'Brush Script MT',cursive;font-size:12pt;color:#1e3a5f;min-height:22px;border-bottom:1px solid #cbd5e1;padding-bottom:3px;">
+    <div style="font-size:7.5pt;font-weight:700;color:#065f46;text-transform:uppercase;margin-bottom:5px;">Appréciation du conseil de classe / Prof. principal</div>
+    <div style="font-family:'Brush Script MT',cursive;font-size:12pt;color:#064e3b;min-height:22px;border-bottom:1px solid #cbd5e1;padding-bottom:3px;">
       ${esc(generalAppreciation || principalTeacher || '')}
     </div>
-    ${principalTeacher ? `<div style="font-size:6.5pt;color:#2563eb;margin-top:3px;">✓ ${esc(principalTeacher)} — ${new Date().toLocaleDateString('fr-FR')}</div>` : ''}
+    ${principalTeacher ? `<div style="font-size:6.5pt;color:#047857;margin-top:3px;">✓ ${esc(principalTeacher)} — ${new Date().toLocaleDateString('fr-FR')}</div>` : ''}
   </div>
 
   <div class="signatures">

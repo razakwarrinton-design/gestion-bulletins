@@ -35,21 +35,21 @@ export default function ChatWindow({ conversationId, otherUser, currentUser, onC
     return (
         <div className="flex flex-col h-screen bg-white">
             {/* Header */}
-            <div className="bg-blue-600 text-white p-4 flex items-center justify-between">
+            <div className="bg-brand-600 text-white p-4 flex items-center justify-between">
                 <div>
                     <h2 className="font-bold">
                         {otherUser?.first_name} {otherUser?.last_name}
                     </h2>
-                    <p className="text-sm text-blue-100">En ligne</p>
+                    <p className="text-sm text-brand-100">En ligne</p>
                 </div>
                 <div className="flex items-center gap-3">
-                    <button className="p-2 hover:bg-blue-700 rounded">
+                    <button className="p-2 hover:bg-brand-700 rounded">
                         <Phone className="w-5 h-5" />
                     </button>
-                    <button className="p-2 hover:bg-blue-700 rounded">
+                    <button className="p-2 hover:bg-brand-700 rounded">
                         <Info className="w-5 h-5" />
                     </button>
-                    <button onClick={onClose} className="p-2 hover:bg-blue-700 rounded">
+                    <button onClick={onClose} className="p-2 hover:bg-brand-700 rounded">
                         <X className="w-5 h-5" />
                     </button>
                 </div>
@@ -69,7 +69,7 @@ export default function ChatWindow({ conversationId, otherUser, currentUser, onC
                         >
                             <div
                                 className={`max-w-xs px-4 py-2 rounded-lg ${msg.sender_id === currentUser?.id
-                                        ? 'bg-blue-600 text-white'
+                                        ? 'bg-brand-600 text-white'
                                         : 'bg-gray-200 text-gray-900'
                                     }`}
                             >
@@ -93,13 +93,13 @@ export default function ChatWindow({ conversationId, otherUser, currentUser, onC
                     value={messageText}
                     onChange={(e) => setMessageText(e.target.value)}
                     placeholder="Écrivez votre message..."
-                    className="flex-1 px-4 py-2 border rounded-lg focus:outline-none focus:border-blue-600"
+                    className="flex-1 px-4 py-2 border rounded-lg focus:outline-none focus:border-brand-600"
                     disabled={sending}
                 />
                 <button
                     type="submit"
                     disabled={sending || !messageText.trim()}
-                    className="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-lg flex items-center gap-2 disabled:opacity-50"
+                    className="bg-brand-600 hover:bg-brand-700 text-white px-4 py-2 rounded-lg flex items-center gap-2 disabled:opacity-50"
                 >
                     <Send className="w-4 h-4" />
                     Envoyer

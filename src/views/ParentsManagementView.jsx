@@ -57,14 +57,14 @@ const ParentsManagementView = ({ openConfirm, showNotification, onAddParent }) =
                     <p className="text-sm text-gray-400 mt-0.5">Créez des comptes parents et associez-les à leurs enfants</p>
                 </div>
                 <button onClick={() => onAddParent()}
-                    className="bg-blue-600 text-white px-4 py-2 rounded-xl flex items-center gap-2 hover:bg-blue-700 transition-colors text-sm font-medium">
+                    className="bg-brand-600 text-white px-4 py-2 rounded-xl flex items-center gap-2 hover:bg-brand-700 transition-colors text-sm font-medium">
                     <Plus className="w-4 h-4" /> Ajouter un parent
                 </button>
             </div>
 
             {/* ── Comment ça marche ── */}
-            <div className="bg-blue-50 border border-blue-100 rounded-xl p-5">
-                <h3 className="font-bold text-blue-800 mb-3 text-sm">📋 Comment ça marche ?</h3>
+            <div className="bg-brand-50 border border-brand-100 rounded-xl p-5">
+                <h3 className="font-bold text-brand-800 mb-3 text-sm">📋 Comment ça marche ?</h3>
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
                     {[
                         { n: 1, title: 'Créer un compte', desc: 'Cliquez "Ajouter un parent" → onglet "Créer un parent" → renseignez email et mot de passe' },
@@ -72,8 +72,8 @@ const ParentsManagementView = ({ openConfirm, showNotification, onAddParent }) =
                         { n: 3, title: 'Le parent se connecte', desc: "Le parent accède à l'appli avec son email/mot de passe et voit les notes de son enfant" },
                     ].map(({ n, title, desc }) => (
                         <div key={n} className="flex items-start gap-3">
-                            <div className="w-7 h-7 bg-blue-600 text-white rounded-full flex items-center justify-center font-bold text-xs flex-shrink-0">{n}</div>
-                            <div><p className="font-semibold text-blue-800 text-sm">{title}</p><p className="text-blue-600 text-xs mt-0.5">{desc}</p></div>
+                            <div className="w-7 h-7 bg-brand-600 text-white rounded-full flex items-center justify-center font-bold text-xs flex-shrink-0">{n}</div>
+                            <div><p className="font-semibold text-brand-800 text-sm">{title}</p><p className="text-brand-600 text-xs mt-0.5">{desc}</p></div>
                         </div>
                     ))}
                 </div>
@@ -95,20 +95,20 @@ const ParentsManagementView = ({ openConfirm, showNotification, onAddParent }) =
             <div className="bg-white border border-gray-200 rounded-xl overflow-hidden">
                 <div className="flex items-center justify-between px-5 py-4 border-b border-gray-100">
                     <div className="flex items-center gap-2">
-                        <UsersRound className="w-4 h-4 text-blue-600" />
+                        <UsersRound className="w-4 h-4 text-brand-600" />
                         <h3 className="font-bold text-gray-800 text-sm">Parents inscrits</h3>
-                        <span className="bg-blue-100 text-blue-700 text-xs font-bold px-2 py-0.5 rounded-full">
+                        <span className="bg-brand-100 text-brand-700 text-xs font-bold px-2 py-0.5 rounded-full">
                             {parentsList.length}
                         </span>
                     </div>
-                    <button onClick={fetchParents} className="text-xs text-gray-400 hover:text-blue-600 transition-colors">
+                    <button onClick={fetchParents} className="text-xs text-gray-400 hover:text-brand-600 transition-colors">
                         ↻ Actualiser
                     </button>
                 </div>
 
                 {loadingParents ? (
                     <div className="flex items-center justify-center py-12 gap-3">
-                        <div className="w-5 h-5 border-2 border-blue-600 border-t-transparent rounded-full animate-spin" />
+                        <div className="w-5 h-5 border-2 border-brand-600 border-t-transparent rounded-full animate-spin" />
                         <span className="text-sm text-gray-400">Chargement...</span>
                     </div>
                 ) : parentsList.length === 0 ? (
@@ -116,7 +116,7 @@ const ParentsManagementView = ({ openConfirm, showNotification, onAddParent }) =
                         <UsersRound className="w-10 h-10 text-gray-200 mx-auto mb-3" />
                         <p className="text-sm text-gray-400">Aucun parent inscrit pour le moment</p>
                         <button onClick={() => onAddParent()}
-                            className="mt-3 text-xs text-blue-600 hover:underline font-medium">
+                            className="mt-3 text-xs text-brand-600 hover:underline font-medium">
                             + Ajouter le premier parent
                         </button>
                     </div>
@@ -127,7 +127,7 @@ const ParentsManagementView = ({ openConfirm, showNotification, onAddParent }) =
                             return (
                                 <div key={parent.id} className="flex items-center gap-4 px-5 py-4 hover:bg-gray-50 transition-colors">
                                     {/* Avatar */}
-                                    <div className="w-10 h-10 bg-gradient-to-br from-blue-500 to-blue-700 rounded-xl flex items-center justify-center text-white font-bold text-sm flex-shrink-0">
+                                    <div className="w-10 h-10 bg-gradient-to-br from-brand-500 to-brand-700 rounded-xl flex items-center justify-center text-white font-bold text-sm flex-shrink-0">
                                         {parent.first_name?.[0]}{parent.last_name?.[0]}
                                     </div>
 
@@ -168,7 +168,7 @@ const ParentsManagementView = ({ openConfirm, showNotification, onAddParent }) =
                                     <div className="flex items-center gap-2 flex-shrink-0">
                                         <button
                                             onClick={() => onAddParent()}
-                                            className="p-1.5 rounded-lg text-gray-400 hover:text-blue-600 hover:bg-blue-50 transition-colors"
+                                            className="p-1.5 rounded-lg text-gray-400 hover:text-brand-600 hover:bg-brand-50 transition-colors"
                                             title="Lier un élève"
                                         >
                                             <UserCheck className="w-4 h-4" />

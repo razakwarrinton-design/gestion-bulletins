@@ -149,7 +149,7 @@ export default function AdminPaymentsDashboard() {
             case 'failed':
                 return 'bg-red-100 text-red-800';
             case 'processing':
-                return 'bg-blue-100 text-blue-800';
+                return 'bg-brand-100 text-brand-800';
             default:
                 return 'bg-gray-100 text-gray-800';
         }
@@ -167,7 +167,7 @@ export default function AdminPaymentsDashboard() {
             case 'failed':
                 return <XCircle className="w-5 h-5 text-red-600" />;
             default:
-                return <Clock className="w-5 h-5 text-blue-600" />;
+                return <Clock className="w-5 h-5 text-brand-600" />;
         }
     };
 
@@ -177,9 +177,9 @@ export default function AdminPaymentsDashboard() {
         <div className="space-y-6 p-6 bg-gray-50 rounded-xl">
             {/* ──── STATISTIQUES ──── */}
             <div className="grid grid-cols-1 md:grid-cols-5 gap-4">
-                <div className="bg-white p-4 rounded-lg shadow border-l-4 border-blue-600">
+                <div className="bg-white p-4 rounded-lg shadow border-l-4 border-brand-600">
                     <p className="text-gray-600 text-sm font-medium">Total paiements</p>
-                    <p className="text-3xl font-bold text-blue-600 mt-2">{stats.total}</p>
+                    <p className="text-3xl font-bold text-brand-600 mt-2">{stats.total}</p>
                 </div>
 
                 <div className="bg-white p-4 rounded-lg shadow border-l-4 border-yellow-600">
@@ -211,7 +211,7 @@ export default function AdminPaymentsDashboard() {
                             key={status}
                             onClick={() => setFilterStatus(status)}
                             className={`px-4 py-2 rounded-lg font-medium transition ${filterStatus === status
-                                ? 'bg-blue-600 text-white'
+                                ? 'bg-brand-600 text-white'
                                 : 'bg-gray-200 text-gray-800 hover:bg-gray-300'
                                 }`}
                         >
@@ -276,7 +276,7 @@ export default function AdminPaymentsDashboard() {
                                         <td className="px-6 py-4">
                                             <button
                                                 onClick={() => setSelectedPayment(payment)}
-                                                className="flex items-center gap-2 px-3 py-2 bg-blue-100 text-blue-700 rounded hover:bg-blue-200 transition text-sm font-medium"
+                                                className="flex items-center gap-2 px-3 py-2 bg-brand-100 text-brand-700 rounded hover:bg-brand-200 transition text-sm font-medium"
                                             >
                                                 <Eye className="w-4 h-4" />
                                                 Détails
@@ -294,7 +294,7 @@ export default function AdminPaymentsDashboard() {
             {selectedPayment && (
                 <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-50 p-4">
                     <div className="bg-white rounded-lg shadow-xl max-w-md w-full">
-                        <div className="bg-blue-600 text-white p-6">
+                        <div className="bg-brand-600 text-white p-6">
                             <h2 className="text-2xl font-bold">💳 Détails du paiement</h2>
                         </div>
 
@@ -353,8 +353,8 @@ export default function AdminPaymentsDashboard() {
 
                             {/* Boutons d'action */}
                             {selectedPayment.status === 'pending' && (
-                                <div className="bg-blue-50 p-4 rounded-lg border border-blue-200">
-                                    <p className="text-sm text-blue-700 mb-3 font-medium">
+                                <div className="bg-brand-50 p-4 rounded-lg border border-brand-200">
+                                    <p className="text-sm text-brand-700 mb-3 font-medium">
                                         ⚠️ Ce paiement est en attente. Marquer comme :
                                     </p>
                                     <div className="flex gap-2">

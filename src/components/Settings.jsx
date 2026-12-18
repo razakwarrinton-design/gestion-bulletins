@@ -35,15 +35,15 @@ export default function Settings({
                         <strong> Utilisateurs</strong>.
                     </p>
 
-                    <div className="bg-blue-50 border-l-4 border-blue-500 p-4 rounded">
-                        <p className="text-sm text-blue-800">
+                    <div className="bg-brand-50 border-l-4 border-brand-500 p-4 rounded">
+                        <p className="text-sm text-brand-800">
                             <strong>Note :</strong> les comptes sont stockés dans Supabase (Authentication → Users). Vous pouvez y supprimer un compte ou réinitialiser un mot de passe.
                             <br />
                             <a
                                 href="https://supabase.com/dashboard"
                                 target="_blank"
                                 rel="noopener noreferrer"
-                                className="text-blue-600 underline hover:text-blue-800 mt-2 inline-block"
+                                className="text-brand-600 underline hover:text-brand-800 mt-2 inline-block"
                             >
                                 Gérer les utilisateurs dans Supabase →
                             </a>
@@ -54,7 +54,7 @@ export default function Settings({
 
             <div className="bg-white rounded-lg shadow-md p-6">
                 <h3 className="text-xl font-bold mb-4 flex items-center">
-                    <Image className="w-6 h-6 mr-2 text-blue-600" />
+                    <Image className="w-6 h-6 mr-2 text-brand-600" />
                     Logo de l'établissement
                 </h3>
 
@@ -71,7 +71,7 @@ export default function Settings({
                             type="file"
                             accept="image/*"
                             onChange={handleLogoUpload}
-                            className="block w-full text-sm text-gray-500 file:mr-4 file:py-2 file:px-4 file:rounded-lg file:border-0 file:text-sm file:font-semibold file:bg-blue-50 file:text-blue-700 hover:file:bg-blue-100"
+                            className="block w-full text-sm text-gray-500 file:mr-4 file:py-2 file:px-4 file:rounded-lg file:border-0 file:text-sm file:font-semibold file:bg-brand-50 file:text-brand-700 hover:file:bg-brand-100"
                         />
                     </div>
                 </div>
@@ -87,7 +87,7 @@ export default function Settings({
                             type="text"
                             value={schoolInfo.name}
                             onChange={(e) => updateSchoolInfo('name', e.target.value)}
-                            className="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                            className="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-brand-500 focus:border-transparent"
                             placeholder="Ex: Collège Jean Moulin"
                         />
                     </div>
@@ -98,7 +98,7 @@ export default function Settings({
                             type="text"
                             value={schoolInfo.address}
                             onChange={(e) => updateSchoolInfo('address', e.target.value)}
-                            className="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                            className="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-brand-500 focus:border-transparent"
                             placeholder="Ex: 123 Rue de l'École, Paris"
                         />
                     </div>
@@ -109,7 +109,7 @@ export default function Settings({
                             type="text"
                             value={schoolInfo.phone}
                             onChange={(e) => updateSchoolInfo('phone', e.target.value)}
-                            className="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                            className="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-brand-500 focus:border-transparent"
                             placeholder="Ex: 01 23 45 67 89"
                         />
                     </div>
@@ -120,7 +120,7 @@ export default function Settings({
                             type="email"
                             value={schoolInfo.email}
                             onChange={(e) => updateSchoolInfo('email', e.target.value)}
-                            className="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                            className="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-brand-500 focus:border-transparent"
                             placeholder="Ex: contact@ecole.fr"
                         />
                     </div>
@@ -140,7 +140,7 @@ export default function Settings({
                             type="text"
                             value={schoolInfo.republic || ''}
                             onChange={e => updateSchoolInfo('republic', e.target.value)}
-                            className="w-full p-2.5 border border-gray-200 rounded-xl text-sm focus:ring-2 focus:ring-blue-400 focus:outline-none"
+                            className="w-full p-2.5 border border-gray-200 rounded-xl text-sm focus:ring-2 focus:ring-brand-400 focus:outline-none"
                             placeholder="ex: REPUBLIQUE TOGOLAISE"
                         />
                     </div>
@@ -152,7 +152,7 @@ export default function Settings({
                             type="text"
                             value={schoolInfo.countryMotto || ''}
                             onChange={e => updateSchoolInfo('countryMotto', e.target.value)}
-                            className="w-full p-2.5 border border-gray-200 rounded-xl text-sm focus:ring-2 focus:ring-blue-400 focus:outline-none"
+                            className="w-full p-2.5 border border-gray-200 rounded-xl text-sm focus:ring-2 focus:ring-brand-400 focus:outline-none"
                             placeholder="ex: Travail · Liberté · Patrie"
                         />
                     </div>
@@ -164,7 +164,7 @@ export default function Settings({
                             type="text"
                             value={schoolInfo.ministry || ''}
                             onChange={e => updateSchoolInfo('ministry', e.target.value)}
-                            className="w-full p-2.5 border border-gray-200 rounded-xl text-sm focus:ring-2 focus:ring-blue-400 focus:outline-none"
+                            className="w-full p-2.5 border border-gray-200 rounded-xl text-sm focus:ring-2 focus:ring-brand-400 focus:outline-none"
                             placeholder="ex: Ministère des Enseignements Primaire et Secondaire"
                         />
                     </div>
@@ -176,7 +176,7 @@ export default function Settings({
                             type="text"
                             value={schoolInfo.devise || ''}
                             onChange={e => updateSchoolInfo('devise', e.target.value)}
-                            className="w-full p-2.5 border border-gray-200 rounded-xl text-sm focus:ring-2 focus:ring-blue-400 focus:outline-none"
+                            className="w-full p-2.5 border border-gray-200 rounded-xl text-sm focus:ring-2 focus:ring-brand-400 focus:outline-none"
                             placeholder="ex: L'excellence avant tout"
                         />
                     </div>
@@ -197,7 +197,7 @@ export default function Settings({
                             type="text"
                             value={schoolInfo.directorName || ''}
                             onChange={e => updateSchoolInfo('directorName', e.target.value)}
-                            className="w-full p-2.5 border border-gray-200 rounded-xl text-sm focus:ring-2 focus:ring-blue-400 focus:outline-none"
+                            className="w-full p-2.5 border border-gray-200 rounded-xl text-sm focus:ring-2 focus:ring-brand-400 focus:outline-none"
                             placeholder="M. / Mme ..."
                         />
                     </div>
@@ -209,7 +209,7 @@ export default function Settings({
                             type="text"
                             value={schoolInfo.principalTeacher || ''}
                             onChange={e => updateSchoolInfo('principalTeacher', e.target.value)}
-                            className="w-full p-2.5 border border-gray-200 rounded-xl text-sm focus:ring-2 focus:ring-blue-400 focus:outline-none"
+                            className="w-full p-2.5 border border-gray-200 rounded-xl text-sm focus:ring-2 focus:ring-brand-400 focus:outline-none"
                             placeholder="M. / Mme ..."
                         />
                     </div>
@@ -336,7 +336,7 @@ export default function Settings({
                         <select
                             value={filterRole}
                             onChange={(e) => setFilterRole(e.target.value)}
-                            className="w-full md:w-64 p-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                            className="w-full md:w-64 p-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-brand-500 focus:border-transparent"
                         >
                             <option value="all">Tous les rôles</option>
                             <option value="admin">Admin</option>
@@ -389,8 +389,8 @@ export default function Settings({
                         )}
                     </div>
 
-                    <div className="mt-4 p-4 bg-blue-50 rounded-lg">
-                        <p className="text-sm text-blue-700">
+                    <div className="mt-4 p-4 bg-brand-50 rounded-lg">
+                        <p className="text-sm text-brand-700">
                             <strong>Affichées :</strong> {activities.filter(a => filterRole === 'all' || a.userRole === filterRole).length} activités récentes (les 50 dernières).
                             Pour l&apos;historique complet des modifications, voir le <em>Journal d&apos;audit</em>.
                         </p>

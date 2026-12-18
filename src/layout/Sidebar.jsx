@@ -28,16 +28,16 @@ const Sidebar = ({ visibleNavItems, currentView, mobileMenuOpen, setMobileMenuOp
     return (
     <>
         <aside
-            className={`w-[210px] flex-shrink-0 flex flex-col h-full z-50 transition-transform duration-300
+            className={`w-[232px] flex-shrink-0 flex flex-col h-full z-50 transition-transform duration-300
         ${mobileMenuOpen ? 'translate-x-0' : '-translate-x-full md:translate-x-0'}
         fixed md:relative`}
-            style={{ background: '#0D1B2A' }}
+            style={{ background: 'linear-gradient(180deg, #064e3b 0%, #022c22 100%)' }}
         >
             {/* Brand */}
             <div className="px-4 py-5" style={{ borderBottom: '1px solid rgba(255,255,255,0.07)' }}>
                 <div className="flex items-center gap-3">
-                    <div className="w-8 h-8 bg-blue-600 rounded-lg flex items-center justify-center flex-shrink-0">
-                        <BarChart3 className="w-4 h-4 text-white" />
+                    <div className="w-10 h-10 rounded-2xl flex items-center justify-center flex-shrink-0" style={{ background: '#a7f3d0' }}>
+                        <BarChart3 className="w-5 h-5" style={{ color: '#064e3b' }} />
                     </div>
                     <div>
                         <div className="text-white font-bold text-sm leading-tight">EduPulse</div>
@@ -47,7 +47,7 @@ const Sidebar = ({ visibleNavItems, currentView, mobileMenuOpen, setMobileMenuOp
             </div>
 
             {/* Nav */}
-            <nav className="flex-1 overflow-y-auto px-2 py-2">
+            <nav className="flex-1 overflow-y-auto px-3 py-2" style={{ background: 'transparent' }}>
                 {NAV_SECTIONS.map(section => {
                     const sectionItems = visibleNavItems.filter(i => i.section === section.key);
                     if (sectionItems.length === 0) return null;
@@ -69,13 +69,12 @@ const Sidebar = ({ visibleNavItems, currentView, mobileMenuOpen, setMobileMenuOp
                                 <button
                                     key={view}
                                     onClick={() => onNavigate(view)}
-                                    className={`w-full flex items-center gap-2 px-3 py-2 rounded-lg text-[12px] font-medium mb-0.5 transition-all duration-150 text-left
-                  ${currentView === view
-                                            ? 'bg-blue-600 text-white'
-                                            : 'hover:text-white'}`}
+                                    className={`w-full flex items-center gap-2.5 px-3 py-2.5 md:py-2 rounded-full text-[13px] font-semibold mb-1 transition-all duration-150 text-left
+                  ${currentView === view ? 'shadow-md' : ''}`}
+                                    aria-current={currentView === view ? 'page' : undefined}
                                     style={{
-                                        color: currentView === view ? 'white' : 'rgba(255,255,255,0.55)',
-                                        background: currentView === view ? undefined : 'transparent',
+                                        color: currentView === view ? '#064e3b' : 'rgba(255,255,255,0.72)',
+                                        background: currentView === view ? '#ecfdf5' : 'transparent',
                                     }}
                                     onMouseEnter={e => { if (currentView !== view) e.currentTarget.style.background = 'rgba(255,255,255,0.07)'; }}
                                     onMouseLeave={e => { if (currentView !== view) e.currentTarget.style.background = 'transparent'; }}
@@ -94,7 +93,7 @@ const Sidebar = ({ visibleNavItems, currentView, mobileMenuOpen, setMobileMenuOp
             <div className="px-2 py-3" style={{ borderTop: '1px solid rgba(255,255,255,0.07)' }}>
                 {currentUser && (
                     <div className="flex items-center gap-2 px-2 py-2 rounded-lg" style={{ background: 'rgba(255,255,255,0.05)' }}>
-                        <div className="w-8 h-8 bg-blue-600 rounded-lg flex items-center justify-center flex-shrink-0 font-bold text-white text-[11px]">
+                        <div className="w-8 h-8 bg-brand-600 rounded-lg flex items-center justify-center flex-shrink-0 font-bold text-white text-[11px]">
                             {currentUser.firstName?.[0]}{currentUser.lastName?.[0]}
                         </div>
                         <div className="flex-1 min-w-0">

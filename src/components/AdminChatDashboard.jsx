@@ -37,7 +37,7 @@ export default function AdminChatDashboard({ onOpenChat }) {
 
             <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
                 <div className="bg-white rounded-lg shadow-md p-4 flex items-center gap-3">
-                    <div className="w-10 h-10 rounded-lg bg-blue-100 text-blue-600 flex items-center justify-center">
+                    <div className="w-10 h-10 rounded-lg bg-brand-100 text-brand-600 flex items-center justify-center">
                         <MessageCircle className="w-5 h-5" />
                     </div>
                     <div>
@@ -81,7 +81,7 @@ export default function AdminChatDashboard({ onOpenChat }) {
                                 onClick={() => onOpenChat(conv.id, conv.user2 ?? conv.user1)}
                                 className="w-full flex items-center gap-3 p-4 hover:bg-gray-50 transition-colors text-left"
                             >
-                                <div className="w-10 h-10 rounded-full bg-blue-100 text-blue-600 flex items-center justify-center flex-shrink-0">
+                                <div className="w-10 h-10 rounded-full bg-brand-100 text-brand-600 flex items-center justify-center flex-shrink-0">
                                     <User className="w-5 h-5" />
                                 </div>
                                 <div className="min-w-0 flex-1">

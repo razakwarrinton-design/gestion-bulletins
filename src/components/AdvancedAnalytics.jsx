@@ -55,17 +55,17 @@ export default function AdvancedAnalytics({
   return (
     <div className="space-y-6">
       <h3 className="text-2xl font-bold flex items-center space-x-2">
-        <BarChart3 className="w-6 h-6 text-indigo-600" />
+        <BarChart3 className="w-6 h-6 text-brand-600" />
         <span>Analyse avancée - {classInfo?.name} - Trimestre {selectedTrimester}</span>
       </h3>
 
       {/* Cards de statistiques clés */}
       {stats && (
         <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-          <div className="bg-gradient-to-br from-blue-50 to-blue-100 rounded-lg p-4 border-l-4 border-blue-500">
-            <p className="text-xs text-blue-600 font-semibold">MOYENNE</p>
-            <p className="text-2xl font-bold text-blue-800">{stats.mean.toFixed(2)}</p>
-            <p className="text-xs text-blue-600 mt-1">Classe</p>
+          <div className="bg-gradient-to-br from-brand-50 to-brand-100 rounded-lg p-4 border-l-4 border-brand-500">
+            <p className="text-xs text-brand-600 font-semibold">MOYENNE</p>
+            <p className="text-2xl font-bold text-brand-800">{stats.mean.toFixed(2)}</p>
+            <p className="text-xs text-brand-600 mt-1">Classe</p>
           </div>
 
           <div className="bg-gradient-to-br from-green-50 to-green-100 rounded-lg p-4 border-l-4 border-green-500">
@@ -155,7 +155,7 @@ export default function AdvancedAnalytics({
                 <p className="text-xs text-gray-500">Rang: {s.rank}/{classStudents.length}</p>
               </div>
               <div className="text-right">
-                <p className="text-lg font-bold text-blue-600">{s.average.toFixed(2)}</p>
+                <p className="text-lg font-bold text-brand-600">{s.average.toFixed(2)}</p>
                 <p className="text-xs" style={{ color: s.mention.color }}>
                   {s.mention.text}
                 </p>
@@ -168,7 +168,7 @@ export default function AdvancedAnalytics({
       {/* Tendances par matière */}
       <div className="bg-white rounded-lg shadow-md p-6">
         <h4 className="font-bold mb-4 flex items-center space-x-2">
-          <TrendingDown className="w-5 h-5 text-blue-600" />
+          <TrendingDown className="w-5 h-5 text-brand-600" />
           <span>📈 Moyennes par matière</span>
         </h4>
 
@@ -217,13 +217,13 @@ export default function AdvancedAnalytics({
       </div>
 
       {/* Indicateurs de qualité */}
-      <div className="bg-blue-50 border-l-4 border-blue-500 rounded-lg p-6">
+      <div className="bg-brand-50 border-l-4 border-brand-500 rounded-lg p-6">
         <h4 className="font-bold mb-3">📋 Indicateurs de qualité</h4>
         
         <div className="space-y-2 text-sm">
           <div className="flex justify-between items-center">
             <span>% d'élèves avec mention bien ou mieux</span>
-            <span className="font-bold text-blue-600">
+            <span className="font-bold text-brand-600">
               {percent(goodOrBetter)}%
             </span>
           </div>

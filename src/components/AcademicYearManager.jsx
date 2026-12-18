@@ -265,7 +265,7 @@ export default function AcademicYearManager({
               {!year.isActive && (
                 <button
                   onClick={() => handleSetActive(year)}
-                  className="flex-1 bg-blue-600 text-white px-3 py-2 rounded text-xs hover:bg-blue-700"
+                  className="flex-1 bg-brand-600 text-white px-3 py-2 rounded text-xs hover:bg-brand-700"
                 >
                   Activer
                 </button>

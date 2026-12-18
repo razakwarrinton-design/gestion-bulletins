@@ -6,7 +6,7 @@ import { Clock, LogOut, RefreshCw } from 'lucide-react';
  */
 export default function PendingApproval({ currentUser, onRefresh, onSignOut }) {
     return (
-        <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-blue-50 to-indigo-100 p-4">
+        <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-brand-50 to-brand-100 p-4">
             <div className="bg-white rounded-2xl shadow-xl max-w-md w-full p-8 text-center">
                 <div className="w-16 h-16 bg-amber-100 rounded-full flex items-center justify-center mx-auto mb-4">
                     <Clock className="w-8 h-8 text-amber-600" />
@@ -22,7 +22,7 @@ export default function PendingApproval({ currentUser, onRefresh, onSignOut }) {
                 <div className="flex gap-3 justify-center">
                     <button
                         onClick={onRefresh}
-                        className="flex items-center gap-2 px-4 py-2 rounded-lg bg-blue-600 text-white text-sm font-medium hover:bg-blue-700 transition-colors"
+                        className="flex items-center gap-2 px-4 py-2 rounded-lg bg-brand-600 text-white text-sm font-medium hover:bg-brand-700 transition-colors"
                     >
                         <RefreshCw className="w-4 h-4" /> Vérifier maintenant
                     </button>

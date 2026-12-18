@@ -4,7 +4,7 @@ import { categoryLabel, deadlineText, formatFcfa, isRecent } from '../utils/anno
 const STYLES = {
   frais: { Icon: Wallet, badge: 'bg-amber-100 text-amber-800', border: 'border-amber-200' },
   reglement: { Icon: ScrollText, badge: 'bg-indigo-100 text-indigo-800', border: 'border-indigo-200' },
-  autre: { Icon: Megaphone, badge: 'bg-blue-100 text-blue-800', border: 'border-blue-200' },
+  autre: { Icon: Megaphone, badge: 'bg-brand-100 text-brand-800', border: 'border-brand-200' },
 };
 
 const ROLE_LABELS = { admin: 'Direction', professeur: 'Professeur', secretaire: 'Secrétariat' };

@@ -74,7 +74,7 @@ function StudentAppreciationCard({ student, grades, subjects, trimester, classAv
     };
 
     return (
-        <div className={`bg-white rounded-2xl border-2 transition-all ${expanded ? 'border-blue-200 shadow-lg' : 'border-gray-100 hover:border-gray-200'}`}>
+        <div className={`bg-white rounded-2xl border-2 transition-all ${expanded ? 'border-brand-200 shadow-lg' : 'border-gray-100 hover:border-gray-200'}`}>
             {/* En-tête */}
             <div className="p-4 flex items-center gap-3 cursor-pointer" onClick={() => setExpanded(!expanded)}>
                 <div className="w-11 h-11 rounded-full flex items-center justify-center text-white font-bold text-sm flex-shrink-0"
@@ -101,7 +101,7 @@ function StudentAppreciationCard({ student, grades, subjects, trimester, classAv
                     {!expanded && (
                         <button onClick={(e) => { e.stopPropagation(); handleGenerate(); }}
                             disabled={loading || validGrades.length === 0}
-                            className="px-3 py-1.5 bg-blue-600 text-white text-xs font-semibold rounded-lg hover:bg-blue-700 transition disabled:opacity-40 flex items-center gap-1">
+                            className="px-3 py-1.5 bg-brand-600 text-white text-xs font-semibold rounded-lg hover:bg-brand-700 transition disabled:opacity-40 flex items-center gap-1">
                             {loading ? <RefreshCw className="w-3 h-3 animate-spin" /> : <Sparkles className="w-3 h-3" />}
                             {loading ? 'IA...' : 'Générer'}
                         </button>
@@ -143,7 +143,7 @@ function StudentAppreciationCard({ student, grades, subjects, trimester, classAv
                         </label>
                         <textarea value={appreciation} onChange={e => setAppreciation(e.target.value)} rows={3}
                             placeholder="Cliquez sur 'Générer avec IA' pour créer une appréciation automatique..."
-                            className="w-full px-3 py-2 border border-gray-200 rounded-xl text-sm text-gray-700 focus:ring-2 focus:ring-blue-500 outline-none resize-none leading-relaxed" />
+                            className="w-full px-3 py-2 border border-gray-200 rounded-xl text-sm text-gray-700 focus:ring-2 focus:ring-brand-500 outline-none resize-none leading-relaxed" />
                     </div>
 
                     {error && (
@@ -153,7 +153,7 @@ function StudentAppreciationCard({ student, grades, subjects, trimester, classAv
                     {/* Actions */}
                     <div className="flex items-center gap-2">
                         <button onClick={handleGenerate} disabled={loading || validGrades.length === 0}
-                            className="flex-1 py-2 bg-gradient-to-r from-blue-600 to-purple-600 text-white text-sm font-semibold rounded-xl hover:from-blue-700 hover:to-purple-700 transition disabled:opacity-40 flex items-center justify-center gap-2">
+                            className="flex-1 py-2 bg-gradient-to-r from-brand-600 to-purple-600 text-white text-sm font-semibold rounded-xl hover:from-brand-700 hover:to-purple-700 transition disabled:opacity-40 flex items-center justify-center gap-2">
                             {loading
                                 ? <><RefreshCw className="w-4 h-4 animate-spin" /> Génération...</>
                                 : <><Sparkles className="w-4 h-4" /> Générer avec IA</>}
@@ -254,7 +254,7 @@ export default function AIAppreciations({
                     <p className="text-sm text-gray-500 mt-0.5">Génération automatique avec Claude AI — Trimestre {selectedTrimester}</p>
                 </div>
                 <button onClick={handleGenerateAll} disabled={generating || !filterClass}
-                    className="bg-gradient-to-r from-purple-600 to-blue-600 text-white px-5 py-2.5 rounded-xl font-semibold hover:from-purple-700 hover:to-blue-700 transition disabled:opacity-50 flex items-center gap-2 shadow-md">
+                    className="bg-gradient-to-r from-purple-600 to-brand-600 text-white px-5 py-2.5 rounded-xl font-semibold hover:from-purple-700 hover:to-brand-700 transition disabled:opacity-50 flex items-center gap-2 shadow-md">
                     {generating
                         ? <><RefreshCw className="w-4 h-4 animate-spin" /> {genProgress}% en cours...</>
                         : <><Sparkles className="w-4 h-4" /> Tout générer</>}
@@ -269,7 +269,7 @@ export default function AIAppreciations({
                         <span>{genProgress}%</span>
                     </div>
                     <div className="h-2 bg-purple-100 rounded-full overflow-hidden">
-                        <div className="h-full rounded-full bg-gradient-to-r from-purple-500 to-blue-500 transition-all duration-500" style={{ width: `${genProgress}%` }} />
+                        <div className="h-full rounded-full bg-gradient-to-r from-purple-500 to-brand-500 transition-all duration-500" style={{ width: `${genProgress}%` }} />
                     </div>
                 </div>
             )}
@@ -296,7 +296,7 @@ export default function AIAppreciations({
             </div>
 
             {/* Info */}
-            <div className="bg-gradient-to-r from-purple-50 to-blue-50 border border-purple-200 rounded-xl p-4 flex items-start gap-3">
+            <div className="bg-gradient-to-r from-purple-50 to-brand-50 border border-purple-200 rounded-xl p-4 flex items-start gap-3">
                 <div className="w-8 h-8 bg-purple-600 rounded-lg flex items-center justify-center flex-shrink-0">
                     <Sparkles className="w-4 h-4 text-white" />
                 </div>

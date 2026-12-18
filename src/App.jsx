@@ -33,6 +33,7 @@ import { createExcelHandlers } from './utils/excelIO';
 import { consumePaymentReturn, PAYMENT_RETURN_MESSAGE } from './utils/paymentReturn';
 import Sidebar from './layout/Sidebar';
 import Topbar from './layout/Topbar';
+import BottomNav from './layout/BottomNav';
 import Toast from './layout/Toast';
 import AppViews from './layout/AppViews';
 import ErrorBoundary from './components/ErrorBoundary';
@@ -213,10 +214,10 @@ const BulletinApp = () => {
     // page de connexion reste affichée (sinon son message d'erreur disparaît avec elle).
     if (authInitializing) {
         return (
-            <div className="min-h-screen bg-gradient-to-br from-blue-50 to-indigo-100 flex items-center justify-center">
+            <div className="min-h-screen bg-gradient-to-br from-brand-50 to-brand-100 flex items-center justify-center">
                 <div className="text-center space-y-4">
-                    <div className="w-16 h-16 border-4 border-blue-600 border-t-transparent rounded-full animate-spin mx-auto" />
-                    <p className="text-blue-600 font-semibold text-lg">Chargement d'EduPulse...</p>
+                    <div className="w-16 h-16 border-4 border-brand-600 border-t-transparent rounded-full animate-spin mx-auto" />
+                    <p className="text-brand-600 font-semibold text-lg">Chargement d'EduPulse...</p>
                 </div>
             </div>
         );
@@ -267,7 +268,7 @@ const BulletinApp = () => {
     }
 
     return (
-        <div className="flex h-screen overflow-hidden" style={{ background: '#F0F5FF' }}>
+        <div className="flex h-screen overflow-hidden" style={{ background: 'var(--app-bg)' }}>
 
             <Toast show={showAlert} message={alertMessage} />
 
@@ -321,7 +322,8 @@ const BulletinApp = () => {
                     )}
 
                     {/* ── Views ─────────────────────────────────────────────────────── */}
-                    <div className="bg-white rounded-2xl shadow-sm p-4 sm:p-6 min-h-full" style={{ border: '1px solid #EFF6FF' }}>
+                    {/* Le tableau de bord est fait de cartes posées sur le fond ; les autres écrans gardent leur grande carte */}
+                    <div className={currentView === 'dashboard' ? 'min-h-full' : 'bg-white rounded-2xl shadow-sm p-4 sm:p-6 min-h-full border border-brand-50'}>
                         <ErrorBoundary resetKey={currentView}>
                         <Suspense fallback={<Spinner text="Chargement..." />}>
                         <AppViews currentView={currentView} ctx={{
@@ -340,6 +342,11 @@ const BulletinApp = () => {
                         </ErrorBoundary>
                     </div>
                 </main>
+
+                <BottomNav
+                    visibleNavItems={visibleNavItems} currentView={currentView}
+                    onNavigate={handleViewChange} onOpenMenu={() => setMobileMenuOpen(true)}
+                />
             </div>
 
             {/* ── Modals CRUD ──────────────────────────────────────────────────────── */}
