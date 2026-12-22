@@ -1,5 +1,6 @@
 import { useState } from 'react';
-import { BarChart3, ChevronDown } from 'lucide-react';
+import { ChevronDown } from 'lucide-react';
+import BrandMark from '../components/BrandMark';
 import { NAV_SECTIONS } from '../config/navigation';
 
 const STORAGE_KEY = 'edupulse.navSections';
@@ -37,7 +38,7 @@ const Sidebar = ({ visibleNavItems, currentView, mobileMenuOpen, setMobileMenuOp
             <div className="px-4 py-5" style={{ borderBottom: '1px solid rgba(255,255,255,0.07)' }}>
                 <div className="flex items-center gap-3">
                     <div className="w-10 h-10 rounded-2xl flex items-center justify-center flex-shrink-0" style={{ background: '#a7f3d0' }}>
-                        <BarChart3 className="w-5 h-5" style={{ color: '#064e3b' }} />
+                        <BrandMark size={26} left="#064e3b" right="#047857" check="#a7f3d0" />
                     </div>
                     <div>
                         <div className="text-white font-bold text-sm leading-tight">EduPulse</div>

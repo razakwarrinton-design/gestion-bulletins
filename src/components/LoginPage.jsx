@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { Eye, EyeOff, Loader, BarChart3, FileText, Users, Shield, ChartBar } from 'lucide-react';
+import BrandMark from './BrandMark';
 
 const FEATURES = [
     { icon: FileText, label: 'Gestion des bulletins PDF' },
@@ -86,7 +87,7 @@ export default function LoginPage({ isRegister, setIsRegister, onSignIn, onSignU
                                 background: '#a7f3d0',
                                 display: 'flex', alignItems: 'center', justifyContent: 'center',
                             }}>
-                                <BarChart3 size={24} color="#064e3b" />
+                                <BrandMark size={30} left="#064e3b" right="#047857" check="#a7f3d0" />
                             </div>
                             <div>
                                 <div style={{ color: '#fff', fontSize: 20, fontWeight: 800, lineHeight: 1.1 }}>EduPulse</div>
