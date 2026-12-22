@@ -67,7 +67,7 @@ export default function UsersManager({ currentUser, showNotification }) {
         <div className="space-y-4">
             <div>
                 <h2 className="text-xl font-bold text-gray-900 flex items-center gap-2">
-                    <Users className="w-5 h-5 text-purple-600" /> Utilisateurs
+                    <Users className="w-5 h-5 text-brand-600" /> Utilisateurs
                 </h2>
                 <p className="text-sm text-gray-500 mt-0.5">
                     Les nouveaux comptes n'accèdent à rien tant que vous ne leur avez pas attribué un rôle.

@@ -360,7 +360,7 @@ export default function AdminPaymentsDashboard() {
                                     <div className="flex gap-2">
                                         <button
                                             onClick={() => markAsCompleted(selectedPayment.id)}
-                                            className="flex-1 px-4 py-2 bg-green-600 hover:bg-green-700 text-white rounded font-medium transition"
+                                            className="flex-1 px-4 py-2 bg-brand-600 hover:bg-brand-700 text-white rounded font-medium transition"
                                         >
                                             ✅ Complété
                                         </button>

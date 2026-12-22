@@ -168,7 +168,7 @@ function PrintPreviewInner({
               <div className="text-xs text-gray-400 uppercase font-semibold">Moyenne</div>
             </div>
             <div className="bg-white rounded-xl p-3 shadow-sm">
-              <div className="text-2xl font-black text-indigo-600">{studentRank}/{classTotal}</div>
+              <div className="text-2xl font-black text-brand-600">{studentRank}/{classTotal}</div>
               <div className="text-xs text-gray-400 uppercase font-semibold">Rang</div>
             </div>
             <div className="bg-white rounded-xl p-3 shadow-sm">
@@ -203,20 +203,20 @@ function PrintPreviewInner({
             </button>
           </div>
 
-          <div className="border-2 border-gray-200 rounded-xl p-4 hover:border-emerald-400 hover:bg-emerald-50 transition-all group">
-            <div className="flex items-center gap-2 mb-1"><span className="text-lg">📊</span><h4 className="font-bold text-gray-800 group-hover:text-emerald-700">Modèle Moderne</h4></div>
-            <p className="text-xs text-gray-500 mb-3">Gradient bleu · Barres de progression · Moy. classe par matière · Points forts/faibles · Absences · QR Code</p>
+          <div className="border-2 border-gray-200 rounded-xl p-4 hover:border-brand-400 hover:bg-brand-50 transition-all group">
+            <div className="flex items-center gap-2 mb-1"><span className="text-lg">📊</span><h4 className="font-bold text-gray-800 group-hover:text-brand-700">Modèle Moderne</h4></div>
+            <p className="text-xs text-gray-500 mb-3">Gradient vert · Barres de progression · Moy. classe par matière · Points forts/faibles · Absences · QR Code</p>
             <button onClick={() => { openPrint(renderSelected('model2')); setShowPrintPreview(false); }}
-              className="w-full bg-emerald-600 text-white px-4 py-2.5 rounded-lg font-semibold hover:bg-emerald-700 transition-colors flex items-center justify-center gap-2">
+              className="w-full bg-brand-600 text-white px-4 py-2.5 rounded-lg font-semibold hover:bg-brand-700 transition-colors flex items-center justify-center gap-2">
               <Printer className="w-4 h-4" /> Imprimer ce modèle
             </button>
           </div>
 
-          <div className="border-2 border-gray-200 rounded-xl p-4 hover:border-purple-400 hover:bg-purple-50 transition-all group">
-            <div className="flex items-center gap-2 mb-1"><span className="text-lg">🏆</span><h4 className="font-bold text-gray-800 group-hover:text-purple-700">Modèle Premium</h4></div>
+          <div className="border-2 border-gray-200 rounded-xl p-4 hover:border-brand-400 hover:bg-brand-50 transition-all group">
+            <div className="flex items-center gap-2 mb-1"><span className="text-lg">🏆</span><h4 className="font-bold text-gray-800 group-hover:text-brand-700">Modèle Premium</h4></div>
             <p className="text-xs text-gray-500 mb-3">Couverture dégradée · KPIs + Absences · Évolution 3 trimestres · Points forts/faibles · Moy. classe par matière · QR Code</p>
             <button onClick={() => { openPrint(renderSelected('model3')); setShowPrintPreview(false); }}
-              className="w-full bg-purple-600 text-white px-4 py-2.5 rounded-lg font-semibold hover:bg-purple-700 transition-colors flex items-center justify-center gap-2">
+              className="w-full bg-brand-600 text-white px-4 py-2.5 rounded-lg font-semibold hover:bg-brand-700 transition-colors flex items-center justify-center gap-2">
               <Printer className="w-4 h-4" /> Imprimer ce modèle
             </button>
           </div>

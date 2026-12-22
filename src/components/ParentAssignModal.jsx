@@ -130,7 +130,7 @@ export default function ParentAssignModal({ isOpen, onClose, students, classes, 
                     🔗 Lier un élève
                 </button>
                 <button onClick={() => { setTab('create'); setError(''); }}
-                    className={`flex-1 py-2 rounded-lg text-sm font-semibold transition ${tab === 'create' ? 'bg-green-600 text-white' : 'bg-gray-100 text-gray-600 hover:bg-gray-200'}`}>
+                    className={`flex-1 py-2 rounded-lg text-sm font-semibold transition ${tab === 'create' ? 'bg-brand-600 text-white' : 'bg-gray-100 text-gray-600 hover:bg-gray-200'}`}>
                     ➕ Créer un parent
                 </button>
             </div>
@@ -252,7 +252,7 @@ export default function ParentAssignModal({ isOpen, onClose, students, classes, 
 
                     <button onClick={handleCreateParent}
                         disabled={!firstName || !lastName || !email || !password || loading}
-                        className="w-full bg-green-600 text-white py-2.5 rounded-lg font-semibold hover:bg-green-700 transition disabled:opacity-50 flex items-center justify-center gap-2">
+                        className="w-full bg-brand-600 text-white py-2.5 rounded-lg font-semibold hover:bg-brand-700 transition disabled:opacity-50 flex items-center justify-center gap-2">
                         {loading ? <span className="w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin" /> : '✅'}
                         Créer le compte parent
                     </button>

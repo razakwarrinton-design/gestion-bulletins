@@ -153,7 +153,7 @@ function StudentAppreciationCard({ student, grades, subjects, trimester, classAv
                     {/* Actions */}
                     <div className="flex items-center gap-2">
                         <button onClick={handleGenerate} disabled={loading || validGrades.length === 0}
-                            className="flex-1 py-2 bg-gradient-to-r from-brand-600 to-purple-600 text-white text-sm font-semibold rounded-xl hover:from-brand-700 hover:to-purple-700 transition disabled:opacity-40 flex items-center justify-center gap-2">
+                            className="flex-1 py-2 bg-gradient-to-r from-brand-600 to-brand-700 text-white text-sm font-semibold rounded-xl hover:from-brand-700 hover:to-brand-800 transition disabled:opacity-40 flex items-center justify-center gap-2">
                             {loading
                                 ? <><RefreshCw className="w-4 h-4 animate-spin" /> Génération...</>
                                 : <><Sparkles className="w-4 h-4" /> Générer avec IA</>}
@@ -166,7 +166,7 @@ function StudentAppreciationCard({ student, grades, subjects, trimester, classAv
                                 </button>
                                 {onSave && (
                                     <button onClick={handleSave}
-                                        className="px-4 py-2 bg-green-600 text-white text-sm font-semibold rounded-xl hover:bg-green-700 transition flex items-center gap-1.5">
+                                        className="px-4 py-2 bg-brand-600 text-white text-sm font-semibold rounded-xl hover:bg-brand-700 transition flex items-center gap-1.5">
                                         {saved ? <><Check className="w-4 h-4" /> Sauvegardé</> : '💾 Sauvegarder'}
                                     </button>
                                 )}
@@ -249,12 +249,12 @@ export default function AIAppreciations({
             <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-4">
                 <div>
                     <h2 className="text-2xl font-bold text-gray-900 flex items-center gap-2">
-                        <Sparkles className="w-6 h-6 text-purple-600" /> IA Appréciations
+                        <Sparkles className="w-6 h-6 text-brand-600" /> IA Appréciations
                     </h2>
                     <p className="text-sm text-gray-500 mt-0.5">Génération automatique avec Claude AI — Trimestre {selectedTrimester}</p>
                 </div>
                 <button onClick={handleGenerateAll} disabled={generating || !filterClass}
-                    className="bg-gradient-to-r from-purple-600 to-brand-600 text-white px-5 py-2.5 rounded-xl font-semibold hover:from-purple-700 hover:to-brand-700 transition disabled:opacity-50 flex items-center gap-2 shadow-md">
+                    className="bg-gradient-to-r from-brand-600 to-brand-700 text-white px-5 py-2.5 rounded-xl font-semibold hover:from-brand-700 hover:to-brand-800 transition disabled:opacity-50 flex items-center gap-2 shadow-md">
                     {generating
                         ? <><RefreshCw className="w-4 h-4 animate-spin" /> {genProgress}% en cours...</>
                         : <><Sparkles className="w-4 h-4" /> Tout générer</>}
@@ -263,13 +263,13 @@ export default function AIAppreciations({
 
             {/* Barre de progression */}
             {generating && (
-                <div className="bg-purple-50 border border-purple-200 rounded-xl p-4">
-                    <div className="flex justify-between text-sm font-semibold text-purple-700 mb-2">
+                <div className="bg-brand-50 border border-brand-200 rounded-xl p-4">
+                    <div className="flex justify-between text-sm font-semibold text-brand-700 mb-2">
                         <span>🤖 Claude génère les appréciations...</span>
                         <span>{genProgress}%</span>
                     </div>
-                    <div className="h-2 bg-purple-100 rounded-full overflow-hidden">
-                        <div className="h-full rounded-full bg-gradient-to-r from-purple-500 to-brand-500 transition-all duration-500" style={{ width: `${genProgress}%` }} />
+                    <div className="h-2 bg-brand-100 rounded-full overflow-hidden">
+                        <div className="h-full rounded-full bg-gradient-to-r from-brand-400 to-brand-600 transition-all duration-500" style={{ width: `${genProgress}%` }} />
                     </div>
                 </div>
             )}
@@ -279,30 +279,30 @@ export default function AIAppreciations({
                 <div>
                     <label className="block text-sm font-medium text-gray-700 mb-1">Classe</label>
                     <select value={filterClass} onChange={e => setFilterClass(e.target.value)}
-                        className="w-full px-3 py-2 border border-gray-300 rounded-xl text-sm focus:ring-2 focus:ring-purple-500 outline-none">
+                        className="w-full px-3 py-2 border border-gray-300 rounded-xl text-sm focus:ring-2 focus:ring-brand-500 outline-none">
                         <option value="">Toutes les classes</option>
                         {classes.map(c => <option key={c.id} value={c.id}>{c.name}</option>)}
                     </select>
                 </div>
                 {filterClass && (
                     <div className="flex items-end">
-                        <div className="bg-purple-50 border border-purple-200 rounded-xl px-4 py-2 text-sm">
-                            <span className="text-purple-600 font-semibold">{classStudents.length} élève{classStudents.length > 1 ? 's' : ''}</span>
-                            <span className="text-purple-400 mx-2">·</span>
-                            <span className="text-purple-600 font-semibold">Moy. classe : {classAverage}/20</span>
+                        <div className="bg-brand-50 border border-brand-200 rounded-xl px-4 py-2 text-sm">
+                            <span className="text-brand-600 font-semibold">{classStudents.length} élève{classStudents.length > 1 ? 's' : ''}</span>
+                            <span className="text-brand-400 mx-2">·</span>
+                            <span className="text-brand-600 font-semibold">Moy. classe : {classAverage}/20</span>
                         </div>
                     </div>
                 )}
             </div>
 
             {/* Info */}
-            <div className="bg-gradient-to-r from-purple-50 to-brand-50 border border-purple-200 rounded-xl p-4 flex items-start gap-3">
-                <div className="w-8 h-8 bg-purple-600 rounded-lg flex items-center justify-center flex-shrink-0">
+            <div className="bg-gradient-to-r from-brand-50 to-white border border-brand-200 rounded-xl p-4 flex items-start gap-3">
+                <div className="w-8 h-8 bg-brand-600 rounded-lg flex items-center justify-center flex-shrink-0">
                     <Sparkles className="w-4 h-4 text-white" />
                 </div>
                 <div>
-                    <p className="text-sm font-semibold text-purple-800">Comment ça marche ?</p>
-                    <p className="text-xs text-purple-600 mt-0.5 leading-relaxed">
+                    <p className="text-sm font-semibold text-brand-800">Comment ça marche ?</p>
+                    <p className="text-xs text-brand-600 mt-0.5 leading-relaxed">
                         Claude analyse les notes, points forts et faibles de chaque élève pour générer une appréciation personnalisée et professionnelle. Modifiez et sauvegardez chaque appréciation.
                     </p>
                 </div>

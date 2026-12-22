@@ -54,7 +54,7 @@ function ChildSummaryCard({ child, trimester, calculateAverage, isSelected, onSe
             {/* Avatar + nom */}
             <div className="flex items-center gap-3 mb-4">
                 <div className="w-12 h-12 rounded-full flex items-center justify-center text-white font-bold text-lg flex-shrink-0"
-                    style={{ background: 'linear-gradient(135deg, #047857, #7c3aed)' }}>
+                    style={{ background: 'linear-gradient(135deg, #047857, #064e3b)' }}>
                     {child.firstName?.[0]}{child.lastName?.[0]}
                 </div>
                 <div className="flex-1 min-w-0">
@@ -133,7 +133,7 @@ function BulletinAccessBanner({ childId, paymentStatus, onPrint, child }) {
                     </div>
                     <button
                         onClick={() => onPrint(child)}
-                        className="flex items-center gap-2 bg-green-600 hover:bg-green-700 text-white px-4 py-2.5 rounded-xl font-semibold text-sm transition-colors shadow-sm flex-shrink-0"
+                        className="flex items-center gap-2 bg-brand-600 hover:bg-brand-700 text-white px-4 py-2.5 rounded-xl font-semibold text-sm transition-colors shadow-sm flex-shrink-0"
                     >
                         <Printer className="w-4 h-4" />
                         Imprimer le bulletin
@@ -602,7 +602,7 @@ function ChildGradesDetail({ child, trimester, calculateAverage, getStudentGrade
         <div className="space-y-4">
 
             {/* En-tête élève */}
-            <div className="bg-gradient-to-r from-brand-600 to-purple-600 rounded-2xl p-5 text-white">
+            <div className="bg-gradient-to-r from-brand-600 to-brand-800 rounded-2xl p-5 text-white">
                 <div className="flex items-center justify-between">
                     <div className="flex items-center gap-3">
                         <div className="w-14 h-14 rounded-full bg-white/20 flex items-center justify-center text-xl font-bold">
@@ -994,7 +994,7 @@ export default function ParentPortal({ currentUser, schoolInfo, onPrint, current
                                 ? 'border-brand-500 bg-brand-50 text-brand-700'
                                 : 'border-gray-200 bg-white text-gray-600 hover:border-brand-300'
                                 }`}>
-                            <div className="w-6 h-6 rounded-full bg-gradient-to-br from-brand-500 to-purple-600 flex items-center justify-center text-white text-xs font-bold">
+                            <div className="w-6 h-6 rounded-full bg-gradient-to-br from-brand-500 to-brand-700 flex items-center justify-center text-white text-xs font-bold">
                                 {child.firstName?.[0]}
                             </div>
                             {child.firstName} {child.lastName}

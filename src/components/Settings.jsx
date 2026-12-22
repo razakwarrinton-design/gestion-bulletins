@@ -25,7 +25,7 @@ export default function Settings({
             {currentUser?.role === 'admin' && (
                 <div className="bg-white rounded-lg shadow-md p-6">
                     <h3 className="text-xl font-bold mb-4 flex items-center">
-                        <Users className="w-6 h-6 mr-2 text-purple-600" />
+                        <Users className="w-6 h-6 mr-2 text-brand-600" />
                         Gestion des utilisateurs
                     </h3>
 

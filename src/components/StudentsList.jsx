@@ -20,7 +20,7 @@ export default function StudentsList({
         {currentUser?.role === 'admin' && (
           <button
             onClick={addStudent}
-            className="bg-green-600 text-white px-4 py-2 rounded-lg flex items-center space-x-2 hover:bg-green-700 transition-colors"
+            className="bg-brand-600 text-white px-4 py-2 rounded-lg flex items-center space-x-2 hover:bg-brand-700 transition-colors"
           >
             <Plus className="w-4 h-4" />
             <span>Ajouter un élève</span>

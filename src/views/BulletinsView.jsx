@@ -96,7 +96,7 @@ const BulletinsView = ({
                                 <div className="space-y-2">
                                     <button
                                         onClick={() => onPrint(student)}
-                                        className="w-full bg-gradient-to-r from-green-600 to-green-700 text-white px-4 py-3 rounded-lg flex items-center justify-center space-x-2 hover:from-green-700 hover:to-green-800 transition-all shadow-md hover:shadow-lg"
+                                        className="w-full bg-gradient-to-r from-brand-600 to-brand-700 text-white px-4 py-3 rounded-lg flex items-center justify-center space-x-2 hover:from-brand-700 hover:to-brand-800 transition-all shadow-md hover:shadow-lg"
                                     >
                                         <Printer className="w-5 h-5" />
                                         <span className="font-medium">Imprimer PDF</span>

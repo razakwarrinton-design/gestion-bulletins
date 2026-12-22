@@ -113,13 +113,13 @@ export default function AcademicYearManager({
     <div className="space-y-6">
       <div className="flex justify-between items-center">
         <h3 className="text-2xl font-bold flex items-center space-x-2">
-          <Calendar className="w-6 h-6 text-purple-600" />
+          <Calendar className="w-6 h-6 text-brand-600" />
           <span>Gestion des années scolaires</span>
         </h3>
         {!isAdding && (
           <button
             onClick={() => setIsAdding(true)}
-            className="bg-purple-600 text-white px-4 py-2 rounded-lg flex items-center space-x-2 hover:bg-purple-700 transition-colors"
+            className="bg-brand-600 text-white px-4 py-2 rounded-lg flex items-center space-x-2 hover:bg-brand-700 transition-colors"
           >
             <Plus className="w-4 h-4" />
             <span>Ajouter année</span>
@@ -208,7 +208,7 @@ export default function AcademicYearManager({
           <div className="flex space-x-2 mt-6">
             <button
               onClick={handleAdd}
-              className="flex-1 bg-green-600 text-white px-4 py-2 rounded-lg hover:bg-green-700"
+              className="flex-1 bg-brand-600 text-white px-4 py-2 rounded-lg hover:bg-brand-700"
             >
               Créer
             </button>
