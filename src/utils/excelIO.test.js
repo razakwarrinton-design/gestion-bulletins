@@ -35,7 +35,7 @@ describe('import des élèves', () => {
     expect(deps.addStudent.mock.calls.map((c) => [c[1], c[2]])).toEqual([
       ['Dossou', 100], ['Agbo', 100], ['Zinsou', 100], ['Bella', 1],
     ]);
-    expect(deps.showNotification).toHaveBeenCalledWith('4 élève(s) importé(s)');
+    expect(deps.showNotification).toHaveBeenCalledWith('4 élève(s) importé(s)', undefined, 'success');
   });
 
   it('importer deux fois le même fichier ne double pas la classe', async () => {
@@ -43,6 +43,7 @@ describe('import des élèves', () => {
     await importStudentRows([{ Nom: 'Mensah', Prénom: 'Koffi', Classe: '6ème A' }]);
     expect(deps.addStudent).not.toHaveBeenCalled();
     expect(deps.showNotification.mock.calls[0][0]).toMatch(/0 élève\(s\) importé\(s\), 1 ligne\(s\) ignorée\(s\) \(ligne 2 : Koffi Mensah est déjà dans 6ème A\)/);
+    expect(deps.showNotification.mock.calls[0][2]).toBe('warning');
   });
 
   it('un échec d\'enregistrement est compté et dit, sans arrêter les autres lignes', async () => {
@@ -53,7 +54,7 @@ describe('import des élèves', () => {
       { Nom: 'A', Prénom: 'a', Classe: '6ème A' },
       { Nom: 'B', Prénom: 'b', Classe: '6ème A' },
     ]);
-    expect(deps.showNotification).toHaveBeenCalledWith('1 élève(s) importé(s), 1 échec(s) d\'enregistrement');
+    expect(deps.showNotification).toHaveBeenCalledWith('1 élève(s) importé(s), 1 échec(s) d\'enregistrement', undefined, 'error');
   });
 
   it('un fichier sans les bonnes colonnes est expliqué, rien n\'est créé', async () => {
@@ -61,6 +62,7 @@ describe('import des élèves', () => {
     await importStudentRows([{ Name: 'x' }]);
     expect(deps.addStudent).not.toHaveBeenCalled();
     expect(deps.showNotification.mock.calls[0][0]).toMatch(/Colonne\(s\) manquante\(s\)/);
+    expect(deps.showNotification.mock.calls[0][2]).toBe('error');
   });
 });
 
@@ -86,7 +88,7 @@ describe('import des notes', () => {
     const { deps, importGrades } = setup({ selectedClass: null });
     const event = { target: { files: [new File(['x'], 'notes.xlsx')], value: 'notes.xlsx' } };
     await importGrades(event);
-    expect(deps.showNotification).toHaveBeenCalledWith("Veuillez sélectionner une classe d'abord");
+    expect(deps.showNotification).toHaveBeenCalledWith("Veuillez sélectionner une classe d'abord", undefined, 'warning');
     expect(event.target.value).toBe('');
   });
 
@@ -96,6 +98,7 @@ describe('import des notes', () => {
     const event = { target: { files: [new File(['ceci n\'est pas un classeur'], 'notes.xlsx')], value: 'notes.xlsx' } };
     await importGrades(event);
     expect(deps.showNotification.mock.calls.at(-1)[0]).toMatch(/Fichier illisible|ne correspond|manquant|vide|colonne/i);
+    expect(deps.showNotification.mock.calls.at(-1)[2]).toBe('error');
     expect(event.target.value).toBe('');
     expect(deps.updateGrade).not.toHaveBeenCalled();
   });
@@ -154,6 +157,6 @@ describe('import d’un fichier CSV (Excel en français, Google Sheets, LibreOff
     await importStudents({ target: { files: [fileOf(bytes)], value: 'x' } });
     expect(deps.addClass).toHaveBeenCalledWith('4ème C');
     expect(deps.addStudent.mock.calls.map((c) => [c[0], c[1]])).toEqual([['Éléonore', 'Dossou'], ['Yao', 'Agbo']]);
-    expect(deps.showNotification).toHaveBeenCalledWith('2 élève(s) importé(s)');
+    expect(deps.showNotification).toHaveBeenCalledWith('2 élève(s) importé(s)', undefined, 'success');
   });
 });

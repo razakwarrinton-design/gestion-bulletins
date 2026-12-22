@@ -55,7 +55,7 @@ const BulletinApp = () => {
     const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
     // Retour depuis la page de paiement : message d'attente (le statut réel vient du webhook)
     const [paymentReturnId] = useState(() => consumePaymentReturn());
-    const { showAlert, alertMessage, notify: showNotification } = useToast({
+    const { showAlert, alertMessage, alertType, notify: showNotification } = useToast({
         initialMessage: paymentReturnId ? PAYMENT_RETURN_MESSAGE : '',
     });
     const { confirmModal, openConfirm, closeConfirm } = useConfirmDialog();
@@ -121,7 +121,7 @@ const BulletinApp = () => {
 
     // Un échec de chargement des notes ne doit pas se traduire par une liste vide sans explication
     useEffect(() => {
-        if (gradesError) showNotification(`Impossible de charger les notes : ${gradesError}`);
+        if (gradesError) showNotification(`Impossible de charger les notes : ${gradesError}`, undefined, 'error');
         // eslint-disable-next-line react-hooks/exhaustive-deps
     }, [gradesError]);
 
@@ -237,7 +237,7 @@ const BulletinApp = () => {
                     alertMessage={alertMessage}
                 />
                 {/* LoginPage n'affiche pas les notifications : sans ceci, « Compte créé » restait invisible */}
-                <Toast show={showAlert} message={alertMessage} />
+                <Toast show={showAlert} message={alertMessage} type={alertType} />
                 {mfaChallenge.open && (
                     <MFAChallenge
                         factorId={mfaChallenge.factorId}
@@ -270,7 +270,7 @@ const BulletinApp = () => {
     return (
         <div className="flex h-screen overflow-hidden" style={{ background: 'var(--app-bg)' }}>
 
-            <Toast show={showAlert} message={alertMessage} />
+            <Toast show={showAlert} message={alertMessage} type={alertType} />
 
             <Sidebar
                 visibleNavItems={visibleNavItems} currentView={currentView}

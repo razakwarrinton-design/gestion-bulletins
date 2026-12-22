@@ -187,6 +187,18 @@ describe('mise en page extraite de App.jsx : rendu sans erreur', () => {
     expect(renderToString(<Toast show message="Salut" />)).toContain('Salut');
   });
 
+  it('Toast : un échec est rouge et un avertissement orange, jamais vert', () => {
+    const succes = renderToString(<Toast show message="Fait" />);
+    const erreur = renderToString(<Toast show message="Raté" type="error" />);
+    const avertissement = renderToString(<Toast show message="À corriger" type="warning" />);
+    expect(succes).toContain('text-green-600');
+    expect(erreur).toContain('text-red-600');
+    expect(erreur).not.toContain('text-green-600');
+    expect(erreur).toContain('role="alert"');
+    expect(avertissement).toContain('text-amber-600');
+    expect(avertissement).not.toContain('text-green-600');
+  });
+
   it('BulletinTemplatePicker propose les 3 modèles', () => {
     const html = renderToString(<BulletinTemplatePicker selected="model2" onSelect={noop} onClose={noop} />);
     expect(html).toContain('Modèle Classique');

@@ -37,7 +37,7 @@ export default function AppreciationManager({
   const handleAddAppreciation = async () => {
     const needsSubject = activeTab === 'teacher';
     if (!formData.studentId || !formData.text.trim() || (needsSubject && !formData.subjectId)) {
-      showNotification('Veuillez remplir tous les champs');
+      showNotification('Veuillez remplir tous les champs', undefined, 'warning');
       return;
     }
 
@@ -53,7 +53,7 @@ export default function AppreciationManager({
     setSaving(false);
 
     if (result?.success === false) {
-      showNotification(`Erreur : appréciation non enregistrée (${result.error})`);
+      showNotification(`Erreur : appréciation non enregistrée (${result.error})`, undefined, 'error');
       return;
     }
     showNotification('Appréciation enregistrée');
@@ -63,7 +63,7 @@ export default function AppreciationManager({
   const handleDelete = async (id) => {
     if (!window.confirm('Supprimer cette appréciation ?')) return;
     const result = await onDelete(id);
-    showNotification(result?.success === false ? `Erreur : ${result.error}` : 'Appréciation supprimée');
+    showNotification(result?.success === false ? `Erreur : ${result.error}` : 'Appréciation supprimée', undefined, result?.success === false ? 'error' : 'success');
   };
 
   const resetForm = () => {

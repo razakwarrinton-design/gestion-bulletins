@@ -9,7 +9,7 @@ export const createExcelHandlers = ({
     addClass, addStudent, updateGrade, showNotification,
 }) => {
     const exportClassGrades = async () => {
-        if (!selectedClass) { showNotification('Veuillez sélectionner une classe'); return; }
+        if (!selectedClass) { showNotification('Veuillez sélectionner une classe', undefined, 'warning'); return; }
         const classStudents = students.filter(s => s.classId === selectedClass);
         const className = classes.find(c => c.id === selectedClass)?.name || 'Classe';
         const data = [['Nom', 'Prénom', ...subjects.map(s => s.name), 'Moyenne']];
@@ -31,7 +31,7 @@ export const createExcelHandlers = ({
     };
 
     const exportRanking = async () => {
-        if (!selectedClass) { showNotification('Veuillez sélectionner une classe'); return; }
+        if (!selectedClass) { showNotification('Veuillez sélectionner une classe', undefined, 'warning'); return; }
         const classStudents = students.filter(s => s.classId === selectedClass);
         const className = classes.find(c => c.id === selectedClass)?.name || 'Classe';
         const ranking = classStudents
@@ -71,7 +71,7 @@ export const createExcelHandlers = ({
     /** Crée les élèves d'un import ; les classes absentes sont créées une seule fois chacune. */
     const importStudentRows = async (rawRows) => {
         const { valid, problems, fatal } = parseStudentRows(rawRows, { classes, students });
-        if (fatal) { showNotification(fatal); return; }
+        if (fatal) { showNotification(fatal, undefined, 'error'); return; }
         const classByName = new Map(classes.map(c => [normalizeText(c.name), c]));
         let imported = 0;
         let failed = 0;
@@ -94,14 +94,14 @@ export const createExcelHandlers = ({
         const parts = [`${imported} élève(s) importé(s)`];
         if (failed) parts.push(`${failed} échec(s) d'enregistrement`);
         if (problems.length) parts.push(`${problems.length} ligne(s) ignorée(s) (${skipped})`);
-        showNotification(parts.join(', '));
+        showNotification(parts.join(', '), undefined, failed ? 'error' : problems.length ? 'warning' : 'success');
     };
 
     /** Enregistre les notes d'un import dans la classe sélectionnée. */
     const importGradeRows = async (rawRows) => {
         const classStudents = students.filter(s => s.classId === selectedClass);
         const { updates, problems, ignoredColumns, fatal } = parseGradeRows(rawRows, { students: classStudents, subjects });
-        if (fatal) { showNotification(fatal); return; }
+        if (fatal) { showNotification(fatal, undefined, 'error'); return; }
         let imported = 0;
         let failed = 0;
         for (const { studentId, subjectId, value } of updates) {
@@ -116,7 +116,7 @@ export const createExcelHandlers = ({
         if (failed) parts.push(`${failed} échec(s) : vérifiez vos droits et votre connexion`);
         if (problems.length) parts.push(`${problems.length} valeur(s) ou ligne(s) ignorée(s) (${summarizeProblems(problems)})`);
         if (ignoredColumns.length) parts.push(`colonne(s) non reconnue(s) : ${ignoredColumns.join(', ')}`);
-        showNotification(parts.join(', '));
+        showNotification(parts.join(', '), undefined, failed ? 'error' : (problems.length || ignoredColumns.length) ? 'warning' : 'success');
     };
 
     /** Lit le fichier choisi puis le traite ; un fichier illisible est signalé, jamais ignoré en silence. */
@@ -128,7 +128,7 @@ export const createExcelHandlers = ({
             await process(await readSheetRows(file));
         } catch (err) {
             console.error('Erreur import:', err);
-            showNotification('Fichier illisible : choisissez un fichier Excel (.xlsx, .xls) ou CSV valide');
+            showNotification('Fichier illisible : choisissez un fichier Excel (.xlsx, .xls) ou CSV valide', undefined, 'error');
         } finally {
             input.value = ''; // permet de choisir à nouveau le même fichier après correction
         }
@@ -137,7 +137,7 @@ export const createExcelHandlers = ({
     const importStudents = handleFile(importStudentRows);
     const importGrades = async (event) => {
         if (!selectedClass) {
-            showNotification('Veuillez sélectionner une classe d\'abord');
+            showNotification('Veuillez sélectionner une classe d\'abord', undefined, 'warning');
             if (event.target) event.target.value = '';
             return;
         }

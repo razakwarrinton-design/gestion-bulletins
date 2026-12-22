@@ -217,9 +217,9 @@ export default function AIAppreciations({
     };
 
     const handleGenerateAll = async () => {
-        if (!filterClass) { showNotification('Sélectionnez une classe d\'abord'); return; }
+        if (!filterClass) { showNotification('Sélectionnez une classe d\'abord', undefined, 'warning'); return; }
         const eligible = classStudents.filter(s => getStudentGrades(s.id).some(g => g.value != null));
-        if (eligible.length === 0) { showNotification('Aucun élève avec des notes'); return; }
+        if (eligible.length === 0) { showNotification('Aucun élève avec des notes', undefined, 'warning'); return; }
         setGenerating(true); setGenProgress(0);
         let done = 0;
         for (const student of eligible) {

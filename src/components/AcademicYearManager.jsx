@@ -36,7 +36,7 @@ export default function AcademicYearManager({
   const handleAdd = () => {
     // Validation
     if (!formData.year || !formData.startDate || !formData.endDate) {
-      showNotification('Veuillez remplir tous les champs obligatoires');
+      showNotification('Veuillez remplir tous les champs obligatoires', undefined, 'warning');
       return;
     }
 

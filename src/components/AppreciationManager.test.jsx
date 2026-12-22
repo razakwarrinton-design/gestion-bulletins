@@ -40,7 +40,7 @@ describe('AppreciationManager', () => {
     fill({ text: '   ' });
     fireEvent.click(screen.getByText('Enregistrer'));
     expect(onAdd).not.toHaveBeenCalled();
-    expect(showNotification).toHaveBeenCalledWith('Veuillez remplir tous les champs');
+    expect(showNotification).toHaveBeenCalledWith('Veuillez remplir tous les champs', undefined, 'warning');
   });
 
   it('une appréciation du conseil de classe n\'a pas de matière', async () => {
@@ -56,7 +56,7 @@ describe('AppreciationManager', () => {
     const { showNotification } = setup({ onAdd: vi.fn().mockResolvedValue({ success: false, error: 'droits insuffisants' }) });
     fill();
     fireEvent.click(screen.getByText('Enregistrer'));
-    await waitFor(() => expect(showNotification).toHaveBeenCalledWith('Erreur : appréciation non enregistrée (droits insuffisants)'));
+    await waitFor(() => expect(showNotification).toHaveBeenCalledWith('Erreur : appréciation non enregistrée (droits insuffisants)', undefined, 'error'));
     expect(screen.getByPlaceholderText("Entrez l'appréciation...").value).toBe('Bon travail');
   });
 
@@ -77,6 +77,6 @@ describe('AppreciationManager', () => {
       onDelete: vi.fn().mockResolvedValue({ success: false, error: 'Vous ne pouvez supprimer que vos propres appréciations' }),
     });
     fireEvent.click(document.querySelector('button.text-red-600'));
-    await waitFor(() => expect(showNotification).toHaveBeenCalledWith('Erreur : Vous ne pouvez supprimer que vos propres appréciations'));
+    await waitFor(() => expect(showNotification).toHaveBeenCalledWith('Erreur : Vous ne pouvez supprimer que vos propres appréciations', undefined, 'error'));
   });
 });
