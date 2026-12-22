@@ -1,12 +1,14 @@
 import { useState, useEffect, useRef } from 'react';
 import { supabase } from '../config/supabase';
+import { parseAppDataValue } from '../utils/appDataValue';
 
 /**
  * Hook de persistance clé/valeur dans la table Supabase `app_data`
  * (repli sur localStorage quand le client Supabase n'est pas configuré).
  *
  * La valeur est stockée sous forme de chaîne JSON dans la colonne jsonb : ce format
- * est conservé tel quel pour rester compatible avec les données existantes.
+ * est conservé tel quel pour rester compatible avec les données existantes. Une ligne qui contient
+ * directement un tableau ou un objet jsonb (scripts d'installation) est relue aussi : voir parseAppDataValue.
  *
  * @param {string} key - Clé d'identification des données
  * @param {any} defaultValue - Valeur par défaut si rien n'est stocké
@@ -51,7 +53,7 @@ export function useSupabaseState(key, defaultValue) {
           throw err; // PGRST116 = pas de lignes
         }
 
-        apply(result ? JSON.parse(result.value) : defaultValue);
+        apply(result ? parseAppDataValue(result.value) : defaultValue);
       } catch (err) {
         console.error(`Erreur au chargement de ${key}:`, err);
         setError(err);
@@ -75,7 +77,7 @@ export function useSupabaseState(key, defaultValue) {
         { event: '*', schema: 'public', table: 'app_data', filter: `key=eq.${key}` },
         (payload) => {
           if (payload.new?.key === key) {
-            apply(JSON.parse(payload.new.value));
+            apply(parseAppDataValue(payload.new.value));
           }
         }
       )

@@ -5,6 +5,8 @@ import { renderHook, act, waitFor } from '@testing-library/react';
 const store = new Map();
 const upserts = [];
 let upsertError = null;
+// Fonctions appelées par le temps réel (une par abonnement) : permet de simuler un changement venu d'ailleurs
+const realtimeHandlers = [];
 
 vi.mock('../config/supabase', () => ({
   supabase: {
@@ -24,7 +26,10 @@ vi.mock('../config/supabase', () => ({
         return { error: null };
       },
     }),
-    channel: () => ({ on() { return this; }, subscribe() { return this; } }),
+    channel: () => ({
+      on(_type, _filter, handler) { realtimeHandlers.push(handler); return this; },
+      subscribe() { return this; },
+    }),
     removeChannel() {},
   },
 }));
@@ -34,6 +39,7 @@ import { useSupabaseState } from './useSupabaseState';
 beforeEach(() => {
   store.clear();
   upserts.length = 0;
+  realtimeHandlers.length = 0;
   upsertError = null;
   vi.spyOn(console, 'error').mockImplementation(() => {});
 });
@@ -54,6 +60,35 @@ describe('useSupabaseState', () => {
     store.set('k', JSON.stringify({ name: 'Collège' }));
     const { result } = await mount('k', {});
     expect(result.current[0]).toEqual({ name: 'Collège' });
+  });
+
+  it('relit aussi une ligne qui contient directement un tableau jsonb (script d\'installation) sans erreur', async () => {
+    const years = [{ id: 1, year: '2024-2025', isActive: true }];
+    store.set('academicYears', years); // pas une chaîne : PostgREST renvoie le tableau déjà décodé
+    const { result } = await mount('academicYears', [{ id: 9, year: '2026-2027' }]);
+
+    expect(result.current[0]).toEqual(years);
+    expect(console.error).not.toHaveBeenCalled();
+  });
+
+  it('une ligne en ancien format est réécrite en texte JSON à la première modification', async () => {
+    store.set('academicYears', [{ id: 1, year: '2024-2025' }]);
+    const { result } = await mount('academicYears', []);
+
+    await act(async () => { await result.current[1]((prev) => [...prev, { id: 2, year: '2025-2026' }]); });
+
+    expect(upserts.at(-1).value).toBe(JSON.stringify([{ id: 1, year: '2024-2025' }, { id: 2, year: '2025-2026' }]));
+  });
+
+  it('un changement en temps réel est relu dans les deux formats', async () => {
+    const { result } = await mount('k', []);
+    expect(realtimeHandlers).toHaveLength(1);
+
+    act(() => realtimeHandlers[0]({ new: { key: 'k', value: JSON.stringify(['texte']) } }));
+    expect(result.current[0]).toEqual(['texte']);
+
+    act(() => realtimeHandlers[0]({ new: { key: 'k', value: ['tableau'] } }));
+    expect(result.current[0]).toEqual(['tableau']);
   });
 
   it('enregistre une valeur directe', async () => {
