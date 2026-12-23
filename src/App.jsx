@@ -25,6 +25,7 @@ import ConfirmModal from './components/ConfirmModal';
 import { Spinner } from './components/Skeleton';
 import ParentAssignModal from './components/ParentAssignModal';
 import LoginPage from './components/LoginPage';
+import ResetPasswordPage from './components/ResetPasswordPage';
 import { useDarkMode } from './hooks/useDarkMode';
 import MFAChallenge from './components/MFAChallenge';
 import BulletinTemplatePicker from './components/BulletinTemplatePicker';
@@ -48,7 +49,10 @@ const PrintPreview = lazy(() => import('./components/PrintPreview'));
 // ─── Composant principal ──────────────────────────────────────────────────────
 const BulletinApp = () => {
     // ── Authentification ────────────────────────────────────────────────────────
-    const { currentUser, loading: authLoading, initializing: authInitializing, signIn, signUp, signOut } = useSupabaseAuth();
+    const {
+        user: authUser, currentUser, loading: authLoading, initializing: authInitializing, signIn, signUp, signOut,
+        resetPassword, passwordRecovery, updatePassword, cancelPasswordRecovery,
+    } = useSupabaseAuth();
     const { isDark, toggle: toggleDark } = useDarkMode();
 
     // ── Navigation & UI ──────────────────────────────────────────────────────────
@@ -190,6 +194,12 @@ const BulletinApp = () => {
         return result;
     };
 
+    const handleUpdatePassword = async (password) => {
+        const result = await updatePassword(password);
+        if (result.success) showNotification('Nouveau mot de passe enregistré.');
+        return result;
+    };
+
     // ── Impression ───────────────────────────────────────────────────────────────
     const openPrintPreview = (student) => {
         setPrintStudent(student);
@@ -223,6 +233,21 @@ const BulletinApp = () => {
         );
     }
 
+    // ── Lien « mot de passe oublié » reçu par e-mail : nouveau mot de passe avant d'entrer ─────
+    if (passwordRecovery) {
+        return (
+            <>
+                <ResetPasswordPage
+                    email={authUser?.email}
+                    onSubmit={handleUpdatePassword}
+                    onCancel={cancelPasswordRecovery}
+                    loading={authLoading}
+                />
+                <Toast show={showAlert} message={alertMessage} type={alertType} />
+            </>
+        );
+    }
+
     // ── Écran de connexion si non authentifié ─────────────────────────────────
     if (!currentUser) {
         return (
@@ -232,6 +257,7 @@ const BulletinApp = () => {
                     setIsRegister={setIsRegister}
                     onSignIn={handleLogin}
                     onSignUp={handleRegister}
+                    onResetPassword={resetPassword}
                     loading={authLoading}
                     showAlert={showAlert}
                     alertMessage={alertMessage}

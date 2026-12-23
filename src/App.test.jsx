@@ -6,7 +6,13 @@
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
 import { render, screen, fireEvent, cleanup, waitFor, within, act } from '@testing-library/react';
 
-const auth = vi.hoisted(() => ({ session: null, profile: null, signInError: null, signUpResult: null }));
+const auth = vi.hoisted(() => ({
+  session: null, profile: null, signInError: null, signUpResult: null,
+  resetResult: null, updateResult: null,
+  calls: [], // appels au client d'authentification, dans l'ordre
+  listeners: [], // fonctions passées à onAuthStateChange
+}));
+const emitAuth = (event) => auth.listeners.forEach((listener) => listener(event, auth.session));
 
 vi.mock('./config/supabase', () => {
   const query = (table) => {
@@ -40,9 +46,26 @@ vi.mock('./config/supabase', () => {
       auth: {
         getSession: async () => ({ data: { session: auth.session }, error: null }),
         getUser: async () => ({ data: { user: auth.session?.user ?? null }, error: null }),
-        onAuthStateChange: () => ({ data: { subscription: { unsubscribe() {} } } }),
-        signOut: async () => ({ error: null }),
+        onAuthStateChange: (listener) => {
+          auth.listeners.push(listener);
+          return { data: { subscription: { unsubscribe() { auth.listeners = auth.listeners.filter((l) => l !== listener); } } } };
+        },
+        // Comme le vrai client : la déconnexion ferme la session et prévient les abonnés
+        signOut: async () => {
+          auth.calls.push(['signOut']);
+          auth.session = null;
+          auth.listeners.forEach((listener) => listener('SIGNED_OUT', null));
+          return { error: null };
+        },
         signUp: async () => auth.signUpResult,
+        resetPasswordForEmail: async (email, options) => {
+          auth.calls.push(['resetPasswordForEmail', email, options]);
+          return auth.resetResult ?? { data: {}, error: null };
+        },
+        updateUser: async (attributes) => {
+          auth.calls.push(['updateUser', attributes]);
+          return auth.updateResult ?? { data: { user: auth.session?.user ?? null }, error: null };
+        },
         signInWithPassword: async () => (auth.signInError
           ? { data: { user: null }, error: { message: auth.signInError } }
           : { data: {}, error: null }),
@@ -74,6 +97,10 @@ beforeEach(() => {
   auth.profile = null;
   auth.signInError = null;
   auth.signUpResult = null;
+  auth.resetResult = null;
+  auth.updateResult = null;
+  auth.calls = [];
+  auth.listeners = [];
   window.matchMedia = window.matchMedia || (() => ({
     matches: false, addEventListener() {}, removeEventListener() {}, addListener() {}, removeListener() {},
   }));
@@ -190,6 +217,85 @@ describe('application : accès selon l\'état du compte', () => {
     expect(nav().queryByText('Utilisateurs')).toBeNull();
     expect(nav().queryByText('Classes')).toBeNull();
     expect(nav().queryByText('Matières')).toBeNull();
+  });
+});
+
+describe('application : mot de passe oublié', () => {
+  beforeEach(() => { window.history.replaceState(null, '', '/'); });
+
+  const askForLink = async (address) => {
+    fireEvent.change(await screen.findByPlaceholderText('votre@email.com'), { target: { value: address } });
+    fireEvent.click(screen.getByRole('button', { name: 'Oublié ?' }));
+    fireEvent.click(screen.getByRole('button', { name: /Envoyer le lien/ }));
+  };
+
+  it('« Oublié ? » envoie le lien, qui ramène à la racine de l’application (et non plus à /reset-password, page inexistante)', async () => {
+    render(<App />);
+    fireEvent.change(await screen.findByPlaceholderText('votre@email.com'), { target: { value: 'awa@ecole.test' } });
+    fireEvent.click(screen.getByRole('button', { name: 'Oublié ?' }));
+    expect(screen.getByRole('heading', { name: /Mot de passe oublié/ })).toBeTruthy();
+    expect(document.querySelector('input[type="password"]')).toBeNull();
+    expect(screen.getByPlaceholderText('votre@email.com').value).toBe('awa@ecole.test'); // l'adresse saisie est gardée
+
+    fireEvent.click(screen.getByRole('button', { name: /Envoyer le lien/ }));
+    expect(await screen.findByText(/un e-mail vient de lui être envoyé/)).toBeTruthy();
+    expect(auth.calls).toContainEqual(['resetPasswordForEmail', 'awa@ecole.test', { redirectTo: `${window.location.origin}/` }]);
+
+    fireEvent.click(screen.getByRole('button', { name: /Retour à la connexion/ }));
+    expect(await screen.findByText(/Bon retour/)).toBeTruthy();
+    expect(document.querySelector('input[type="password"]')).not.toBeNull();
+  });
+
+  it('envoi refusé : l’explique en français, sans annoncer d’e-mail', async () => {
+    auth.resetResult = { data: null, error: { status: 429, code: 'over_email_send_rate_limit', message: 'email rate limit exceeded' } };
+    render(<App />);
+    await askForLink('awa@ecole.test');
+    expect(await screen.findByText(/Trop de demandes en peu de temps/)).toBeTruthy();
+    expect(screen.queryByText(/un e-mail vient de lui être envoyé/)).toBeNull();
+  });
+
+  it('arrivée par le lien : nouveau mot de passe demandé avant d’entrer, contrôlé, puis enregistré', async () => {
+    signedIn('admin'); // le lien a ouvert une session…
+    render(<App />);
+    await act(async () => { emitAuth('PASSWORD_RECOVERY'); }); // …et le client le signale
+    expect(await screen.findByRole('heading', { name: /Nouveau mot de passe/ })).toBeTruthy();
+    expect(screen.getByText('awa@ecole.test')).toBeTruthy();
+    expect(document.querySelector('nav')).toBeNull();
+
+    const submit = () => fireEvent.click(screen.getByRole('button', { name: 'Enregistrer le nouveau mot de passe' }));
+    fireEvent.change(screen.getByLabelText('Nouveau mot de passe'), { target: { value: 'nouveau-secret' } });
+    fireEvent.change(screen.getByLabelText('Confirmer le mot de passe'), { target: { value: 'autre-secret' } });
+    submit();
+    expect(await screen.findByText('Les deux mots de passe ne correspondent pas.')).toBeTruthy();
+    expect(auth.calls.some(([name]) => name === 'updateUser')).toBe(false);
+
+    auth.updateResult = { data: { user: null }, error: { status: 422, code: 'same_password', message: 'New password should be different from the old password.' } };
+    fireEvent.change(screen.getByLabelText('Confirmer le mot de passe'), { target: { value: 'nouveau-secret' } });
+    submit();
+    expect(await screen.findByText("Choisissez un mot de passe différent de l'ancien.")).toBeTruthy();
+
+    auth.updateResult = null;
+    submit();
+    await waitForNav();
+    expect(auth.calls.filter(([name]) => name === 'updateUser').at(-1)).toEqual(['updateUser', { password: 'nouveau-secret' }]);
+    expect(await screen.findByText('Nouveau mot de passe enregistré.')).toBeTruthy();
+  });
+
+  it('arrivée par le lien, puis « Annuler » : la session du lien est fermée, retour à la connexion', async () => {
+    signedIn('admin');
+    render(<App />);
+    await act(async () => { emitAuth('PASSWORD_RECOVERY'); });
+    fireEvent.click(await screen.findByRole('button', { name: 'Annuler et revenir à la connexion' }));
+    expect(await screen.findByText(/Bon retour/)).toBeTruthy();
+    expect(auth.calls).toContainEqual(['signOut']);
+    expect(document.querySelector('nav')).toBeNull();
+  });
+
+  it('lien expiré ou déjà utilisé : la page de connexion l’explique et l’erreur quitte l’adresse', async () => {
+    window.history.replaceState(null, '', '/#error=access_denied&error_code=otp_expired&error_description=Email+link+is+invalid+or+has+expired');
+    render(<App />);
+    expect(await screen.findByText(/Ce lien a expiré ou a déjà servi/)).toBeTruthy();
+    expect(window.location.hash).toBe('');
   });
 });
 

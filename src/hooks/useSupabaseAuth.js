@@ -1,5 +1,12 @@
 import { useState, useEffect } from 'react';
 import { supabase, supabaseConfigured } from '../config/supabase';
+import { isRecoveryLink } from '../utils/authRedirect';
+import { authErrorMessage } from '../utils/authErrors';
+
+// Adresse d'arrivée, lue au chargement de la page : le client d'authentification en retire le jeton dès qu'il a ouvert
+// la session d'un lien « mot de passe oublié ». Doublure de l'événement PASSWORD_RECOVERY, au cas où celui-ci serait
+// émis avant que l'application ne l'écoute.
+const OPENED_FROM_RECOVERY_LINK = typeof window !== 'undefined' && isRecoveryLink(window.location.hash);
 
 /**
  * Hook personnalisé pour gérer l'authentification Supabase
@@ -15,6 +22,8 @@ export function useSupabaseAuth() {
   const [loading, setLoading] = useState(true);
   const [initializing, setInitializing] = useState(true);
   const [error, setError] = useState(null);
+  // Session ouverte par un lien « mot de passe oublié » : l'application demande le nouveau mot de passe avant d'entrer
+  const [passwordRecovery, setPasswordRecovery] = useState(false);
 
   // Charger le profil utilisateur
   const loadUserProfile = async (userId) => {
@@ -49,6 +58,10 @@ export function useSupabaseAuth() {
     // Récupérer la session actuelle
     supabase.auth.getSession().then(async ({ data: { session } }) => {
       setUser(session?.user ?? null);
+      // Le client a utilisé le lien puis retiré le jeton de l'adresse ; s'il y est encore, le lien n'a pas servi
+      if (session?.user && OPENED_FROM_RECOVERY_LINK && !isRecoveryLink(window.location.hash)) {
+        setPasswordRecovery(true);
+      }
       if (session?.user) {
         await loadUserProfile(session.user.id);
       } else {
@@ -62,7 +75,8 @@ export function useSupabaseAuth() {
     // Écouter les changements d'authentification
     const {
       data: { subscription },
-    } = supabase.auth.onAuthStateChange((_event, session) => {
+    } = supabase.auth.onAuthStateChange((event, session) => {
+      if (event === 'PASSWORD_RECOVERY') setPasswordRecovery(true);
       setUser(session?.user ?? null);
       if (session?.user) {
         loadUserProfile(session.user.id);
@@ -187,7 +201,9 @@ export function useSupabaseAuth() {
     }
   };
 
-  // Réinitialiser le mot de passe
+  // Mot de passe oublié : Supabase envoie un lien par e-mail. Il ramène à la racine de l'application, la seule adresse
+  // servie (l'ancienne adresse /reset-password n'existait pas : erreur 404), où le nouveau mot de passe est demandé.
+  // Par discrétion, Supabase répond « envoyé » même quand aucun compte n'a cette adresse.
   const resetPassword = async (email) => {
     if (!supabaseConfigured) {
       const message = 'Supabase non configuré. Impossible de réinitialiser le mot de passe.';
@@ -200,18 +216,53 @@ export function useSupabaseAuth() {
       setError(null);
 
       const { error } = await supabase.auth.resetPasswordForEmail(email, {
-        redirectTo: `${window.location.origin}/reset-password`,
+        redirectTo: `${window.location.origin}/`,
       });
 
       if (error) throw error;
       return { success: true };
     } catch (err) {
       console.error('Erreur de réinitialisation:', err);
-      setError(err.message);
-      return { success: false, error: err.message };
+      const message = authErrorMessage(err);
+      setError(message);
+      return { success: false, error: message };
     } finally {
       setLoading(false);
     }
+  };
+
+  // Nouveau mot de passe choisi après le lien reçu par e-mail : la session ouverte par le lien suffit
+  const updatePassword = async (password) => {
+    if (!supabaseConfigured) {
+      const message = 'Supabase non configuré. Impossible de changer le mot de passe.';
+      setError(message);
+      return { success: false, error: message };
+    }
+
+    try {
+      setLoading(true);
+      setError(null);
+
+      const { error } = await supabase.auth.updateUser({ password });
+      if (error) throw error;
+
+      setPasswordRecovery(false);
+      return { success: true };
+    } catch (err) {
+      console.error('Erreur de changement du mot de passe:', err);
+      const message = authErrorMessage(err);
+      setError(message);
+      return { success: false, error: message };
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  // Renoncer au nouveau mot de passe : la session ouverte par le lien est fermée, retour à la page de connexion
+  const cancelPasswordRecovery = async () => {
+    const result = await signOut();
+    if (result.success) setPasswordRecovery(false);
+    return result;
   };
 
   // Mettre à jour le profil
@@ -284,6 +335,10 @@ export function useSupabaseAuth() {
     signUp,
     signOut,
     resetPassword,
+    // Vrai tant que le nouveau mot de passe n'est pas choisi (et seulement avec une session ouverte)
+    passwordRecovery: passwordRecovery && Boolean(user),
+    updatePassword,
+    cancelPasswordRecovery,
     updateProfile,
     hasPermission,
     isAuthenticated: !!user,

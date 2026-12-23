@@ -40,13 +40,28 @@ export function buildData({ subjectCount = 6, studentCount = 8, text = 'short' }
   return { classes, subjects, students, grades, parent_students };
 }
 
+const fakeJwt = (exp) => `${b64({ alg: 'HS256', typ: 'JWT' })}.${b64({ sub: 'u-1', aud: 'authenticated', role: 'authenticated', exp })}.sig`;
+
 /**
- * Ouvre une session simulée dans le contexte du navigateur et répond à toutes les requêtes Supabase.
+ * Adresse de retour d'un lien « mot de passe oublié », telle que Supabase la renvoie après vérification du lien
+ * (#access_token=…&type=recovery). Le client d'authentification y lit la session à ouvrir.
+ */
+export function recoveryLinkHash() {
+  const now = Math.floor(Date.now() / 1000);
+  const params = new URLSearchParams({
+    access_token: fakeJwt(now + 3600), expires_at: String(now + 3600), expires_in: '3600',
+    refresh_token: 'r', token_type: 'bearer', type: 'recovery',
+  });
+  return `#${params}`;
+}
+
+/**
+ * Répond à toutes les requêtes Supabase et, sauf `signedIn: false`, ouvre une session simulée dans le navigateur.
  * `role` : rôle du compte (admin, professeur, parent…). Renvoie la liste des appels non prévus (doit rester vide).
  */
-export async function mockSupabase(context, { role = 'admin', data = buildData() } = {}) {
+export async function mockSupabase(context, { role = 'admin', data = buildData(), signedIn = true } = {}) {
   const exp = Math.floor(Date.now() / 1000) + 24 * 3600;
-  const jwt = `${b64({ alg: 'HS256', typ: 'JWT' })}.${b64({ sub: 'u-1', aud: 'authenticated', role: 'authenticated', exp })}.sig`;
+  const jwt = fakeJwt(exp);
   const user = {
     id: 'u-1', aud: 'authenticated', role: 'authenticated', email: 'admin@ecole.test',
     app_metadata: {}, user_metadata: {}, created_at: '2026-01-01T00:00:00Z',
@@ -54,9 +69,11 @@ export async function mockSupabase(context, { role = 'admin', data = buildData()
   const session = { access_token: jwt, refresh_token: 'r', expires_at: exp, expires_in: 3600, token_type: 'bearer', user };
   const profile = { id: 'u-1', email: 'admin@ecole.test', first_name: 'Awa', last_name: 'Kossi', role, status: 'active' };
 
-  await context.addInitScript(([key, value]) => {
-    try { localStorage.setItem(key, value); } catch { /* stockage indisponible */ }
-  }, [`sb-${REF}-auth-token`, JSON.stringify(session)]);
+  if (signedIn) {
+    await context.addInitScript(([key, value]) => {
+      try { localStorage.setItem(key, value); } catch { /* stockage indisponible */ }
+    }, [`sb-${REF}-auth-token`, JSON.stringify(session)]);
+  }
 
   const unexpected = [];
   await context.route(/supabase\.co/, async (route) => {

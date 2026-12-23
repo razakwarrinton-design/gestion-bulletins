@@ -58,6 +58,7 @@ import AbsenceManager from './AbsenceManager';
 import AIAppreciations from './AIAppreciations';
 import Settings from './Settings';
 import LoginPage from './LoginPage';
+import ResetPasswordPage from './ResetPasswordPage';
 import LoginModalSupabase from './LoginModalSupabase';
 import ParentAssignModal from './ParentAssignModal';
 import ParentPortal from './ParentPortal';
@@ -125,6 +126,7 @@ const cases = {
     currentUser={admin} handleRegister={noop} showNotification={noop} activities={[]} />,
   'LoginPage (connexion)': <LoginPage isRegister={false} setIsRegister={noop} onSignIn={noop} onSignUp={noop} loading={false} />,
   'LoginPage (inscription)': <LoginPage isRegister setIsRegister={noop} onSignIn={noop} onSignUp={noop} loading={false} />,
+  ResetPasswordPage: <ResetPasswordPage email="awa@ecole.test" onSubmit={noop} onCancel={noop} loading={false} />,
   LoginModalSupabase: <LoginModalSupabase isRegister={false} setIsRegister={noop} setShowLoginModal={noop} onSignIn={noop} onSignUp={noop} loading={false} />,
   ParentAssignModal: <ParentAssignModal isOpen onClose={noop} students={students} classes={classes} showNotification={noop} />,
   ParentPortal: <ParentPortal currentUser={parent} schoolInfo={{ name: 'Collège' }} onPrint={noop} />,
