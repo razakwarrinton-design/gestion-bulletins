@@ -94,7 +94,8 @@ const BulletinApp = () => {
     const appreciationsApi = useAppreciations(currentView === 'appreciations' && !isLoadingYears ? currentYear : null);
 
     // Charge les notes si on en a besoin (y compris dashboard), une fois l'année connue
-    const shouldLoadGrades = ['dashboard', 'grades', 'bulletins', 'statistics', 'analytics', 'ia-appreciations'].includes(currentView);
+    // 'importexport' : l'export des notes et du classement lit les notes ; sans elles, le fichier sortait vide (moyennes à 0)
+    const shouldLoadGrades = ['dashboard', 'grades', 'bulletins', 'statistics', 'analytics', 'ia-appreciations', 'importexport'].includes(currentView);
     const {
         grades, loading: isLoadingGrades, error: gradesError, updateGrade, getGrade,
     } = useGrades(shouldLoadGrades && !isLoadingYears ? currentYear : null);

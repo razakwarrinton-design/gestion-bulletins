@@ -157,14 +157,15 @@ describe('summarizeProblems', () => {
 });
 
 describe('workbookInput', () => {
-  it('lit un classeur (.xlsx « PK », .xls OLE) tel quel', () => {
-    expect(workbookInput(Uint8Array.from([0x50, 0x4b, 3, 4])).type).toBe('array');
-    expect(workbookInput(Uint8Array.from([0xd0, 0xcf, 0x11, 0xe0, 0])).type).toBe('array');
+  it('reconnaît un classeur .xlsx (« PK ») et un ancien .xls (OLE) à leurs premiers octets', () => {
+    const xlsx = Uint8Array.from([0x50, 0x4b, 3, 4]);
+    expect(workbookInput(xlsx)).toEqual({ data: xlsx, type: 'xlsx' });
+    expect(workbookInput(Uint8Array.from([0xd0, 0xcf, 0x11, 0xe0, 0])).type).toBe('xls');
   });
 
   it('décode un texte en UTF-8, avec ou sans BOM, sans déformer les accents', () => {
     const bytes = new TextEncoder().encode('Prénom;Éléonore');
-    expect(workbookInput(bytes)).toEqual({ data: 'Prénom;Éléonore', type: 'string' });
+    expect(workbookInput(bytes)).toEqual({ data: 'Prénom;Éléonore', type: 'csv' });
     expect(workbookInput(Uint8Array.from([0xef, 0xbb, 0xbf, ...bytes])).data).toBe('Prénom;Éléonore');
   });
 

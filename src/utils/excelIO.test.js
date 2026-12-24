@@ -1,7 +1,22 @@
 // @vitest-environment jsdom
-import { describe, it, expect, vi } from 'vitest';
-import * as XLSX from 'xlsx';
+import { describe, it, expect, vi, beforeEach } from 'vitest';
+import writeExcelFile from 'write-excel-file/universal';
+import { readSheet } from 'read-excel-file/universal';
 import { createExcelHandlers } from './excelIO';
+
+// Le téléchargement du navigateur est remplacé : on garde le classeur produit pour le relire.
+const downloads = vi.hoisted(() => []);
+vi.mock('write-excel-file/browser', async () => {
+  const { default: write } = await vi.importActual('write-excel-file/universal');
+  return {
+    default: (data, options) => ({
+      toFile: async (fileName) => {
+        downloads.push({ fileName, sheet: options?.sheet, bytes: await write(data, { ...options, worker: false }).toArrayBuffer() });
+      },
+    }),
+  };
+});
+beforeEach(() => { downloads.length = 0; });
 
 const setup = (overrides = {}) => {
   const classes = [{ id: 1, name: '6ème A' }];
@@ -105,16 +120,14 @@ describe('import des notes', () => {
 });
 
 describe('lecture d’un vrai classeur Excel', () => {
-  const workbookFile = (rows, name = 'notes.xlsx') => {
-    const wb = XLSX.utils.book_new();
-    XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet(rows), 'Feuille1');
-    const bytes = XLSX.write(wb, { type: 'array', bookType: 'xlsx' });
+  const workbookFile = async (rows, name = 'notes.xlsx') => {
+    const bytes = await writeExcelFile(rows.map((r) => (r.length ? r : [null])), { sheet: 'Feuille1', worker: false }).toArrayBuffer();
     return new File([bytes], name);
   };
 
   it('importe les notes d’un .xlsx (en-têtes sans accent, virgule décimale, lignes vides)', async () => {
     const { deps, importGrades } = setup();
-    const file = workbookFile([
+    const file = await workbookFile([
       ['NOM', 'prenom', 'Mathematiques', 'Moyenne'],
       ['Mensah', 'Koffi', '12,5', ''],
       [],
@@ -130,7 +143,7 @@ describe('lecture d’un vrai classeur Excel', () => {
 
   it('importe des élèves d’un .xlsx et crée la classe manquante une seule fois', async () => {
     const { deps, importStudents } = setup();
-    const file = workbookFile([
+    const file = await workbookFile([
       ['Nom', 'Prénom', 'Classe'],
       ['Dossou', 'Ama', '4ème C'],
       ['Agbo', 'Yao', '4ème C'],
@@ -138,6 +151,66 @@ describe('lecture d’un vrai classeur Excel', () => {
     await importStudents({ target: { files: [file], value: 'x' } });
     expect(deps.addClass).toHaveBeenCalledTimes(1);
     expect(deps.addStudent).toHaveBeenCalledTimes(2);
+  });
+
+  it('un ancien fichier .xls est refusé avec la marche à suivre, rien n’est importé', async () => {
+    const { deps, importStudents } = setup();
+    vi.spyOn(console, 'error').mockImplementation(() => {});
+    const xls = new File([Uint8Array.from([0xd0, 0xcf, 0x11, 0xe0, 0xa1, 0xb1, 0x1a, 0xe1, 0, 0])], 'eleves.xls');
+    const event = { target: { files: [xls], value: 'eleves.xls' } };
+    await importStudents(event);
+    const [message, , kind] = deps.showNotification.mock.calls.at(-1);
+    expect(message).toMatch(/format \.xls \(Excel 97-2003\).*Enregistrer sous.*\.xlsx/);
+    expect(kind).toBe('error');
+    expect(deps.addStudent).not.toHaveBeenCalled();
+    expect(event.target.value).toBe('');
+  });
+});
+
+describe('export Excel', () => {
+  const exportSetup = () => setup({
+    students: [
+      { id: 10, firstName: 'Koffi', lastName: 'Mensah', classId: 1 },
+      { id: 11, firstName: 'Ama', lastName: 'Dossou', classId: 1 },
+      { id: 12, firstName: 'Yao', lastName: 'Autre', classId: 2 },
+    ],
+    getGrade: (studentId) => (studentId === 10 ? { value: 14.5 } : null),
+    calculateAverage: (studentId) => (studentId === 10 ? '14.50' : 'NaN'),
+    getMention: (avg) => ({ text: avg >= 14 ? 'Bien' : '' }),
+  });
+
+  it('les notes de la classe sont téléchargées dans un vrai .xlsx, relisible', async () => {
+    const { deps, exportClassGrades } = exportSetup();
+    await exportClassGrades();
+    expect(downloads).toHaveLength(1);
+    expect(downloads[0].fileName).toBe('Notes_6ème A_T1.xlsx');
+    expect(downloads[0].sheet).toBe('Trimestre 1');
+    expect(await readSheet(downloads[0].bytes, { worker: false })).toEqual([
+      ['Nom', 'Prénom', 'Mathématiques', 'Moyenne'],
+      ['Mensah', 'Koffi', 14.5, '14.50'],
+      ['Dossou', 'Ama', null, 'NaN'],
+    ]);
+    expect(deps.showNotification).toHaveBeenCalledWith('Fichier Excel exporté !');
+  });
+
+  it('le classement est trié et une moyenne non calculable laisse la cellule vide', async () => {
+    const { deps, exportRanking } = exportSetup();
+    await exportRanking();
+    expect(downloads[0].fileName).toBe('Classement_6ème A_T1.xlsx');
+    const rows = await readSheet(downloads[0].bytes, { worker: false });
+    expect(rows[0]).toEqual(['Rang', 'Nom', 'Prénom', 'Moyenne', 'Mention']);
+    expect(rows[1]).toEqual([1, 'Mensah', 'Koffi', 14.5, 'Bien']);
+    expect(rows[2].slice(0, 4)).toEqual([2, 'Dossou', 'Ama', null]);
+    expect(deps.showNotification).toHaveBeenCalledWith('Classement exporté !');
+  });
+
+  it('le fichier exporté se réimporte tel quel (la colonne Moyenne est ignorée)', async () => {
+    const { exportClassGrades } = exportSetup();
+    await exportClassGrades();
+    const { deps, importGrades } = setup();
+    await importGrades({ target: { files: [new File([downloads[0].bytes], 'notes.xlsx')], value: 'x' } });
+    expect(deps.updateGrade).toHaveBeenCalledTimes(1);
+    expect(deps.updateGrade.mock.calls[0].slice(0, 4)).toEqual([10, 'm', '1', 14.5]);
   });
 });
 

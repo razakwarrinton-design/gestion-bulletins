@@ -148,19 +148,21 @@ export function summarizeProblems(problems, max = 3) {
 }
 
 /**
- * Choisit comment faire lire un fichier à la bibliothèque Excel. Un classeur (.xlsx = archive « PK », .xls = format OLE)
- * est lu tel quel. Tout autre fichier est du texte (CSV) : on le décode nous-mêmes, car la bibliothèque suppose du
- * Windows-1252 et déformerait les accents d'un CSV en UTF-8 sans BOM (Google Sheets, LibreOffice) — « Prénom » devenait
- * « PrÃ©nom » et la colonne n'était plus reconnue. UTF-8 d'abord (strict), à défaut Windows-1252 (Excel en français).
+ * Reconnaît un fichier d'import à ses premiers octets, quelle que soit son extension :
+ * - `xlsx` : classeur Excel 2007 et suivants (archive « PK »), rendu tel quel ;
+ * - `xls` : ancien classeur Excel 97-2003 (format OLE), que l'application ne lit pas ;
+ * - `csv` : tout autre fichier, décodé en texte. UTF-8 d'abord (strict, BOM retiré : Google Sheets, LibreOffice), à
+ *   défaut Windows-1252 (« CSV séparateur point-virgule » d'Excel en français), pour que « Prénom » reste « Prénom ».
  */
 export function workbookInput(bytes) {
   const startsWith = (...sig) => sig.every((b, i) => bytes[i] === b);
-  if (startsWith(0x50, 0x4b) || startsWith(0xd0, 0xcf, 0x11, 0xe0)) return { data: bytes, type: 'array' };
+  if (startsWith(0x50, 0x4b)) return { data: bytes, type: 'xlsx' };
+  if (startsWith(0xd0, 0xcf, 0x11, 0xe0)) return { data: bytes, type: 'xls' };
   let text;
   try {
     text = new TextDecoder('utf-8', { fatal: true }).decode(bytes);
   } catch {
     text = new TextDecoder('windows-1252').decode(bytes);
   }
-  return { data: text.replace(/^\uFEFF/, ''), type: 'string' };
+  return { data: text.replace(/^\uFEFF/, ''), type: 'csv' };
 }
