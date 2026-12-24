@@ -22,6 +22,7 @@ export const INSTALL_SCRIPTS = [
   'client-errors.sql',
   'notifications.sql',
   'announcements.sql',
+  'api-grants.sql', // toujours en dernier : s'applique aux règles et fonctions créées par les scripts précédents
 ];
 
 export const BASELINE_PATH = path.join(root, 'supabase', 'migrations', '20261009000000_baseline.sql');
